@@ -86,6 +86,6 @@ function proc(){
  var k=0;addEventListener('scroll',function(){if(!k){k=1;requestAnimationFrame(function(){k=0;sync()})}},{passive:true});setInterval(sync,500);
  return true}
 
-function run(){if(/\/about\/?$/.test(location.pathname))wait(about);else if(/\/process\/?$/.test(location.pathname))wait(proc);else if(location.pathname==='/'||/^\/index/.test(location.pathname))wait(earth)}
+function run(){if(/\/about\/?$/.test(location.pathname))wait(about);else if(/\/process\/?$/.test(location.pathname)){if(window.__dlspProc||/[?&]preview=1/.test(location.search))wait(proc)}else if(location.pathname==='/'||/^\/index/.test(location.pathname))wait(earth)}
 document.readyState==='loading'?addEventListener('DOMContentLoaded',run):run();
 })();
