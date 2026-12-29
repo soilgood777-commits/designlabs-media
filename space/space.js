@@ -534,12 +534,12 @@ function period(){
  /* 제작 과정의 기간 표: 0~3주 눈금 */
  function bars(){[].slice.call(document.querySelectorAll('section[data-screen-label="03 Duration"]')).forEach(function(s){
   [].slice.call(s.querySelectorAll('span')).forEach(function(e){if(!e.children.length&&e.textContent.trim()==='4주'&&e.style.display!=='none')e.style.display='none'});
-  [].slice.call(s.querySelectorAll('div[style*="height"]')).forEach(function(b){var c=b.children;if(c.length!==3||c[2].tagName!=='SPAN'||!/주/.test(c[2].textContent))return;b.style.backgroundImage='none';
-   [[0,'100%'],[1,'33.33%']].forEach(function(v){var e=c[v[0]];if(parseFloat(e.style.width)>0&&e.style.width!==v[1])e.style.width=v[1]});if(c[2].style.left!=='33.33%')c[2].style.left='33.33%'})})}
+  })}
  function note(){
   var h='제작 기간은 자료를 모두 받은 날부터 계산하며, 피드백과 수정 범위에 따라 달라질 수 있습니다.',g=[].slice.call(document.querySelectorAll('#dlsub .k-plans'));
   var a=document.querySelectorAll('section[data-screen-label="02 Plans"] article');if(a.length)g.push(a[a.length-1].parentNode);
   g.forEach(function(e){if(e.nextElementSibling&&e.nextElementSibling.classList.contains('dlpn'))return;var p=document.createElement('p');p.className='dlpn';p.textContent=h;e.parentNode.insertBefore(p,e.nextSibling)})}
+ var Q='section[data-screen-label="03 Duration"] div:is([style*="height:36px"],[style*="height: 36px"])',Z=':not([style*="width:0%"]):not([style*="width: 0%"])';css(Q+'{background-image:none!important}'+Q+'>span:nth-child(1)'+Z+'{width:100%!important}'+Q+'>span:nth-child(2)'+Z+'{width:33.33%!important}'+Q+'>span:nth-child(3){left:33.33%!important}');
  css('#dlsub .dlpn{margin:20px 0 0!important;font:500 15px/1.65 Pretendard,sans-serif!important;color:#c3c7cf!important;text-align:center;word-break:keep-all;text-wrap:balance}@media(max-width:760px){#dlsub .dlpn{font-size:14px!important;margin-top:16px!important}}');
  var R=/^\/column/.test(path)?'body':'#dlm,#dlsub';
  function all(){[].slice.call(document.querySelectorAll(R)).forEach(node);bars();note();[].slice.call(document.querySelectorAll('script[type="application/ld+json"]')).forEach(function(e){var t=e.textContent,u=tx(t);if(u!==t)e.textContent=u})}
