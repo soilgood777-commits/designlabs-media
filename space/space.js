@@ -2,6 +2,8 @@
 (function(){
 if(window.__dlsp)return;window.__dlsp=1;
 var me=document.currentScript&&document.currentScript.src||'',B=window.__dlspBase||me.replace(/space\.js.*$/,''),calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+var S=innerWidth<=760,HA=S?'about_hero_s.webp':'about_hero.webp',HP=S?'proc_hero_s.webp':'proc_hero.webp',path=location.pathname;
+function pre(u){var l=document.createElement('link');l.rel='preload';l.as='image';l.href=B+u;l.setAttribute('fetchpriority','high');document.head.appendChild(l)}
 function css(t){var s=document.createElement('style');s.textContent=t;document.head.appendChild(s)}
 function c(v){return v<0?0:v>1?1:v}
 addEventListener('error',function(v){var i=v.target;if(!i||i.tagName!=='IMG'||!B||i.src.indexOf(B)!==0)return;var n=+(i.dataset.r||0);if(n<3){i.dataset.r=n+1;setTimeout(function(){i.src=i.src.split('?')[0]+'?r='+(n+1)},600*(n+1))}},true);
@@ -20,7 +22,7 @@ function about(){
  '.dlsp-s{background:linear-gradient(90deg,rgba(5,7,13,.62),rgba(5,7,13,0) 52%),linear-gradient(rgba(5,7,13,.35),rgba(5,7,13,0) 14%,rgba(5,7,13,0) 62%,rgba(5,7,13,.78))}'+
  '@media(max-width:760px){.dlsp-s{background:linear-gradient(rgba(5,7,13,.3),rgba(5,7,13,0) 14%,rgba(5,7,13,0) 42%,rgba(5,7,13,.86) 64%,#05070d 82%)}.dlsp-c img{-webkit-mask-image:linear-gradient(#000 80%,transparent);mask-image:linear-gradient(#000 80%,transparent)}}');
  var w=document.createElement('div');w.className='dlsp-w';sec.parentNode.insertBefore(w,sec);w.appendChild(sec);
- var d=document.createElement('div');d.className='dlsp';d.innerHTML='<div class="dlsp-c"><img src="'+B+'about_hero.webp" alt="블랙홀 아래에서 빛을 손에 든 우주인"></div><div class="dlsp-g"></div><canvas aria-hidden="true"></canvas><div class="dlsp-s"></div><div class="dlsp-b"></div><div class="dlsp-o"></div>';
+ var d=document.createElement('div');d.className='dlsp';d.innerHTML='<div class="dlsp-c"><img src="'+B+HA+'" alt="블랙홀 아래에서 빛을 손에 든 우주인"></div><div class="dlsp-g"></div><canvas aria-hidden="true"></canvas><div class="dlsp-s"></div><div class="dlsp-b"></div><div class="dlsp-o"></div>';
  sec.insertBefore(d,sec.lastElementChild);
  var q=function(s){return d.querySelector(s)},cam=q('.dlsp-c'),gl=q('.dlsp-g'),cv=q('canvas'),sh=q('.dlsp-s'),bl=q('.dlsp-b'),ou=q('.dlsp-o'),x=cv.getContext('2d'),LX=.6247,LY=.6272,W,H,D,iw,ih,ox,oy,P=[],T=[],p=0,t=0,last=0,vis=true;
  cam.style.transformOrigin=LX*100+'% '+LY*100+'%';
@@ -70,11 +72,11 @@ function proc(){
  '.dlpr-p{position:relative;margin-top:22px;border-radius:18px;overflow:hidden;background:#0a0e16;border:1px solid rgba(255,255,255,.1)}.dlpr-p img{position:absolute;inset:0;width:100%!important;height:100%!important;max-width:none!important;object-fit:cover;object-position:50% 58%;opacity:0;transform:scale(1.06);transition:opacity 1s ease,transform 5s cubic-bezier(.2,.6,.2,1)}.dlpr-p img.on{opacity:1;transform:none}'+
  '.dlpr-p.sk{animation:dlprS .7s linear}@keyframes dlprS{0%,100%{transform:none}15%{transform:translate(-3px,2px)}30%{transform:translate(4px,-2px)}45%{transform:translate(-3px,-2px)}60%{transform:translate(3px,2px)}80%{transform:translate(-1px,1px)}}'+
  '.dlpr-p i{position:absolute;inset:0;background:radial-gradient(circle at 50% 78%,#FFE3BC,#FF9A3C 30%,rgba(255,110,10,.5) 60%,rgba(255,110,10,0));opacity:0}.dlpr-p.sk i{animation:dlprF 1.1s ease-out}@keyframes dlprF{0%{opacity:0}18%{opacity:.95}100%{opacity:0}}'+
- '.dlpr-m{display:none}@media(max-width:760px){.dlpr-m{display:block;position:relative;aspect-ratio:1/1;margin:0 0 22px;border-radius:16px;overflow:hidden;background:#0a0e16}.dlpr-m img{width:100%!important;height:100%!important;max-width:none!important;object-fit:cover;object-position:50% 62%;display:block}.dlpr-h img{object-position:66% 45%}.dlpr-h::after{background:linear-gradient(rgba(5,7,13,.55),rgba(5,7,13,.35) 40%,rgba(5,7,13,.55))}}'+
+ '.dlpr-m{display:none}@media(max-width:760px){.dlpr-m{display:block;position:absolute;left:0;right:0;top:32px;aspect-ratio:1/1;margin:0;border-radius:16px;overflow:hidden;background:#0a0e16}.dlpr-m img{width:100%!important;height:100%!important;max-width:none!important;object-fit:cover;object-position:50% 62%;display:block}.dlpr-h img{object-position:66% 45%}.dlpr-h::after{background:linear-gradient(rgba(5,7,13,.55),rgba(5,7,13,.35) 40%,rgba(5,7,13,.55))}}'+
  '@media(prefers-reduced-motion:reduce){.dlpr-h img,.dlpr-p.sk,.dlpr-p.sk i{animation:none}.dlpr-p img{transition:none;transform:none}}');
  var A=['두 사람이 텅 빈 발사대를 바라보는 새벽','발사대에 주황 빛으로 그려진 우주선 설계도','설계도에 우주선의 모습이 입혀지는 장면','불꽃이 튀며 우주선이 조립되는 장면','우주선이 발사되는 장면','우주선이 지구 곁을 도는 장면'];
  function im(i,l){return '<img src="'+B+'proc_'+(i+1)+'.webp" alt="'+A[i]+'"'+(l?' loading="lazy"':'')+'>'}
- var h=document.createElement('div');h.className='dlpr-h';h.innerHTML='<img src="'+B+'proc_hero.webp" alt="">';he.insertBefore(h,he.firstChild);
+ var h=document.createElement('div');h.className='dlpr-h';h.innerHTML='<img src="'+B+HP+'" alt="">';he.insertBefore(h,he.firstChild);
  function mob(){[].slice.call(right.children).filter(function(e){return e.tagName==='DIV'}).forEach(function(d,i){var a=d.querySelector('article');if(i<6&&a&&!a.querySelector('.dlpr-m')){var m=document.createElement('div');m.className='dlpr-m';m.innerHTML=im(i,1);a.insertBefore(m,a.children[1]||null)}})}
  var p=document.createElement('div'),cur=-1;p.className='dlpr-p';p.innerHTML=A.map(function(_,i){return im(i)}).join('')+'<i></i>';
  var I=[].slice.call(p.querySelectorAll('img')),nums=function(){return [].slice.call(pin.children[1]?pin.children[1].children:[])};
@@ -86,6 +88,7 @@ function proc(){
  var k=0;addEventListener('scroll',function(){if(!k){k=1;requestAnimationFrame(function(){k=0;sync()})}},{passive:true});setInterval(sync,500);
  return true}
 
-function run(){if(/\/about\/?$/.test(location.pathname))wait(about);else if(/\/process\/?$/.test(location.pathname))wait(proc);else if(location.pathname==='/'||/^\/index/.test(location.pathname))wait(earth)}
-document.readyState==='loading'?addEventListener('DOMContentLoaded',run):run();
+function run(){if(/\/about\/?$/.test(path))pre(HA);else if(/\/process\/?$/.test(path)){pre(HP);css('@media(max-width:760px){section[data-screen-label="02 Steps"]>div>div:last-child>div>article{padding-top:calc(100% + 54px)!important}}')}go()}
+function go(){if(/\/about\/?$/.test(location.pathname))wait(about);else if(/\/process\/?$/.test(location.pathname))wait(proc);else if(location.pathname==='/'||/^\/index/.test(location.pathname))wait(earth)}
+run();
 })();
