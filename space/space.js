@@ -631,13 +631,18 @@ function fabCss(){
  +'@keyframes dlfab{to{transform:rotate(1turn)}}}@media(prefers-reduced-motion:reduce){'+s([Q,K],'::before')+'{animation:none}}');
 }
 
-/* ---------- 칼럼: 문의 버튼이 원래 없는 페이지라 같은 버튼을 넣어요 (PC만) ---------- */
+/* ---------- 칼럼: 문의 버튼이 원래 없는 페이지라 같은 버튼을 넣어요 (PC는 동그라미, 폰은 아래쪽 줄) ---------- */
 function fabCol(){
  if(document.querySelector('a[aria-label="카카오톡 상담"]'))return;
  css('.dlfabw{display:none}@media(min-width:768px){.dlfabw{position:fixed;right:clamp(16px,2vw,32px);bottom:clamp(20px,4vh,40px);z-index:48;display:flex;flex-direction:column;align-items:flex-end}.dlfabw a{display:block;text-decoration:none}}');
  var d=document.createElement('div');d.className='dlfabw';d.setAttribute('data-screen-label','Floating CTA');
  d.innerHTML='<a href="/contact" aria-label="견적문의"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg></a><a href="http://pf.kakao.com/_hLxhWX/chat" target="_blank" rel="noopener" aria-label="카카오톡 상담"><svg viewBox="0 0 24 22" fill="currentColor"><path d="M12 1C5.9 1 1 4.9 1 9.7c0 3.1 2 5.8 5.1 7.3l-1.1 4c-.1.4.3.7.6.5l4.7-3.1c.6.1 1.1.1 1.7.1 6.1 0 11-3.9 11-8.7S18.1 1 12 1z"/></svg></a>';
  document.body.appendChild(d);
+ /* 폰: 다른 페이지와 같은 아래쪽 문의 줄 */
+ css('.dlmb{display:none}@media(max-width:767px){body{padding-bottom:calc(53px + env(safe-area-inset-bottom))!important}.dlmb{display:block;position:fixed;left:0;right:0;bottom:0;z-index:55;background:rgba(8,10,16,.96);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-top:1px solid #1d2029;padding-bottom:env(safe-area-inset-bottom);word-break:keep-all}.dlmb div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));height:52px}.dlmb a{display:flex;align-items:center;justify-content:center;gap:6px;color:#fff!important;font:600 13px/1 Pretendard,sans-serif!important;white-space:nowrap;text-decoration:none!important}.dlmb a:first-child{border-right:1px solid #1d2029}.dlmb a:last-child{background:#ff8a00;color:#111!important;font-weight:800!important}}');
+ var m=document.createElement('div');m.className='dlmb';
+ m.innerHTML='<div><a href="tel:01030934930"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#ff8a00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>전화</a><a href="http://pf.kakao.com/_hLxhWX/chat" target="_blank" rel="noopener"><svg width="17" height="17" viewBox="0 0 24 22" fill="#fee500"><path d="M12 1C5.9 1 1 4.9 1 9.7c0 3.1 2 5.8 5.1 7.3l-1.1 4c-.1.4.3.7.6.5l4.7-3.1c.6.1 1.1.1 1.7.1 6.1 0 11-3.9 11-8.7S18.1 1 12 1z"/></svg>카카오 상담</a><a href="/contact"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg>견적문의</a></div>';
+ document.body.appendChild(m);
 }
 
 /* ---------- 기업 홈페이지 제작 사례: 맨 위에 퍼스트 화재특종 손해사정 크게 ---------- */
