@@ -163,13 +163,34 @@ function mainCss(){
  '@media(max-width:899px){'+T+'{width:min(100%,440px)!important;margin:-10px auto!important}}'+
  '@media(max-width:760px){'+P+'::before{inset:0 0 auto;height:260px;background-position:66% 30%;opacity:.5}'+F+'{padding-top:178px!important}'+F+'::before{aspect-ratio:760/404}'+F+' .fb{padding-right:42px!important}'+F+' .fb b{font-size:13px!important;letter-spacing:-.05em!important}'+F+' .fb .fc{top:0!important;bottom:0!important;right:12px!important;margin:auto 0!important}}');
 }
+/* 메인 움직임: 발사대 조명이 숨 쉬고, 두 우주선이 다가와 붙고, 문밖 빛으로 천천히 들어가요 */
+function mainMove(){
+ var P='#dlm #dlm-process',F='#dlm #dlm-fit',T='#dlm #dlm-start .rbt',J=S?'54.2%':'75.4%',Y=S?'50%':'39.5%',R=S?'45.8%':'24.6%',E='cubic-bezier(.3,.05,.15,1)',D=function(n){return 'url('+B+n+'.webp)'};
+ css(P+'::before{animation:dlmP 9s ease-in-out infinite alternate}@keyframes dlmP{from{opacity:.42;transform:scale(1)}to{opacity:.74;transform:scale(1.045)}}'+
+ P+'{overflow:hidden}'+
+ F+' .fbox::after{content:"";position:absolute;z-index:-1;left:0;right:0;top:0;aspect-ratio:'+(S?'760/404':'7/3')+';background:center/cover no-repeat;filter:brightness(.82);-webkit-mask-image:linear-gradient(#000 70%,transparent);mask-image:linear-gradient(#000 70%,transparent);pointer-events:none}'+
+ F+'[data-bg] .fbox::after{background-image:'+D(S?'dock_s':'dock')+'}'+
+ F+' .fbox::before{clip-path:inset(0 '+R+' 0 0);transform:translateX(-5%);transition:transform 3.4s '+E+'}'+
+ F+' .fbox::after{clip-path:inset(0 0 0 '+J+');transform:translateX(7%);transition:transform 3.4s '+E+'}'+
+ F+'[data-on] .fbox::before{transform:translateX(.35%)}'+F+'[data-on] .fbox::after{transform:translateX(-.45%)}'+
+ F+' .fbox .orb{display:block!important;z-index:-1;left:0;right:0;top:0;width:auto;aspect-ratio:'+(S?'760/404':'7/3')+'}'+F+' .fbox .orb>*{display:none}'+
+ F+' .fbox .orb::before{content:"";position:absolute;left:'+J+';top:'+Y+';width:26%;aspect-ratio:1;margin:-13% 0 0 -13%;border-radius:50%;background:radial-gradient(closest-side,rgba(255,196,120,.95),rgba(255,138,0,.38) 28%,rgba(255,138,0,0));mix-blend-mode:screen;opacity:.12;transform:scale(.4)}'+
+ F+'[data-on] .fbox .orb::before{animation:dlmD 2.4s ease-out 2.7s both,dlmG 4s ease-in-out 5.1s infinite alternate}@keyframes dlmD{0%{opacity:.12;transform:scale(.4)}22%{opacity:1;transform:scale(1.25)}100%{opacity:.4;transform:scale(.7)}}@keyframes dlmG{from{opacity:.4;transform:scale(.7)}to{opacity:.62;transform:scale(.82)}}'+
+ '#dlm #dlm-start[data-bg] .rbt{background-image:none!important;overflow:hidden}'+
+ T+'::before{content:"";position:absolute;inset:0;background:center/cover no-repeat;transform-origin:50% 46%;animation:dlmS 14s ease-in-out infinite alternate}#dlm #dlm-start[data-bg] .rbt::before{background-image:'+D('start')+'}@keyframes dlmS{from{transform:scale(1)}to{transform:scale(1.16)}}'+
+ T+'::after{content:"";position:absolute;left:30%;top:8%;width:62%;height:62%;background:radial-gradient(closest-side,rgba(255,206,140,.6),rgba(255,160,60,.18) 50%,rgba(255,160,60,0));mix-blend-mode:screen;animation:dlmL 5s ease-in-out infinite alternate}@keyframes dlmL{from{opacity:.1}to{opacity:.75}}'+
+ '@media(prefers-reduced-motion:reduce){'+P+'::before,'+T+'::before,'+T+'::after,'+F+'[data-on] .fbox .orb::before{animation:none}'+F+' .fbox::before,'+F+' .fbox::after{transition:none;transform:none}}');
+}
+function mainOn(){var f=document.querySelector('#dlm-fit .fbox');if(!f)return false;
+ new IntersectionObserver(function(z){z.forEach(function(q){var e=document.getElementById('dlm-fit');if(q.isIntersecting&&q.intersectionRatio>=.3)e.setAttribute('data-on','');else if(!q.isIntersecting)e.removeAttribute('data-on')})},{threshold:[0,.3]}).observe(f);return true}
+
 /* 사진은 그 구간 가까이 내려왔을 때만 받아서 첫 화면 속도를 지켜요 */
 function mainBg(){
  var e=['dlm-process','dlm-fit','dlm-start'].map(function(i){return document.getElementById(i)});if(!e[0]||!e[1]||!e[2])return false;
  var o=new IntersectionObserver(function(z){z.forEach(function(q){if(q.isIntersecting){q.target.setAttribute('data-bg','');o.unobserve(q.target)}})},{rootMargin:'900px 0px'});
  e.forEach(function(x){o.observe(x)});return true}
 
-function run(){if(path==='/'||/^\/index/.test(path))mainCss();else if(/\/column\/?$/.test(path)){if(LIST)pre(MP);columnCss()}else if(/\/contact\/?$/.test(path)){pre(SG);contactCss()}else if(/\/pricing\/?$/.test(path)){price();talk()}else if(/\/about\/?$/.test(path))pre(HA);else if(/\/process\/?$/.test(path)){pre(HP);css('@media(max-width:760px){section[data-screen-label="02 Steps"]>div>div:last-child>div>article{padding-top:calc(100% + 54px)!important}section[data-screen-label="01 Process Hero"]{padding:120px 20px 48px!important}section[data-screen-label="01 Process Hero"] .dlh1{min-height:48px}section[data-screen-label="01 Process Hero"] .dlh1 b{flex-basis:100%;font-size:14px!important;line-height:23.1px!important}}')}go()}
-function go(){if(/\/column\/?$/.test(location.pathname))wait(column);else if(/\/about\/?$/.test(location.pathname))wait(about);else if(/\/process\/?$/.test(location.pathname))wait(proc);else if(/\/pricing\/?$/.test(location.pathname))wait(priceLit);else if(/\/contact\/?$/.test(location.pathname))wait(contact);else if(location.pathname==='/'||/^\/index/.test(location.pathname)){wait(earth);wait(mainBg)}}
+function run(){if(path==='/'||/^\/index/.test(path)){mainCss();mainMove()}else if(/\/column\/?$/.test(path)){if(LIST)pre(MP);columnCss()}else if(/\/contact\/?$/.test(path)){pre(SG);contactCss()}else if(/\/pricing\/?$/.test(path)){price();talk()}else if(/\/about\/?$/.test(path))pre(HA);else if(/\/process\/?$/.test(path)){pre(HP);css('@media(max-width:760px){section[data-screen-label="02 Steps"]>div>div:last-child>div>article{padding-top:calc(100% + 54px)!important}section[data-screen-label="01 Process Hero"]{padding:120px 20px 48px!important}section[data-screen-label="01 Process Hero"] .dlh1{min-height:48px}section[data-screen-label="01 Process Hero"] .dlh1 b{flex-basis:100%;font-size:14px!important;line-height:23.1px!important}}')}go()}
+function go(){if(/\/column\/?$/.test(location.pathname))wait(column);else if(/\/about\/?$/.test(location.pathname))wait(about);else if(/\/process\/?$/.test(location.pathname))wait(proc);else if(/\/pricing\/?$/.test(location.pathname))wait(priceLit);else if(/\/contact\/?$/.test(location.pathname))wait(contact);else if(location.pathname==='/'||/^\/index/.test(location.pathname)){wait(earth);wait(mainBg);wait(mainOn)}}
 run();
 })();
