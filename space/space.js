@@ -165,13 +165,13 @@ function mainCss(){
 }
 /* 메인 움직임: 발사대 조명이 숨 쉬고, 두 우주선이 다가와 붙고, 문밖 빛으로 천천히 들어가요 */
 function mainMove(){
- var P='#dlm #dlm-process',F='#dlm #dlm-fit',T='#dlm #dlm-start .rbt',J=S?'54.2%':'75.4%',Y=S?'50%':'39.5%',R=S?'45.8%':'24.6%',E='cubic-bezier(.3,.05,.15,1)',D=function(n){return 'url('+B+n+'.webp)'};
+ var P='#dlm #dlm-process',F='#dlm #dlm-fit',T='#dlm #dlm-start .rbt',J=S?'54.2%':'75.4%',Y=S?'52%':'39.5%',R=S?'45.8%':'24.6%',E='cubic-bezier(.3,.05,.15,1)',D=function(n){return 'url('+B+n+'.webp)'};
  css(P+'::before{animation:dlmP 9s ease-in-out infinite alternate}@keyframes dlmP{from{opacity:.42;transform:scale(1)}to{opacity:.74;transform:scale(1.045)}}'+
  P+'{overflow:hidden}'+
  F+' .fbox::after{content:"";position:absolute;z-index:-1;left:0;right:0;top:0;aspect-ratio:'+(S?'760/404':'7/3')+';background:center/cover no-repeat;filter:brightness(.82);-webkit-mask-image:linear-gradient(#000 70%,transparent);mask-image:linear-gradient(#000 70%,transparent);pointer-events:none}'+
  F+'[data-bg] .fbox::after{background-image:'+D(S?'dock_s':'dock')+'}'+
- F+' .fbox::before{clip-path:inset(0 '+R+' 0 0);transform:translateX(-5%);transition:transform 3.4s '+E+'}'+
- F+' .fbox::after{clip-path:inset(0 0 0 '+J+');transform:translateX(7%);transition:transform 3.4s '+E+'}'+
+ F+' .fbox{background:linear-gradient(#04060a,#05070c 34%,#080b13 62%)!important}'+F+' .fbox::before{z-index:-2;clip-path:inset(0 '+R+' 0 0);transform:translateX(-3.6%);transition:transform 3.4s '+E+'}'+
+ F+' .fbox::after{z-index:-2;clip-path:inset(0 0 0 '+J+');transform:translateX(5%);transition:transform 3.4s '+E+'}'+
  F+'[data-on] .fbox::before{transform:translateX(.35%)}'+F+'[data-on] .fbox::after{transform:translateX(-.45%)}'+
  F+' .fbox .orb{display:block!important;z-index:-1;left:0;right:0;top:0;width:auto;aspect-ratio:'+(S?'760/404':'7/3')+'}'+F+' .fbox .orb>*{display:none}'+
  F+' .fbox .orb::before{content:"";position:absolute;left:'+J+';top:'+Y+';width:26%;aspect-ratio:1;margin:-13% 0 0 -13%;border-radius:50%;background:radial-gradient(closest-side,rgba(255,196,120,.95),rgba(255,138,0,.38) 28%,rgba(255,138,0,0));mix-blend-mode:screen;opacity:.12;transform:scale(.4)}'+
