@@ -158,10 +158,10 @@ function mainCss(){
  F+'::before{content:"";position:absolute;z-index:-1;left:0;right:0;top:0;aspect-ratio:7/3;background:center/cover no-repeat;filter:brightness(.82);-webkit-mask-image:linear-gradient(#000 70%,transparent);mask-image:linear-gradient(#000 70%,transparent);pointer-events:none}'+
  '#dlm #dlm-fit[data-bg] .fbox::before{background-image:'+u(S?'dock_s':'dock')+'}'+
  F+' .fb{background:rgba(14,18,28,.86)!important;border-color:#262c3d!important}'+F+' .fb:hover{border-color:rgba(255,138,0,.55)!important}'+
- T+'>*{display:none!important}'+T+'{width:116%!important;max-width:none!important;margin:-20px 0 -20px -14%!important;aspect-ratio:1080/869!important;background:center/cover no-repeat;-webkit-mask-image:radial-gradient(closest-side,#000 62%,transparent);mask-image:radial-gradient(closest-side,#000 62%,transparent)}'+
+ T+'>*{display:none!important}'+T+'{width:116%!important;max-width:none!important;margin:-20px 0 -20px -14%!important;aspect-ratio:1080/869!important;background:center/cover no-repeat;-webkit-mask-image:radial-gradient(closest-side,#000 42%,rgba(0,0,0,.72) 62%,rgba(0,0,0,.25) 82%,transparent);mask-image:radial-gradient(closest-side,#000 42%,rgba(0,0,0,.72) 62%,rgba(0,0,0,.25) 82%,transparent)}'+
  '#dlm #dlm-start[data-bg] .rbt{background-image:'+u('start')+'}'+
  '@media(max-width:899px){'+T+'{width:min(100%,440px)!important;margin:-10px auto!important}}'+
- '@media(max-width:760px){'+P+'::before{inset:0 0 auto;height:260px;background-position:66% 30%;opacity:.5}'+F+'{padding-top:178px!important}'+F+'::before{aspect-ratio:760/404}}');
+ '@media(max-width:760px){'+P+'::before{inset:0 0 auto;height:260px;background-position:66% 30%;opacity:.5}'+F+'{padding-top:178px!important}'+F+'::before{aspect-ratio:760/404}'+F+' .fb b{font-size:13px!important;letter-spacing:-.05em!important}}');
 }
 /* 사진은 그 구간 가까이 내려왔을 때만 받아서 첫 화면 속도를 지켜요 */
 function mainBg(){
