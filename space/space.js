@@ -187,7 +187,7 @@ function mainMove(){
 /* ---------- 메인: 스크롤을 따라 카드 뒤로 날아 내려와 지구에 도착하는 우주선 (폰은 도착 장면만) ---------- */
 function ship(){
  var root=document.getElementById('dlm'),hero=document.getElementById('dlm-hero'),ft=root&&root.querySelector('footer.ft'),first=root&&root.querySelector('.why');if(!root||!hero||!ft||!first)return false;if(calm)return true;
- css('.dlship{position:fixed;left:0;top:0;width:74px;height:0;pointer-events:none;opacity:0;transition:opacity .5s}.dlship.on{opacity:1}.dlship.top{z-index:6}.dlship b{display:block;position:absolute;left:-37px;top:-43px;width:74px;animation:dlshB 3.6s ease-in-out infinite alternate}'+
+ css('.dlship{position:fixed;left:0;top:0;width:0;height:0;pointer-events:none;opacity:0;transition:opacity .5s}.dlship.on{opacity:1}.dlship.top{z-index:6}.dlship b{display:block;position:absolute;left:-37px;top:-43px;width:74px;animation:dlshB 3.6s ease-in-out infinite alternate}'+
  '.dlship img{position:relative;z-index:1;display:block;width:74px!important;height:auto!important;max-width:none!important;filter:drop-shadow(0 0 14px rgba(255,150,50,.28))}'+
  '.dlship i{position:absolute;left:50%;top:80px;width:22px;height:74px;margin-left:-11px;border-radius:50% 50% 50% 50%/12% 12% 88% 88%;background:linear-gradient(rgba(255,236,200,.95),rgba(255,160,50,.75) 28%,rgba(255,110,10,.25) 66%,rgba(255,110,10,0));filter:blur(3px);transform-origin:50% 0;transform:scaleY(var(--f,.35))}@keyframes dlshB{from{transform:translate(-2px,-4px) rotate(-1.5deg)}to{transform:translate(2px,4px) rotate(1.5deg)}}'+
  '@media(min-width:761px){#dlm #dl-relcol.home{background:none!important}}');
