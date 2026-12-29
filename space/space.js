@@ -59,7 +59,7 @@ function earthCss(){
  '@media(prefers-reduced-motion:reduce){.dlsp-e.go .dlsp-l,.dlsp-e.go .dlsp-d{transition:none}.dlsp-d::before,.dlsp-d::after{animation:none!important}}');
 }
 function mk(){var a=document.createElement('div');a.className='dlsp-e';a.innerHTML='<img loading="lazy" src="'+B+'earth_off.webp" alt="밤의 지구와 한반도"><div class="dlsp-l"><img loading="lazy" src="'+B+'earth_on.webp" alt=""></div><div class="dlsp-d"></div>';
-  new IntersectionObserver(function(z){z.forEach(function(q){var r=q.boundingClientRect,v=Math.min(r.bottom,innerHeight)-Math.max(r.top,0);if(q.isIntersecting&&v>r.height*.4)a.classList.add('go');else if(!q.isIntersecting)a.classList.remove('go')})},{threshold:[0,.1,.17,.2,.25,.3,.42,.5,.6]}).observe(a);return a}
+  new IntersectionObserver(function(z){z.forEach(function(q){var r=q.boundingClientRect,v=Math.min(r.bottom,innerHeight)-Math.max(r.top,0);if(q.isIntersecting&&v>r.height*.4){if(a._w)return;a._w=1;if(window.__dlLand&&a.offsetWidth)window.__dlLand(a,function(){if(a._w)a.classList.add('go')});else a.classList.add('go')}else if(!q.isIntersecting&&a._w){a._w=0;a.classList.remove('go');if(window.__dlLand)window.__dlLand.reset()}})},{threshold:[0,.1,.17,.2,.25,.3,.42,.5,.6]}).observe(a);return a}
 function earth(){
  var f=document.querySelector('#dlm footer.ft');if(!f)return false;var top=f.querySelector('.ft-d .ft-top'),mo=f.querySelector('.ft-m');if(!top||!mo||!mo.firstElementChild)return false;
  earthCss();
@@ -184,6 +184,40 @@ function mainMove(){
  T+'::after{content:"";position:absolute;left:30%;top:8%;width:62%;height:62%;background:radial-gradient(closest-side,rgba(255,206,140,.6),rgba(255,160,60,.18) 50%,rgba(255,160,60,0));mix-blend-mode:screen;animation:dlmL 5s ease-in-out infinite alternate}@keyframes dlmL{from{opacity:.1}to{opacity:.75}}'+
  '@media(prefers-reduced-motion:reduce){'+P+'::before,'+T+'::before,'+T+'::after,'+F+'[data-on] .fbox .orb::before{animation:none}'+F+' .fbox::before,'+F+' .fbox::after{transition:none;transform:none}}');
 }
+/* ---------- 메인: 스크롤을 따라 카드 뒤로 날아 내려와 지구에 도착하는 우주선 (폰은 도착 장면만) ---------- */
+function ship(){
+ var root=document.getElementById('dlm'),hero=document.getElementById('dlm-hero'),ft=root&&root.querySelector('footer.ft'),first=root&&root.querySelector('.why');if(!root||!hero||!ft||!first)return false;if(calm)return true;
+ css('.dlship{position:fixed;left:0;top:0;width:74px;height:0;pointer-events:none;opacity:0;transition:opacity .5s}.dlship.on{opacity:1}.dlship.top{z-index:6}.dlship b{display:block;position:absolute;left:-37px;top:-43px;width:74px;animation:dlshB 3.6s ease-in-out infinite alternate}'+
+ '.dlship img{position:relative;z-index:1;display:block;width:74px!important;height:auto!important;max-width:none!important;filter:drop-shadow(0 0 14px rgba(255,150,50,.28))}'+
+ '.dlship i{position:absolute;left:50%;top:80px;width:22px;height:74px;margin-left:-11px;border-radius:50% 50% 50% 50%/12% 12% 88% 88%;background:linear-gradient(rgba(255,236,200,.95),rgba(255,160,50,.75) 28%,rgba(255,110,10,.25) 66%,rgba(255,110,10,0));filter:blur(3px);transform-origin:50% 0;transform:scaleY(var(--f,.35))}@keyframes dlshB{from{transform:translate(-2px,-4px) rotate(-1.5deg)}to{transform:translate(2px,4px) rotate(1.5deg)}}'+
+ '@media(min-width:761px){#dlm #dl-relcol.home{background:none!important}}');
+ var el=document.createElement('div');el.className='dlship';el.innerHTML='<b><i></i><img src="'+B+'ship.webp" alt=""></b>';root.insertBefore(el,first);
+ var pts=[],H=0,x=0,y=0,a=Math.PI,sc=1,lastY=scrollY,lt=0,run=0,idle=0,land=null,gone=false,fl=.35,wide=function(){return innerWidth>760};
+ function map(){H=document.documentElement.scrollHeight;var W=[.93,.07,.95,.06,.94,.07,.94,.5],n=0;pts=[[W[0],hero.offsetHeight*.96]];
+  [].slice.call(root.children).forEach(function(e){if((e.tagName==='SECTION'||e===ft)&&e!==first&&e.offsetHeight){n++;pts.push([W[Math.min(n,W.length-1)],e.getBoundingClientRect().top+scrollY])}})}
+ function goal(){var c=scrollY+innerHeight*.52,i=0;while(i<pts.length-2&&c>pts[i+1][1])i++;var p=pts[i],q=pts[i+1],t=(c-p[1])/(q[1]-p[1]);t=t<0?0:t>1?1:t;t=t*t*t*(t*(t*6-15)+10);
+  return[(p[0]+(q[0]-p[0])*t)*innerWidth,Math.max(110,Math.min(innerHeight-90,p[1]+(q[1]-p[1])*t-scrollY))]}
+ function put(){el.style.transform='translate('+x.toFixed(1)+'px,'+y.toFixed(1)+'px) rotate('+a.toFixed(3)+'rad) scale('+sc.toFixed(3)+')';el.style.setProperty('--f',fl.toFixed(2))}
+ function turn(g,k){var d=(g-a+Math.PI*3)%(Math.PI*2)-Math.PI;a+=d*k}
+ function tick(n){
+  var dt=Math.min(.05,(n-lt)/1000||.016);lt=n;var ox=x,oy=y+lastY,sy=scrollY;
+  if(land){var L=land,d=L.a.querySelector('.dlsp-d').getBoundingClientRect(),t=Math.min(1,(n-L.t)/1900),e=t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2,gx=d.left+d.width/2,gy=d.top+d.height/2,mx=L.x+(gx-L.x)*.15,my=gy-innerHeight*.05;
+   x=(1-e)*(1-e)*L.x+2*(1-e)*e*mx+e*e*gx;y=(1-e)*(1-e)*L.y+2*(1-e)*e*my+e*e*gy;sc=L.s*(1-e)+.1*e;fl=1.1;turn(Math.atan2(x-ox,-(y+sy-oy)),Math.min(1,dt*9));put();lastY=sy;
+   if(t>=1){land=null;gone=true;el.classList.remove('on');el.classList.remove('top');L.done()}
+   else requestAnimationFrame(tick);if(t>=1)run=0;return}
+  if(gone||!wide()){run=0;return}
+  if(document.documentElement.scrollHeight!==H)map();
+  var g=goal(),k=1-Math.exp(-dt*4.2);x+=(g[0]-x)*k;y+=(g[1]-y)*k;sc+=(1-sc)*k;
+  var vx=x-ox,vy=y+sy-oy,sp=Math.sqrt(vx*vx+vy*vy)/dt;if(sp>40)turn(Math.atan2(vx,-vy),1-Math.exp(-dt*6));fl+=(Math.min(1.25,.35+sp/900)-fl)*k;lastY=sy;put();
+  el.classList.toggle('on',sy>innerHeight*.45);
+  if(Math.abs(g[0]-x)+Math.abs(g[1]-y)<.6&&fl<.4)idle+=dt;else idle=0;if(idle>.4){run=0;return}requestAnimationFrame(tick)}
+ function wake(){if(!run&&!gone&&(land||wide())){run=1;idle=0;lt=performance.now();requestAnimationFrame(tick)}}
+ map();var g=goal();x=g[0];y=g[1];put();addEventListener('scroll',wake,{passive:true});addEventListener('resize',function(){map();wake()});wake();
+ window.__dlLand=function(e,done){if(gone||land){done();return}if(!wide()||!el.classList.contains('on')){x=innerWidth*.92;y=Math.max(70,e.getBoundingClientRect().top-10);a=Math.PI*1.2;sc=wide()?1:.72}
+  land={a:e,t:performance.now(),x:x,y:y,s:sc,done:done};lastY=scrollY;el.classList.add('on');el.classList.add('top');wake()};
+ window.__dlLand.reset=function(){gone=false;land=null;el.classList.remove('top');if(!wide())el.classList.remove('on');else{map();wake()}};
+ return true}
+
 /* 메인 폰: "제대로 시작하세요" 구간을 한 화면 안으로. 사진 위에 제목을 얹고 바로가기는 납작하게 */
 function mainShort(){
  var Z='#dlm #dlm-start',M='linear-gradient(transparent,#000 16%,#000 50%,rgba(0,0,0,.35) 76%,transparent)';
@@ -245,6 +279,6 @@ function endPage(){
  d.appendChild(mk());f.parentNode.insertBefore(d,f);return true}
 
 function run(){if(SUB)endCss();if(path==='/'||/^\/index/.test(path)){mainCss();mainMove();mainShort();whyCss()}else if(/\/column\/?$/.test(path)){if(LIST)pre(MP);columnCss()}else if(/\/contact\/?$/.test(path)){pre(SG);contactCss()}else if(/\/pricing\/?$/.test(path)){price();talk()}else if(/\/about\/?$/.test(path))pre(HA);else if(/\/process\/?$/.test(path)){pre(HP);css('@media(max-width:760px){section[data-screen-label="02 Steps"]>div>div:last-child>div>article{padding-top:calc(100% + 54px)!important}section[data-screen-label="01 Process Hero"]{padding:120px 20px 48px!important}section[data-screen-label="01 Process Hero"] .dlh1{min-height:48px}section[data-screen-label="01 Process Hero"] .dlh1 b{flex-basis:100%;font-size:14px!important;line-height:23.1px!important}}')}go()}
-function go(){if(SUB)wait(endPage);if(/\/column\/?$/.test(location.pathname))wait(column);else if(/\/about\/?$/.test(location.pathname))wait(about);else if(/\/process\/?$/.test(location.pathname))wait(proc);else if(/\/pricing\/?$/.test(location.pathname))wait(priceLit);else if(/\/contact\/?$/.test(location.pathname))wait(contact);else if(location.pathname==='/'||/^\/index/.test(location.pathname)){wait(earth);wait(mainBg);wait(mainOn);wait(mainKakao);wait(whyBg)}}
+function go(){if(SUB)wait(endPage);if(/\/column\/?$/.test(location.pathname))wait(column);else if(/\/about\/?$/.test(location.pathname))wait(about);else if(/\/process\/?$/.test(location.pathname))wait(proc);else if(/\/pricing\/?$/.test(location.pathname))wait(priceLit);else if(/\/contact\/?$/.test(location.pathname))wait(contact);else if(location.pathname==='/'||/^\/index/.test(location.pathname)){wait(earth);wait(mainBg);wait(mainOn);wait(mainKakao);wait(whyBg);wait(ship)}}
 run();
 })();
