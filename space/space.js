@@ -3,7 +3,9 @@
 if(window.__dlsp)return;window.__dlsp=1;
 var me=document.currentScript&&document.currentScript.src||'',B=window.__dlspBase||me.replace(/space\.js.*$/,''),calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 var S=innerWidth<=760,HA=S?'about_hero_s.webp':'about_hero.webp',HP=S?'proc_hero_s.webp':'proc_hero.webp',path=location.pathname;
-function pre(u){var l=document.createElement('link');l.rel='preload';l.as='image';l.href=B+u;l.setAttribute('fetchpriority','high');document.head.appendChild(l)}
+/* 첫 화면 사진은 상단 코드(Header Code)가 먼저 부르기 시작해요. 같은 사진이면 그 주소를 그대로 써서 두 번 받지 않아요 */
+function U(n){var h=window.__dlH;return h&&h.n===n?h.u:B+n}
+function pre(u){var l=document.createElement('link');l.rel='preload';l.as='image';l.href=U(u);l.setAttribute('fetchpriority','high');document.head.appendChild(l)}
 function css(t){var s=document.createElement('style');s.textContent=t;document.head.appendChild(s)}
 function c(v){return v<0?0:v>1?1:v}
 addEventListener('error',function(v){var i=v.target;if(!i||i.tagName!=='IMG'||!B||i.src.indexOf(B)!==0)return;var n=+(i.dataset.r||0);if(n<3){i.dataset.r=n+1;setTimeout(function(){i.src=i.src.split('?')[0]+'?r='+(n+1)},600*(n+1))}},true);
@@ -22,7 +24,7 @@ function about(){
  '.dlsp-s{background:linear-gradient(90deg,rgba(5,7,13,.62),rgba(5,7,13,0) 52%),linear-gradient(rgba(5,7,13,.35),rgba(5,7,13,0) 14%,rgba(5,7,13,0) 62%,rgba(5,7,13,.78))}'+
  '@media(max-width:760px){.dlsp-s{background:linear-gradient(rgba(5,7,13,.3),rgba(5,7,13,0) 14%,rgba(5,7,13,0) 42%,rgba(5,7,13,.86) 64%,#05070d 82%)}.dlsp-c img{-webkit-mask-image:linear-gradient(#000 80%,transparent);mask-image:linear-gradient(#000 80%,transparent)}}');
  var w=document.createElement('div');w.className='dlsp-w';sec.parentNode.insertBefore(w,sec);w.appendChild(sec);
- var d=document.createElement('div');d.className='dlsp';d.innerHTML='<div class="dlsp-c"><img src="'+B+HA+'" alt="블랙홀 아래에서 빛을 손에 든 우주인"></div><div class="dlsp-g"></div><canvas aria-hidden="true"></canvas><div class="dlsp-s"></div><div class="dlsp-b"></div><div class="dlsp-o"></div>';
+ var d=document.createElement('div');d.className='dlsp';d.innerHTML='<div class="dlsp-c"><img src="'+U(HA)+'" alt="블랙홀 아래에서 빛을 손에 든 우주인"></div><div class="dlsp-g"></div><canvas aria-hidden="true"></canvas><div class="dlsp-s"></div><div class="dlsp-b"></div><div class="dlsp-o"></div>';
  sec.insertBefore(d,sec.lastElementChild);
  var q=function(s){return d.querySelector(s)},cam=q('.dlsp-c'),gl=q('.dlsp-g'),cv=q('canvas'),sh=q('.dlsp-s'),bl=q('.dlsp-b'),ou=q('.dlsp-o'),x=cv.getContext('2d'),LX=.6247,LY=.6272,W,H,D,iw,ih,ox,oy,P=[],T=[],p=0,t=0,last=0,vis=true;
  cam.style.transformOrigin=LX*100+'% '+LY*100+'%';
@@ -79,7 +81,7 @@ function proc(){
  '@media(prefers-reduced-motion:reduce){.dlpr-h img,.dlpr-p.sk,.dlpr-p.sk i{animation:none}.dlpr-p img{transition:none;transform:none}}');
  var A=['두 사람이 텅 빈 발사대를 바라보는 새벽','발사대에 주황 빛으로 그려진 우주선 설계도','설계도에 우주선의 모습이 입혀지는 장면','불꽃이 튀며 우주선이 조립되는 장면','우주선이 발사되는 장면','우주선이 지구 곁을 도는 장면'];
  function im(i,l){return '<img src="'+B+'proc_'+(i+1)+'.webp" alt="'+A[i]+'"'+(l?' loading="lazy"':'')+'>'}
- var h=document.createElement('div');h.className='dlpr-h';h.innerHTML='<img src="'+B+HP+'" alt="">';he.insertBefore(h,he.firstChild);
+ var h=document.createElement('div');h.className='dlpr-h';h.innerHTML='<img src="'+U(HP)+'" alt="">';he.insertBefore(h,he.firstChild);
  function mob(){[].slice.call(right.children).filter(function(e){return e.tagName==='DIV'}).forEach(function(d,i){var a=d.querySelector('article');if(i<6&&a&&!a.querySelector('.dlpr-m')){var m=document.createElement('div');m.className='dlpr-m';m.innerHTML=im(i,1);a.insertBefore(m,a.children[1]||null)}})}
  var p=document.createElement('div'),cur=-1;p.className='dlpr-p';p.innerHTML=A.map(function(_,i){return im(i)}).join('')+'<i></i>';
  var I=[].slice.call(p.querySelectorAll('img')),nums=function(){return [].slice.call(pin.children[1]?pin.children[1].children:[])};
@@ -292,15 +294,15 @@ function heroCss(){
  css(H+'>div[aria-hidden],'+H+'>div:not(.dlhr):not([style*="max-width"]){visibility:hidden}'+
  '.dlhr{position:absolute;top:66px;right:max(0px,calc((100% - 1560px)/2));width:min(84vw,1280px);aspect-ratio:7/3;pointer-events:none;-webkit-mask-image:'+V+';mask-image:'+V+'}'+
  '.dlhr>div{position:absolute;inset:0;-webkit-mask-image:'+G+';mask-image:'+G+'}'+
- '.dlhr img{display:block;width:100%!important;height:100%!important;max-width:none!important;object-fit:cover;transform-origin:72% 50%;animation:dlhrI 1.4s ease-out both,dlhrZ 16s cubic-bezier(.2,.6,.3,1) both}@keyframes dlhrI{from{opacity:0}}@keyframes dlhrZ{from{transform:scale(1.07)}}'+
+ '.dlhr img{display:block;width:100%!important;height:100%!important;max-width:none!important;object-fit:cover;transform-origin:72% 50%;animation:dlhrI .5s ease-out both,dlhrZ 16s cubic-bezier(.2,.6,.3,1) both}@keyframes dlhrI{from{opacity:0}}@keyframes dlhrZ{from{transform:scale(1.07)}}'+
  '.dlhr i{position:absolute;width:150px;height:150px;margin:-75px;border-radius:50%;background:radial-gradient(closest-side,var(--k),transparent);mix-blend-mode:screen;opacity:0;animation:dlhrS 6s ease-in-out infinite}@keyframes dlhrS{0%,100%{opacity:.08;transform:scale(.6)}50%{opacity:.75;transform:scale(1)}}'+
- '@media(max-width:760px){.dlhr{top:0;left:0;right:0;width:100%;height:100%;aspect-ratio:auto}.dlhr>div{-webkit-mask-image:none;mask-image:none}.dlhr img{object-position:60% 0;filter:brightness(.42)}.dlhr i{display:none}}'+
+ '@media(max-width:760px){.dlhr img{animation-name:none,dlhrZ}.dlhr{top:0;left:0;right:0;width:100%;height:100%;aspect-ratio:auto}.dlhr>div{-webkit-mask-image:none;mask-image:none}.dlhr img{object-position:60% 0;filter:brightness(.42)}.dlhr i{display:none}}'+
  '@media(prefers-reduced-motion:reduce){.dlhr img,.dlhr i{animation:none}}');
 }
 function hero(){
  var h=[].slice.call(document.querySelectorAll('section[data-screen-label="'+HL+'"]')).filter(function(e){return !e.closest('.dl-pre')})[0];if(!h)return false;
  var d=document.createElement('div'),st=HERO==='work_hero'?[[35.6,28.6,'#fff3d8'],[45.4,15,'#ffffff'],[51.8,33.3,'#7fb4ff'],[62,40,'#ff9db4']]:[];d.className='dlhr';
- d.innerHTML='<div><img src="'+B+HS+'" alt="">'+st.map(function(a,i){return '<i style="left:'+a[0]+'%;top:'+a[1]+'%;--k:'+a[2]+'66;animation-delay:'+i*1.5+'s"></i>'}).join('')+'</div>';
+ d.innerHTML='<div><img src="'+U(HS)+'" alt="" fetchpriority="high">'+st.map(function(a,i){return '<i style="left:'+a[0]+'%;top:'+a[1]+'%;--k:'+a[2]+'66;animation-delay:'+i*1.5+'s"></i>'}).join('')+'</div>';
  h.insertBefore(d,h.firstChild);return true}
 
 /* ---------- 소개 "네 가지 약속": 사진 네 장을 같은 크기로, 우주 사진으로 ---------- */
@@ -317,13 +319,13 @@ function detailCss(){
  css(H+'{position:relative}'+H+' .bgt{visibility:hidden}'+H+'>.k-in{position:relative;z-index:1}'+
  '.dldt{position:absolute;z-index:0;top:62px;right:'+(W?'max(-5vw,calc((100% - 1704px)/2))':'max(0px,calc((100% - 1560px)/2))')+';width:min(84vw,1280px);aspect-ratio:7/3;pointer-events:none;-webkit-mask-image:'+V+';mask-image:'+V+'}'+
  '.dldt>div{position:absolute;inset:0;-webkit-mask-image:'+G+';mask-image:'+G+'}'+
- '.dldt img{display:block;width:100%!important;height:100%!important;max-width:none!important;object-fit:cover;transform-origin:72% 50%;animation:dldtI 1.4s ease-out both,dldtZ 16s cubic-bezier(.2,.6,.3,1) both}@keyframes dldtI{from{opacity:0}}@keyframes dldtZ{from{transform:scale(1.07)}}'+
- '@media(max-width:760px){.dldt{top:0;left:0;right:0;width:100%;height:min(100%,560px);aspect-ratio:auto}.dldt>div{-webkit-mask-image:none;mask-image:none}.dldt img{filter:brightness('+(/company|hospital|branding|maintenance/.test(DT)?'.32':'.42')+')}}'+
+ '.dldt img{display:block;width:100%!important;height:100%!important;max-width:none!important;object-fit:cover;transform-origin:72% 50%;animation:dldtI .5s ease-out both,dldtZ 16s cubic-bezier(.2,.6,.3,1) both}@keyframes dldtI{from{opacity:0}}@keyframes dldtZ{from{transform:scale(1.07)}}'+
+ '@media(max-width:760px){.dldt img{animation-name:none,dldtZ}.dldt{top:0;left:0;right:0;width:100%;height:min(100%,560px);aspect-ratio:auto}.dldt>div{-webkit-mask-image:none;mask-image:none}.dldt img{filter:brightness('+(/company|hospital|branding|maintenance/.test(DT)?'.32':'.42')+')}}'+
  '@media(prefers-reduced-motion:reduce){.dldt img{animation:none}}');
 }
 function detail(){
  var h=[].slice.call(document.querySelectorAll('.k-hero')).filter(function(e){return !e.closest('.dl-pre')})[0];if(!h)return false;
- var d=document.createElement('div');d.className='dldt';d.innerHTML='<div><img src="'+B+DI+'" alt=""></div>';h.insertBefore(d,h.firstChild);return true}
+ var d=document.createElement('div');d.className='dldt';d.innerHTML='<div><img src="'+U(DI)+'" alt="" fetchpriority="high"></div>';h.insertBefore(d,h.firstChild);return true}
 
 /* ---------- 서비스 상세 중간: 빈칸 메우기, 단계 항로, 칸마다 켜지는 빛, 간격 줄이기 ---------- */
 function midCss(){
