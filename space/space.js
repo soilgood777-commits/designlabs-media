@@ -46,8 +46,7 @@ function about(){
  return true}
 
 /* ---------- 메인 맨 아래: 불이 켜지는 지구 ---------- */
-function earth(){
- var f=document.querySelector('#dlm footer.ft');if(!f)return false;var top=f.querySelector('.ft-d .ft-top'),mo=f.querySelector('.ft-m');if(!top||!mo||!mo.firstElementChild)return false;
+function earthCss(){
  css('@property --dlr{syntax:"<percentage>";inherits:true;initial-value:0%}'+
  '#dlm .ft{overflow:hidden}#dlm .ft-top{border-bottom:0!important;padding-bottom:0!important;position:relative;z-index:2}#dlm .ft-mid{position:relative;z-index:2;padding-top:0!important}'+
  '.dlsp-e{position:relative;width:100vw;left:50%;margin:-5vw 0 -3vw -50vw;aspect-ratio:2560/1097;-webkit-mask-image:linear-gradient(transparent,#000 12%,#000 70%,transparent);mask-image:linear-gradient(transparent,#000 12%,#000 70%,transparent);pointer-events:none}'+
@@ -58,8 +57,12 @@ function earth(){
  '.dlsp-d::before,.dlsp-d::after{content:"";position:absolute;inset:-4px;border:1.5px solid #FFB45E;border-radius:50%;opacity:0}.dlsp-e.go .dlsp-d::before{animation:dlspR 3s ease-out 1s infinite}.dlsp-e.go .dlsp-d::after{animation:dlspR 3s ease-out 2.2s infinite}@keyframes dlspR{0%{transform:scale(1);opacity:.9}100%{transform:scale(9);opacity:0}}'+
  '.ft-m .dlsp-e{width:240vw;margin:-14px 0 -30px -115.7vw}'+
  '@media(prefers-reduced-motion:reduce){.dlsp-e.go .dlsp-l,.dlsp-e.go .dlsp-d{transition:none}.dlsp-d::before,.dlsp-d::after{animation:none!important}}');
- function mk(){var a=document.createElement('div');a.className='dlsp-e';a.innerHTML='<img loading="lazy" src="'+B+'earth_off.webp" alt="밤의 지구와 한반도"><div class="dlsp-l"><img loading="lazy" src="'+B+'earth_on.webp" alt=""></div><div class="dlsp-d"></div>';
+}
+function mk(){var a=document.createElement('div');a.className='dlsp-e';a.innerHTML='<img loading="lazy" src="'+B+'earth_off.webp" alt="밤의 지구와 한반도"><div class="dlsp-l"><img loading="lazy" src="'+B+'earth_on.webp" alt=""></div><div class="dlsp-d"></div>';
   new IntersectionObserver(function(z){z.forEach(function(q){var r=q.boundingClientRect,v=Math.min(r.bottom,innerHeight)-Math.max(r.top,0);if(q.isIntersecting&&v>r.height*.4)a.classList.add('go');else if(!q.isIntersecting)a.classList.remove('go')})},{threshold:[0,.1,.17,.2,.25,.3,.42,.5,.6]}).observe(a);return a}
+function earth(){
+ var f=document.querySelector('#dlm footer.ft');if(!f)return false;var top=f.querySelector('.ft-d .ft-top'),mo=f.querySelector('.ft-m');if(!top||!mo||!mo.firstElementChild)return false;
+ earthCss();
  top.after(mk());mo.firstElementChild.after(mk());return true}
 
 /* ---------- 제작 과정: 우주선이 완성돼 날아가는 여섯 장면 ---------- */
@@ -203,7 +206,27 @@ function mainBg(){
  var o=new IntersectionObserver(function(z){z.forEach(function(q){if(q.isIntersecting){q.target.setAttribute('data-bg','');o.unobserve(q.target)}})},{rootMargin:'900px 0px'});
  e.forEach(function(x){o.observe(x)});return true}
 
-function run(){if(path==='/'||/^\/index/.test(path)){mainCss();mainMove();mainShort()}else if(/\/column\/?$/.test(path)){if(LIST)pre(MP);columnCss()}else if(/\/contact\/?$/.test(path)){pre(SG);contactCss()}else if(/\/pricing\/?$/.test(path)){price();talk()}else if(/\/about\/?$/.test(path))pre(HA);else if(/\/process\/?$/.test(path)){pre(HP);css('@media(max-width:760px){section[data-screen-label="02 Steps"]>div>div:last-child>div>article{padding-top:calc(100% + 54px)!important}section[data-screen-label="01 Process Hero"]{padding:120px 20px 48px!important}section[data-screen-label="01 Process Hero"] .dlh1{min-height:48px}section[data-screen-label="01 Process Hero"] .dlh1 b{flex-basis:100%;font-size:14px!important;line-height:23.1px!important}}')}go()}
-function go(){if(/\/column\/?$/.test(location.pathname))wait(column);else if(/\/about\/?$/.test(location.pathname))wait(about);else if(/\/process\/?$/.test(location.pathname))wait(proc);else if(/\/pricing\/?$/.test(location.pathname))wait(priceLit);else if(/\/contact\/?$/.test(location.pathname))wait(contact);else if(location.pathname==='/'||/^\/index/.test(location.pathname)){wait(earth);wait(mainBg);wait(mainOn);wait(mainKakao)}}
+/* ---------- 서브페이지 끝: 칼럼은 납작하게, 마지막은 메인처럼 지구 ---------- */
+var SUB=/^\/(about|services|portfolio|process|pricing)\/?$/.test(path);
+function endCss(){
+ var C='html #dl-relcol',N='.dlend';earthCss();
+ css(C+'{padding-top:clamp(40px,4vw,60px)!important;padding-bottom:clamp(24px,2.4vw,36px)!important;background:none!important;border-top:1px solid #151a28}'+C+' .bgw{display:none!important}'+
+ C+' .top{align-items:center!important;margin-bottom:20px!important;gap:12px!important}'+C+' .eb{margin-bottom:8px!important}'+C+' h2{font-size:clamp(19px,1.9vw,28px)!important;line-height:1.35!important}'+C+' h2 br{display:none}'+
+ C+' .ar{width:42px!important;height:42px!important}'+C+' .all{height:42px!important;font-size:14px!important;padding:0 18px!important}'+C+' .g{gap:16px!important}'+
+ C+' a.k{flex-basis:clamp(240px,22vw,320px)!important;aspect-ratio:16/10!important;border-radius:16px!important}'+C+' a.k .n{display:none}'+C+' a.k .t{left:18px;right:18px;bottom:16px;font-size:15.5px!important;line-height:1.4!important}'+C+' a.k .t:after{display:none!important}'+
+ N+'{position:relative;overflow:hidden;color:#fff;text-align:center}'+N+' .dlsp-e{width:100%;left:0;margin:0;aspect-ratio:2560/1040}'+
+ N+'-t{position:absolute;z-index:2;left:20px;right:20px;top:clamp(36px,4.2vw,72px)}'+N+'-t small{display:block;font:600 12.5px Kanit,Pretendard,sans-serif;letter-spacing:.28em;color:#ff8a00}'+
+ N+'-t h2{margin:12px 0 0;font:700 clamp(25px,3vw,48px)/1.3 Pretendard,sans-serif;letter-spacing:-.03em;color:#fff}'+N+'-t h2 b{font-weight:700;color:#ff8a00}'+
+ N+'-t a{display:inline-flex;align-items:center;gap:10px;height:50px;margin-top:20px;padding:0 28px;border-radius:99px;background:#ff8a00;color:#111;font:700 16px Pretendard,sans-serif;text-decoration:none;transition:transform .3s,box-shadow .3s}'+N+'-t a:hover{color:#111;transform:translateY(-3px);box-shadow:0 12px 34px rgba(255,138,0,.4)}'+
+ '@media(max-width:760px){'+C+' .ctl .ar{display:none!important}'+C+' .all{height:34px!important;font-size:13px!important;padding:0 14px!important}'+C+' .eb{display:none!important}'+C+' .top{flex-wrap:nowrap!important}'+C+' h2{font-size:17px!important}'+C+' a.k{flex-basis:62%!important}'+C+' a.k .t{font-size:14px!important;left:14px;right:14px;bottom:13px}'+
+ N+'-t{position:relative;top:0;padding-top:34px}'+N+' .dlsp-e{width:210vw;margin:-26px 0 -34px -51.2vw}}');
+}
+function endPage(){
+ var r=document.getElementById('dl-relcol'),f=r&&r.nextElementSibling;if(!f||f.tagName!=='FOOTER')return false;if(document.querySelector('.dlend'))return true;
+ var d=document.createElement('section');d.className='dlend';d.innerHTML='<div class="dlend-t"><small>LET\'S BUILD TOGETHER</small><h2>다음 홈페이지<br><b>디자인랩스와 시작하세요</b></h2><a href="/contact">프로젝트 문의하기 →</a></div>';
+ d.appendChild(mk());f.parentNode.insertBefore(d,f);return true}
+
+function run(){if(SUB)endCss();if(path==='/'||/^\/index/.test(path)){mainCss();mainMove();mainShort()}else if(/\/column\/?$/.test(path)){if(LIST)pre(MP);columnCss()}else if(/\/contact\/?$/.test(path)){pre(SG);contactCss()}else if(/\/pricing\/?$/.test(path)){price();talk()}else if(/\/about\/?$/.test(path))pre(HA);else if(/\/process\/?$/.test(path)){pre(HP);css('@media(max-width:760px){section[data-screen-label="02 Steps"]>div>div:last-child>div>article{padding-top:calc(100% + 54px)!important}section[data-screen-label="01 Process Hero"]{padding:120px 20px 48px!important}section[data-screen-label="01 Process Hero"] .dlh1{min-height:48px}section[data-screen-label="01 Process Hero"] .dlh1 b{flex-basis:100%;font-size:14px!important;line-height:23.1px!important}}')}go()}
+function go(){if(SUB)wait(endPage);if(/\/column\/?$/.test(location.pathname))wait(column);else if(/\/about\/?$/.test(location.pathname))wait(about);else if(/\/process\/?$/.test(location.pathname))wait(proc);else if(/\/pricing\/?$/.test(location.pathname))wait(priceLit);else if(/\/contact\/?$/.test(location.pathname))wait(contact);else if(location.pathname==='/'||/^\/index/.test(location.pathname)){wait(earth);wait(mainBg);wait(mainOn);wait(mainKakao)}}
 run();
 })();
