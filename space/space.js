@@ -139,7 +139,7 @@ function contact(){
 
 /* ---------- 칼럼: 출발 전에 별 지도를 보는 우주인(목록만), 배경은 다른 페이지와 같은 밤하늘색 ---------- */
 var MP=S?'map_s.webp':'map.webp',LIST=!/bmode=/.test(location.search);
-function columnCss(){css('html{overflow-x:visible!important}body{overflow-x:clip!important;overflow-y:visible!important}html,body,.section_wrap,.section_wrap .doz_row,#dl-post-hero{background-color:#05070d!important}')}
+function columnCss(){css('html{overflow-x:visible!important}body{overflow-x:clip!important;overflow-y:visible!important}html,body,.section_wrap,.section_wrap .doz_row,#dl-post-hero{background-color:#05070d!important}'+(LIST?'#dl-board{min-height:clamp(458px,calc(158px + 34.4vw),686px)}@media(max-width:399px){#dl-board{min-height:486px}}@media(max-width:374px){#dl-board{min-height:535px}}':''))}
 function column(){
  var b=document.querySelector('#dl-board'),r=b&&b.shadowRoot;if(!r||!r.querySelector('.dl-hdr'))return false;
  var H='section[data-screen-label="Board Hero"]',t=document.createElement('style');
