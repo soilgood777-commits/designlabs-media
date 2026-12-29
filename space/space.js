@@ -100,13 +100,24 @@ function price(){
  S+'>div:nth-of-type(2){margin-top:22px!important}'+S+' h2,'+S+'>p{text-shadow:0 1px 10px #000}'+
  '@media(prefers-reduced-motion:reduce){'+S+'::before{transition:none;transform:none!important}}');
 }
+/* 비용안내 "함께 정해요": 빈 칸 대신 사진, 버튼은 한 줄로 */
+function talk(){
+ var S='section[data-screen-label="04 Consult Form"]',X=S+'>div',G=X+'>div',L=G+'>div:first-child',R=G+'>div:last-child';
+ css(X+'{background:linear-gradient(0deg,rgba(5,7,13,.92),rgba(5,7,13,.35) 38%,rgba(5,7,13,0) 60%),url('+B+'talk.webp) 50% 40%/cover no-repeat,#05070d!important;padding:clamp(32px,3.2vw,48px)!important}'+
+ G+'{display:block!important}'+L+'{position:static!important}'+L+'>div:last-child{flex-flow:row wrap!important;gap:8px 22px!important;margin-top:18px!important}'+
+ R+'{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px!important;margin-top:34px}'+
+ R+'>a{padding:14px 18px!important;border-radius:14px!important}'+R+'>a:not(:nth-child(3)){background:rgba(10,12,18,.78)!important;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}'+
+ '@media(max-width:760px){'+X+'{background:#0b0d13!important;padding:min(46vw,200px) 20px 22px!important}'+
+ X+'::before{content:"";position:absolute;left:0;right:0;top:0;aspect-ratio:5/3;background:url('+B+'talk_s.webp) center/cover no-repeat;-webkit-mask-image:linear-gradient(#000 60%,transparent);mask-image:linear-gradient(#000 60%,transparent)}'+
+ G+'{position:relative}'+R+'{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px!important;margin-top:22px}'+R+'>a{padding:13px 14px!important}'+R+'>a>span:last-child{display:none}'+R+'>a>span>span:last-child{font-size:13px!important}}');
+}
 /* 폰에는 마우스가 없으니, 화면에 들어온 카드의 사진이 켜져요 */
 function priceLit(){
  var c=[].slice.call(document.querySelectorAll('section[data-screen-label="02 Plans"] article')).filter(function(e){return !e.closest('.dl-pre')});if(c.length<3)return false;
  var m=matchMedia('(hover:none),(max-width:760px)'),o=new IntersectionObserver(function(z){z.forEach(function(q){if(q.isIntersecting&&m.matches)q.target.setAttribute('data-lit','');else q.target.removeAttribute('data-lit')})},{rootMargin:'-25% -30% -50% -30%'});
  c.forEach(function(e){o.observe(e)});return true}
 
-function run(){if(/\/pricing\/?$/.test(path))price();else if(/\/about\/?$/.test(path))pre(HA);else if(/\/process\/?$/.test(path)){pre(HP);css('@media(max-width:760px){section[data-screen-label="02 Steps"]>div>div:last-child>div>article{padding-top:calc(100% + 54px)!important}section[data-screen-label="01 Process Hero"]{padding:120px 20px 48px!important}section[data-screen-label="01 Process Hero"] .dlh1{min-height:48px}section[data-screen-label="01 Process Hero"] .dlh1 b{flex-basis:100%;font-size:14px!important;line-height:23.1px!important}}')}go()}
+function run(){if(/\/pricing\/?$/.test(path)){price();talk()}else if(/\/about\/?$/.test(path))pre(HA);else if(/\/process\/?$/.test(path)){pre(HP);css('@media(max-width:760px){section[data-screen-label="02 Steps"]>div>div:last-child>div>article{padding-top:calc(100% + 54px)!important}section[data-screen-label="01 Process Hero"]{padding:120px 20px 48px!important}section[data-screen-label="01 Process Hero"] .dlh1{min-height:48px}section[data-screen-label="01 Process Hero"] .dlh1 b{flex-basis:100%;font-size:14px!important;line-height:23.1px!important}}')}go()}
 function go(){if(/\/about\/?$/.test(location.pathname))wait(about);else if(/\/process\/?$/.test(location.pathname))wait(proc);else if(/\/pricing\/?$/.test(location.pathname))wait(priceLit);else if(location.pathname==='/'||/^\/index/.test(location.pathname))wait(earth)}
 run();
 })();
