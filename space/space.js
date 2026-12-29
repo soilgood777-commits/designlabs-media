@@ -122,7 +122,7 @@ var SG=S?'sig_s.webp':'sig.webp';
 function contactCss(){
  var C='section[data-screen-label="02 Channels"]>div>a',H='section[data-screen-label="01 Inquiry Hero"]',M='linear-gradient(#000 78%,transparent)';
  css(H+'>div[aria-hidden]{visibility:hidden}'+
- '.dlct{position:absolute;right:9%;top:64px;height:calc(100% - 64px);aspect-ratio:7/3;pointer-events:none;-webkit-mask-image:'+M+';mask-image:'+M+'}'+
+ '.dlct{position:absolute;right:9%;top:64px;width:min(82vw,1240px);aspect-ratio:7/3;pointer-events:none;-webkit-mask-image:'+M+';mask-image:'+M+'}'+
  '.dlct img{display:block;width:100%!important;height:100%!important;max-width:none!important;object-fit:cover;-webkit-mask-image:linear-gradient(90deg,transparent,#000 45%,#000 84%,transparent);mask-image:linear-gradient(90deg,transparent,#000 45%,#000 84%,transparent);animation:dlctI 1.6s ease-out both}@keyframes dlctI{from{opacity:0}}'+
  '.dlct i{position:absolute;left:67.8%;top:12.6%;width:0;height:0}.dlct i::before,.dlct i::after{content:"";position:absolute;width:260px;height:260px;margin:-130px;border:1px solid #FFB45E;border-radius:50%;opacity:0;animation:dlctR 4.5s ease-in infinite}.dlct i::after{animation-delay:2.25s}@keyframes dlctR{0%{transform:scale(1);opacity:0}25%{opacity:.34}90%{opacity:.6}100%{transform:scale(.04);opacity:0}}'+
  '@media(min-width:761px){section[data-screen-label="03 Inquiry Form"]>div{overflow:clip!important}}'+
