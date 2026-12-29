@@ -267,7 +267,7 @@ function hero(){
 function vowCss(){
  var L='section[data-screen-label="03 Principles"]>div>div:last-child',R=L+'>div',I=R+'>div:first-child',X=R+'>div:last-child';
  css(I+'{aspect-ratio:16/9!important;border-radius:16px!important}'+[1,2,3,4].map(function(i){return R+':nth-child('+i+')>div:first-child>img{content:url('+B+'vow_'+i+(S?'_s':'')+'.webp)}'}).join('')+
- '@media(min-width:900px){'+L+'{gap:clamp(40px,4.4vw,72px)!important}'+R+'{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;gap:clamp(32px,5vw,88px)!important}'+R+':nth-child(even)>div:last-child{padding-left:clamp(0px,5vw,88px)}'+X+' p{max-width:460px!important}}');
+ '@media(min-width:900px){'+L+'{gap:clamp(40px,4.4vw,72px)!important}'+R+'{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;gap:clamp(32px,5vw,88px)!important}'+X+' p{max-width:460px!important}}');
 }
 
 /* ---------- 서비스 상세 9곳: 첫 화면 문구에 맞는 우주 사진 ---------- */
