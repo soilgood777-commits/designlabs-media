@@ -276,9 +276,9 @@ function whyCss(){
  css(W+'{padding-top:clamp(56px,8vw,120px)!important;padding-bottom:clamp(48px,7vw,104px)!important}'+W+' .why-g{gap:clamp(22px,3vw,48px)!important}'+W+' .why-ex p{text-wrap:balance;word-break:keep-all}'+
  K+'{display:block!important;height:auto!important;aspect-ratio:3/4.15;padding:0!important;border:1px solid #232838!important;border-radius:22px!important;overflow:hidden!important;background:#07090f!important}'+K+':hover{border-color:rgba(255,138,0,.7)!important}'+
  K+' .im{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;aspect-ratio:auto!important;border-radius:0!important;background:none!important}'+K+' .im img{display:none!important}'+
- K+' .im>div{background:center top/cover no-repeat;animation:dlmW 16s ease-in-out infinite alternate;filter:brightness(.92);transition:filter .7s!important}@keyframes dlmW{from{transform:scale(1)}to{transform:scale(1.09)}}'+
- W+' .cw:nth-child(even) .card .im>div{animation-direction:alternate-reverse}'+K+':hover .im>div{filter:brightness(1.22)}'+
- K+' .im>span{opacity:1!important;background:linear-gradient(rgba(5,7,12,0) 38%,rgba(5,7,12,.78) 62%,rgba(5,7,12,.96) 84%)!important}'+
+ K+' .im>div{background:center top/cover no-repeat;animation:dlmW 16s ease-in-out infinite alternate;filter:brightness(1);transition:filter .7s!important}@keyframes dlmW{from{transform:scale(1)}to{transform:scale(1.09)}}'+
+ W+' .cw:nth-child(even) .card .im>div{animation-direction:alternate-reverse}'+K+':hover .im>div{filter:brightness(1.08)}'+
+ K+' .im>span{opacity:1!important;background:linear-gradient(rgba(5,7,12,0) 30%,rgba(5,7,12,.62) 46%,rgba(5,7,12,.93) 58%,rgba(5,7,12,.98) 80%)!important}@media(min-width:1200px){'+K+' .im>span{background:linear-gradient(rgba(5,7,12,0) 42%,rgba(5,7,12,.6) 58%,rgba(5,7,12,.94) 70%,rgba(5,7,12,.98) 88%)!important}}'+
  [1,2,3,4].map(function(i){return W+'[data-bg] .cw:nth-child('+i+') .card .im>div{background-image:url('+B+'why_'+i+'.webp)}'}).join('')+
  K+' .bd{position:absolute!important;left:0;right:0;bottom:0;padding:clamp(20px,1.7vw,30px)!important}'+K+' h3{margin-top:8px!important}'+K+' p{margin-top:10px!important;padding:0!important;line-height:1.62!important}'+
  '@media(min-width:1024px){'+W+' .cards{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:18px!important}'+K+' h3{font-size:clamp(17px,1.4vw,23px)!important}'+K+' p{font-size:15px!important}}'+
