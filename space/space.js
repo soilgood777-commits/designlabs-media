@@ -346,6 +346,34 @@ function vowCss(){
  '@media(min-width:900px){'+L+'{gap:clamp(40px,4.4vw,72px)!important}'+R+'{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;gap:clamp(32px,5vw,88px)!important}'+X+' p{max-width:460px!important}}');
 }
 
+/* ---------- 소개 "한 사람이 끝까지": 같은 우주인 한 명이 네 단계를 하는 사진, 빛이 이어서 지나가면 차례로 켜짐 ---------- */
+function oneCss(){
+ var G='.dlone',C=G+'>.dloc',F=C+'>.dlof',E='cubic-bezier(.2,.7,.2,1)';
+ css(G+'{position:relative;border-top:0!important}'+C+'{border:0!important;background:none!important}'+C+'>span:first-of-type{display:none!important}'+
+ C+'>div:not(.dlof){transition:none}'+C+'>.dlon0{display:none!important}'+
+ F+'{position:relative;overflow:hidden;border-radius:16px;aspect-ratio:4/3;background:#0b101c;box-shadow:0 0 0 1px #2a2d36;transition:box-shadow .7s '+E+'}'+
+ F+' img{display:block;width:100%!important;height:100%!important;max-width:none!important;object-fit:cover;transform:scale(1.08);filter:brightness(.42) saturate(.45);transition:filter 1s ease,transform 1.8s '+E+'}'+
+ F+'::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 58%,rgba(5,7,12,.62));pointer-events:none}'+
+ F+' b{position:absolute;left:14px;bottom:10px;z-index:1;font:700 34px/1 Kanit,Pretendard,sans-serif;color:rgba(255,255,255,.5);transition:color .7s,text-shadow .7s}'+
+ C+'.on>.dlof{box-shadow:0 0 0 1px rgba(255,154,46,.6),0 18px 50px rgba(255,138,0,.16)}'+C+'.on>.dlof img{filter:none;transform:none}'+C+'.on>.dlof b{color:#ff9a2e;text-shadow:0 1px 14px rgba(5,7,12,.7),0 0 22px rgba(255,138,0,.5)}'+
+ G+'::before,'+G+'::after{content:"";position:absolute;pointer-events:none}'+
+ C+'::before{content:"";position:absolute;width:11px;height:11px;box-sizing:border-box;border-radius:50%;background:#070a12;border:1.5px solid #6d5a42;z-index:2;transition:background .5s,border-color .5s,box-shadow .5s}'+C+'.on::before{background:#ff9a2e;border-color:#ffd9a8;box-shadow:0 0 14px 3px rgba(255,138,0,.6)}'+
+ '@media(min-width:900px){'+G+'{gap:clamp(16px,1.7vw,28px)!important;padding-top:44px}'+C+'{padding:0!important}'+C+'>.dlof{margin-bottom:24px}'+
+ G+'::before{left:0;right:0;top:17px;height:1px;background:repeating-linear-gradient(90deg,rgba(255,226,190,.4) 0 2px,transparent 2px 9px)}'+
+ G+'::after{left:0;top:-3px;height:41px;z-index:3;width:calc(100%*var(--p,0));background:radial-gradient(circle at calc(100% - 20px) 50%,#fff 0 2.5px,rgba(255,190,110,.95) 4.5px,rgba(255,138,0,.35) 10px,transparent 20px),linear-gradient(90deg,rgba(255,138,0,.15),#ff9a2e) 0 50%/calc(100% - 20px) 2px no-repeat;opacity:var(--o,0);transition:opacity .5s}'+C+'::before{left:0;top:-33px}}'+
+ '@media(max-width:899px){'+G+'{display:block!important;padding-left:28px}'+C+'{display:block!important;padding:0 0 40px!important}'+C+':last-of-type{padding-bottom:0!important}'+C+'>.dlof{aspect-ratio:16/10;margin-bottom:18px}'+C+'>div:not(.dlof):not(.dlon0){padding-top:0!important}'+C+'>h3{margin-top:8px!important;font-size:22px!important}'+C+'>p{margin-top:8px!important}'+
+ G+'::before{left:5px;top:6px;bottom:0;width:1px;background:repeating-linear-gradient(rgba(255,226,190,.4) 0 2px,transparent 2px 9px)}'+
+ G+'::after{left:-14px;top:0;width:39px;z-index:3;height:calc(100%*var(--p,0));background:radial-gradient(circle at 50% calc(100% - 20px),#fff 0 2.5px,rgba(255,190,110,.95) 4.5px,rgba(255,138,0,.35) 10px,transparent 20px),linear-gradient(rgba(255,138,0,.15),#ff9a2e) 50% 0/2px calc(100% - 20px) no-repeat;opacity:var(--o,0);transition:opacity .5s}'+C+'::before{left:-28px;top:6px}}'+
+ '@media(prefers-reduced-motion:reduce){'+F+' img{transition:none}}');
+}
+function one(){
+ var s=[].slice.call(document.querySelectorAll('section[data-screen-label="04 One Team"]')).filter(function(e){return !e.closest('.dl-pre')})[0],g=s&&s.querySelector(':scope>div>div:last-child');if(!g||g.children.length!==4)return false;
+ var li=[].slice.call(g.children),m=0,k=0;g.classList.add('dlone');
+ li.forEach(function(e,i){var f=document.createElement('div'),n=e.querySelector(':scope>div');e.classList.add('dloc');if(n)n.classList.add('dlon0');f.className='dlof';f.innerHTML='<img src="'+B+'one_'+(i+1)+'.webp" alt="" loading="lazy" style="object-position:'+[62,58,64,72][i]+'% 50%"><b>0'+(i+1)+'</b>';e.insertBefore(f,e.firstChild)});
+ function go(){k=0;var r=g.getBoundingClientRect(),h=innerHeight,w=innerWidth>=900,p=calm?1:c(w?(h*.86-r.top)/(h*.5):(h*.62-r.top)/r.height);if(p<=m)return;m=p;g.style.setProperty('--p',p.toFixed(4));g.style.setProperty('--o',p>.02?1:0);
+  li.forEach(function(e,i){if(p>=(w?i/4+.02:(e.offsetTop+20)/Math.max(1,g.offsetHeight)))e.classList.add('on')})}
+ function on(){if(!k){k=1;requestAnimationFrame(go)}}addEventListener('scroll',on,{passive:true});addEventListener('resize',on);go();return true}
+
 /* ---------- 서비스 상세 9곳: 첫 화면 문구에 맞는 우주 사진 ---------- */
 var DT=(path.match(/^\/(web-design|ai-visual|ux-design|branding|maintenance|seo|hospital|company|landing)\/?$/)||[])[1],DI=DT?'d_'+DT+(S?'_s':'')+'.webp':'';
 function detailCss(){
@@ -552,7 +580,7 @@ function period(){
 function brochure(){function f(){[].slice.call(document.querySelectorAll('a[href*="designlabs_company_profile.pdf"]')).forEach(function(e){var u=B+'designlabs_company_profile.pdf';if(e.href!==u)e.href=u})}
  f();addEventListener('load',f);setTimeout(f,1500);document.addEventListener('click',f,true)}
 
-function run(){if(DT){pre(DI);detailCss();if(RICH){midCss();richCss()}if(DT==='seo')readCss()}if(SUB)endCss();if(HERO){pre(HS);heroCss()}if(path==='/'||/^\/index/.test(path)){mainCss();mainMove();mainShort();whyCss()}else if(/\/column\/?$/.test(path)){if(LIST)pre(MP);columnCss()}else if(/\/contact\/?$/.test(path)){pre(SG);contactCss();formCss()}else if(/\/pricing\/?$/.test(path)){price();talk()}else if(/\/about\/?$/.test(path)){pre(HA);vowCss()}else if(/\/process\/?$/.test(path)){pre(HP);css('@media(max-width:760px){section[data-screen-label="02 Steps"]>div>div:last-child>div>article{padding-top:calc(100% + 54px)!important}section[data-screen-label="01 Process Hero"]{padding:120px 20px 48px!important}section[data-screen-label="01 Process Hero"] .dlh1{min-height:48px}section[data-screen-label="01 Process Hero"] .dlh1 b{flex-basis:100%;font-size:14px!important;line-height:23.1px!important}}')}go()}
-function go(){brochure();if(!/^\/column/.test(path)||/idx=(175945713|176047915)/.test(location.search))period();if(path==='/'||/^\/(index|portfolio|landing)/.test(path))sample();if(DT){wait(detail);if(RICH){wait(mid);wait(rich)}if(DT==='seo')wait(read)}if(SUB)wait(endPage);if(HERO)wait(hero);if(/\/column\/?$/.test(location.pathname))wait(column);else if(/\/about\/?$/.test(location.pathname))wait(about);else if(/\/process\/?$/.test(location.pathname))wait(proc);else if(/\/pricing\/?$/.test(location.pathname))wait(priceLit);else if(/\/contact\/?$/.test(location.pathname)){wait(contact);wait(form)}else if(location.pathname==='/'||/^\/index/.test(location.pathname)){wait(earth);wait(mainBg);wait(mainOn);wait(mainKakao);wait(whyBg)}}
+function run(){if(DT){pre(DI);detailCss();if(RICH){midCss();richCss()}if(DT==='seo')readCss()}if(SUB)endCss();if(HERO){pre(HS);heroCss()}if(path==='/'||/^\/index/.test(path)){mainCss();mainMove();mainShort();whyCss()}else if(/\/column\/?$/.test(path)){if(LIST)pre(MP);columnCss()}else if(/\/contact\/?$/.test(path)){pre(SG);contactCss();formCss()}else if(/\/pricing\/?$/.test(path)){price();talk()}else if(/\/about\/?$/.test(path)){pre(HA);vowCss();oneCss()}else if(/\/process\/?$/.test(path)){pre(HP);css('@media(max-width:760px){section[data-screen-label="02 Steps"]>div>div:last-child>div>article{padding-top:calc(100% + 54px)!important}section[data-screen-label="01 Process Hero"]{padding:120px 20px 48px!important}section[data-screen-label="01 Process Hero"] .dlh1{min-height:48px}section[data-screen-label="01 Process Hero"] .dlh1 b{flex-basis:100%;font-size:14px!important;line-height:23.1px!important}}')}go()}
+function go(){brochure();if(!/^\/column/.test(path)||/idx=(175945713|176047915)/.test(location.search))period();if(path==='/'||/^\/(index|portfolio|landing)/.test(path))sample();if(DT){wait(detail);if(RICH){wait(mid);wait(rich)}if(DT==='seo')wait(read)}if(SUB)wait(endPage);if(HERO)wait(hero);if(/\/column\/?$/.test(location.pathname))wait(column);else if(/\/about\/?$/.test(location.pathname)){wait(about);wait(one)}else if(/\/process\/?$/.test(location.pathname))wait(proc);else if(/\/pricing\/?$/.test(location.pathname))wait(priceLit);else if(/\/contact\/?$/.test(location.pathname)){wait(contact);wait(form)}else if(location.pathname==='/'||/^\/index/.test(location.pathname)){wait(earth);wait(mainBg);wait(mainOn);wait(mainKakao);wait(whyBg)}}
 run();
 })();
