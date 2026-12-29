@@ -61,11 +61,22 @@ function earthCss(){
  '@media(prefers-reduced-motion:reduce){.dlsp-e.go .dlsp-l,.dlsp-e.go .dlsp-d{transition:none}.dlsp-d::before,.dlsp-d::after{animation:none!important}}');
 }
 function mk(){var a=document.createElement('div');a.className='dlsp-e';a.innerHTML='<img loading="lazy" src="'+B+'earth_off.webp" alt="밤의 지구와 한반도"><div class="dlsp-l"><img loading="lazy" src="'+B+'earth_on.webp" alt=""></div><div class="dlsp-d"></div>';
-  new IntersectionObserver(function(z){z.forEach(function(q){var r=q.boundingClientRect,v=Math.min(r.bottom,innerHeight)-Math.max(r.top,0);if(q.isIntersecting&&v>r.height*.4)a.classList.add('go');else if(!q.isIntersecting)a.classList.remove('go')})},{threshold:[0,.1,.17,.2,.25,.3,.42,.5,.6]}).observe(a);return a}
+  new IntersectionObserver(function(z){z.forEach(function(q){var r=q.boundingClientRect,v=Math.min(r.bottom,innerHeight)-Math.max(r.top,0);if(q.isIntersecting&&v>r.height*.4&&!a.__w)a.classList.add('go');else if(!q.isIntersecting&&!a.__w)a.classList.remove('go')})},{threshold:[0,.1,.17,.2,.25,.3,.42,.5,.6]}).observe(a);return a}
 function earth(){
  var f=document.querySelector('#dlm footer.ft');if(!f)return false;var top=f.querySelector('.ft-d .ft-top'),mo=f.querySelector('.ft-m');if(!top||!mo||!mo.firstElementChild)return false;
  earthCss();
- top.after(mk());mo.firstElementChild.after(mk());return true}
+ var e1=mk(),e2=mk();top.after(e1);mo.firstElementChild.after(e2);lastLine([[top.querySelector('h2'),e1],[mo.querySelector('h2'),e2]]);return true}
+/* 마지막 문장: 스크롤을 따라 한 글자씩 밝아지고, 다 켜지면 지구의 불빛이 이어서 켜져요 */
+function lastLine(L){
+ css('#dlm .ft h2.dlll{line-height:1.22!important;letter-spacing:-.03em}#dlm .ft-top h2.dlll{font-size:clamp(40px,4.7vw,78px)!important}#dlm .ft-m h2.dlll{font-size:clamp(30px,8.9vw,40px)!important}'+
+ '.dlll .o{background:none!important;-webkit-text-fill-color:currentColor!important;animation:none!important}.dlll i{font-style:normal;display:inline-block;white-space:pre;color:#252a37;transition:color .35s,text-shadow .7s}'+
+ '.dlll i.on{color:#fffaf2}.dlll .o i.on{color:#ff8a00}.dlll i.now{color:#fff!important;text-shadow:0 0 14px #ffb35c,0 0 44px #ff8a00}.dlll.all i{text-shadow:0 0 34px rgba(255,138,0,.28)}');
+ L=L.filter(function(a){return a[0]}).map(function(a){var h=a[0],C=[];if(calm)return null;h.setAttribute('aria-label',h.innerText.replace(/\s+/g,' ').trim());h.classList.add('dlll');
+  (function cut(n){[].slice.call(n.childNodes).forEach(function(c){if(c.nodeType===3){var f=document.createDocumentFragment();c.nodeValue.split('').forEach(function(x){var i=document.createElement('i');i.textContent=x;i.setAttribute('aria-hidden','true');f.appendChild(i);if(x.trim())C.push(i)});n.replaceChild(f,c)}else if(c.nodeType===1)cut(c)})})(h);
+  a[1].__w=1;return{h:h,e:a[1],C:C,n:-1}}).filter(Boolean);if(!L.length)return;
+ function draw(){L.forEach(function(o){var r=o.h.getBoundingClientRect();if(!r.height)return;var H=innerHeight,t=(H*.9-r.top)/(H*.42),m=o.C.length,n=Math.max(0,Math.min(m,Math.round(t*m)));if(n===o.n)return;
+  o.C.forEach(function(e,i){e.classList.toggle('on',i<n);e.classList.toggle('now',n<m&&i<n&&i>=n-2)});o.h.classList.toggle('all',n===m);if(n===m)o.e.classList.add('go');else if(n<m*.6)o.e.classList.remove('go');o.n=n})}
+ var k=0;addEventListener('scroll',function(){if(!k){k=1;requestAnimationFrame(function(){k=0;draw()})}},{passive:true});addEventListener('resize',draw);draw()}
 
 /* ---------- 제작 과정: 우주선이 완성돼 날아가는 여섯 장면 ---------- */
 function proc(){
