@@ -69,10 +69,10 @@ function earth(){
 /* 마지막 문장: 스크롤을 따라 한 글자씩 밝아지고, 다 켜지면 지구의 불빛이 이어서 켜져요 */
 function lastLine(L){
  css('#dlm .ft h2.dlll{line-height:1.22!important;letter-spacing:-.03em}#dlm .ft-top h2.dlll{font-size:clamp(40px,4.7vw,78px)!important}#dlm .ft-m h2.dlll{font-size:clamp(30px,8.9vw,40px)!important}'+
- '.dlll .o{background:none!important;-webkit-text-fill-color:currentColor!important;animation:none!important}.dlll{word-break:keep-all}.dlll i{font-style:normal;color:#252a37;transition:color .35s,text-shadow .7s}'+
+ '.dlll .o{background:none!important;-webkit-text-fill-color:currentColor!important;animation:none!important}.dlll{word-break:keep-all}.dlll i{font-style:normal;display:inline!important;color:#252a37;transition:color .35s,text-shadow .7s}'+
  '.dlll i.on{color:#fffaf2}.dlll .o i.on{color:#ff8a00}.dlll i.now{color:#fff!important;text-shadow:0 0 14px #ffb35c,0 0 44px #ff8a00}.dlll.all i{text-shadow:0 0 34px rgba(255,138,0,.28)}');
  L=L.filter(function(a){return a[0]}).map(function(a){var h=a[0],C=[];if(calm)return null;h.setAttribute('aria-label',h.innerText.replace(/\s+/g,' ').trim());h.classList.add('dlll');
-  (function cut(n){[].slice.call(n.childNodes).forEach(function(c){if(c.nodeType===3){var f=document.createDocumentFragment();c.nodeValue.split('').forEach(function(x){var i=document.createElement('i');i.textContent=x;i.setAttribute('aria-hidden','true');f.appendChild(i);if(x.trim())C.push(i)});n.replaceChild(f,c)}else if(c.nodeType===1)cut(c)})})(h);
+  (function cut(n){[].slice.call(n.childNodes).forEach(function(c){if(c.nodeType===3){var f=document.createDocumentFragment();c.nodeValue.split('').forEach(function(x){if(!x.trim()){f.appendChild(document.createTextNode(x));return}var i=document.createElement('i');i.textContent=x;i.setAttribute('aria-hidden','true');f.appendChild(i);C.push(i)});n.replaceChild(f,c)}else if(c.nodeType===1)cut(c)})})(h);
   a[1].__w=1;return{h:h,e:a[1],C:C,n:-1}}).filter(Boolean);if(!L.length)return;
  function draw(){L.forEach(function(o){var r=o.h.getBoundingClientRect();if(!r.height)return;var H=innerHeight,t=(H*.9-r.top)/(H*.42),m=o.C.length,n=Math.max(0,Math.min(m,Math.round(t*m)));if(n===o.n)return;
   o.C.forEach(function(e,i){e.classList.toggle('on',i<n);e.classList.toggle('now',n<m&&i<n&&i>=n-2)});o.h.classList.toggle('all',n===m);if(n===m)o.e.classList.add('go');else if(n<m*.6)o.e.classList.remove('go');o.n=n})}
