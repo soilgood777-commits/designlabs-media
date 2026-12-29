@@ -363,6 +363,8 @@ function tell(){
  var z=S?'_s':'',w=document.createElement('div'),k=0;w.className='dlst';
  w.innerHTML='<img src="'+B+'story_off'+z+'.webp" alt="관리가 멈춰 낡아 버린 홈페이지"><img src="'+B+'story_on'+z+'.webp" alt="오픈한 뒤에도 환하게 일하는 홈페이지"><i></i><b class="a">멈춰 버린 홈페이지</b><b class="z">오래 일하는 홈페이지</b>';
  g.insertBefore(w,g.lastElementChild);
+ /* 그림이 이야기를 대신하니 글은 짧게 */
+ var P=w.nextElementSibling.querySelectorAll('p');if(P.length===3&&/낡아갑니다/.test(P[0].textContent)){P[0].textContent='많은 홈페이지가 오픈하는 날 가장 빛나고, 조금씩 낡아갑니다.';P[1].innerHTML='디자인랩스는 그 반대를 만듭니다. <strong style="color:#fff;font-weight:700">1년 뒤에 더 잘 쓰이는 홈페이지.</strong>';P[2].textContent='처음 상담한 담당자가 끝까지 함께합니다.'}
  function go(){k=0;var r=w.getBoundingClientRect(),h=innerHeight,p=calm?1:c((h*.72-r.top)/(h*.5));w.style.setProperty('--p',p.toFixed(4));w.style.setProperty('--o',p>.005&&p<.995?1:0);w.classList.toggle('on',p>.6)}
  function on(){if(!k){k=1;requestAnimationFrame(go)}}addEventListener('scroll',on,{passive:true});addEventListener('resize',on);go();return true}
 
