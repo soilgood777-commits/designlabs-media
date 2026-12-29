@@ -346,6 +346,26 @@ function vowCss(){
  '@media(min-width:900px){'+L+'{gap:clamp(40px,4.4vw,72px)!important}'+R+'{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;gap:clamp(32px,5vw,88px)!important}'+X+' p{max-width:460px!important}}');
 }
 
+/* ---------- 소개 "오래 일하는 화면": 낡아 꺼진 홈페이지가 스크롤하면 환하게 살아남 (로봇 그림 대신) ---------- */
+function tellCss(){
+ var L='section[data-screen-label="02 Story"]>div',W='.dlst';
+ css(L+'>div:first-child>div:nth-child(3){display:none!important}'+
+ W+'{position:relative;overflow:hidden;aspect-ratio:4/3;border-radius:18px;background:#0b101c;box-shadow:0 0 0 1px rgba(255,154,46,.28),0 24px 70px rgba(255,138,0,.12)}'+
+ W+' img{position:absolute;inset:0;display:block;width:100%!important;height:100%!important;max-width:none!important;object-fit:cover}'+
+ W+' img+img{clip-path:inset(0 calc(100% - var(--p,0)*100%) 0 0)}'+
+ W+' i{position:absolute;top:0;bottom:0;left:calc(var(--p,0)*100%);width:90px;margin-left:-45px;background:linear-gradient(90deg,transparent,rgba(255,170,80,.42) 47%,#fff6e6 49.4%,#fff6e6 50.6%,rgba(255,170,80,.42) 53%,transparent);opacity:var(--o,0);transition:opacity .4s;mix-blend-mode:screen}'+
+ W+' b{position:absolute;bottom:14px;padding:7px 13px;border-radius:99px;font:600 13.5px/1.3 Pretendard,sans-serif;letter-spacing:-.01em;transition:opacity .4s;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}'+
+ W+' .a{right:14px;color:#d5dae3;background:rgba(10,14,22,.62)}'+W+' .z{left:14px;color:#1a0f00;background:#ff9a2e;opacity:0}'+W+'.on .a{opacity:0}'+W+'.on .z{opacity:1}'+
+ '@media(min-width:900px){'+L+'{grid-template-columns:minmax(0,5fr) minmax(0,6fr)!important;grid-template-rows:auto 1fr;gap:clamp(24px,2.4vw,36px) clamp(40px,5vw,88px)!important}'+L+'>div:first-child{grid-column:1;grid-row:1}'+L+'>'+W+'{grid-column:2;grid-row:1/span 2;align-self:center}'+L+'>div:last-child{grid-column:1;grid-row:2;padding-top:0!important}}');
+}
+function tell(){
+ var g=[].slice.call(document.querySelectorAll('section[data-screen-label="02 Story"]>div')).filter(function(e){return !e.closest('.dl-pre')})[0];if(!g||g.children.length!==2)return false;
+ var z=S?'_s':'',w=document.createElement('div'),k=0;w.className='dlst';
+ w.innerHTML='<img src="'+B+'story_off'+z+'.webp" alt="관리가 멈춰 낡아 버린 홈페이지"><img src="'+B+'story_on'+z+'.webp" alt="오픈한 뒤에도 환하게 일하는 홈페이지"><i></i><b class="a">멈춰 버린 홈페이지</b><b class="z">오래 일하는 홈페이지</b>';
+ g.insertBefore(w,g.lastElementChild);
+ function go(){k=0;var r=w.getBoundingClientRect(),h=innerHeight,p=calm?1:c((h*.72-r.top)/(h*.5));w.style.setProperty('--p',p.toFixed(4));w.style.setProperty('--o',p>.005&&p<.995?1:0);w.classList.toggle('on',p>.6)}
+ function on(){if(!k){k=1;requestAnimationFrame(go)}}addEventListener('scroll',on,{passive:true});addEventListener('resize',on);go();return true}
+
 /* ---------- 소개 "한 사람이 끝까지": 같은 우주인 한 명이 네 단계를 하는 사진, 빛이 이어서 지나가면 차례로 켜짐 ---------- */
 function oneCss(){
  var G='.dlone',C=G+'>.dloc',F=C+'>.dlof',E='cubic-bezier(.2,.7,.2,1)';
@@ -580,7 +600,7 @@ function period(){
 function brochure(){function f(){[].slice.call(document.querySelectorAll('a[href*="designlabs_company_profile.pdf"]')).forEach(function(e){var u=B+'designlabs_company_profile.pdf';if(e.href!==u)e.href=u})}
  f();addEventListener('load',f);setTimeout(f,1500);document.addEventListener('click',f,true)}
 
-function run(){if(DT){pre(DI);detailCss();if(RICH){midCss();richCss()}if(DT==='seo')readCss()}if(SUB)endCss();if(HERO){pre(HS);heroCss()}if(path==='/'||/^\/index/.test(path)){mainCss();mainMove();mainShort();whyCss()}else if(/\/column\/?$/.test(path)){if(LIST)pre(MP);columnCss()}else if(/\/contact\/?$/.test(path)){pre(SG);contactCss();formCss()}else if(/\/pricing\/?$/.test(path)){price();talk()}else if(/\/about\/?$/.test(path)){pre(HA);vowCss();oneCss()}else if(/\/process\/?$/.test(path)){pre(HP);css('@media(max-width:760px){section[data-screen-label="02 Steps"]>div>div:last-child>div>article{padding-top:calc(100% + 54px)!important}section[data-screen-label="01 Process Hero"]{padding:120px 20px 48px!important}section[data-screen-label="01 Process Hero"] .dlh1{min-height:48px}section[data-screen-label="01 Process Hero"] .dlh1 b{flex-basis:100%;font-size:14px!important;line-height:23.1px!important}}')}go()}
-function go(){brochure();if(!/^\/column/.test(path)||/idx=(175945713|176047915)/.test(location.search))period();if(path==='/'||/^\/(index|portfolio|landing)/.test(path))sample();if(DT){wait(detail);if(RICH){wait(mid);wait(rich)}if(DT==='seo')wait(read)}if(SUB)wait(endPage);if(HERO)wait(hero);if(/\/column\/?$/.test(location.pathname))wait(column);else if(/\/about\/?$/.test(location.pathname)){wait(about);wait(one)}else if(/\/process\/?$/.test(location.pathname))wait(proc);else if(/\/pricing\/?$/.test(location.pathname))wait(priceLit);else if(/\/contact\/?$/.test(location.pathname)){wait(contact);wait(form)}else if(location.pathname==='/'||/^\/index/.test(location.pathname)){wait(earth);wait(mainBg);wait(mainOn);wait(mainKakao);wait(whyBg)}}
+function run(){if(DT){pre(DI);detailCss();if(RICH){midCss();richCss()}if(DT==='seo')readCss()}if(SUB)endCss();if(HERO){pre(HS);heroCss()}if(path==='/'||/^\/index/.test(path)){mainCss();mainMove();mainShort();whyCss()}else if(/\/column\/?$/.test(path)){if(LIST)pre(MP);columnCss()}else if(/\/contact\/?$/.test(path)){pre(SG);contactCss();formCss()}else if(/\/pricing\/?$/.test(path)){price();talk()}else if(/\/about\/?$/.test(path)){pre(HA);tellCss();vowCss();oneCss()}else if(/\/process\/?$/.test(path)){pre(HP);css('@media(max-width:760px){section[data-screen-label="02 Steps"]>div>div:last-child>div>article{padding-top:calc(100% + 54px)!important}section[data-screen-label="01 Process Hero"]{padding:120px 20px 48px!important}section[data-screen-label="01 Process Hero"] .dlh1{min-height:48px}section[data-screen-label="01 Process Hero"] .dlh1 b{flex-basis:100%;font-size:14px!important;line-height:23.1px!important}}')}go()}
+function go(){brochure();if(!/^\/column/.test(path)||/idx=(175945713|176047915)/.test(location.search))period();if(path==='/'||/^\/(index|portfolio|landing)/.test(path))sample();if(DT){wait(detail);if(RICH){wait(mid);wait(rich)}if(DT==='seo')wait(read)}if(SUB)wait(endPage);if(HERO)wait(hero);if(/\/column\/?$/.test(location.pathname))wait(column);else if(/\/about\/?$/.test(location.pathname)){wait(about);wait(tell);wait(one)}else if(/\/process\/?$/.test(location.pathname))wait(proc);else if(/\/pricing\/?$/.test(location.pathname))wait(priceLit);else if(/\/contact\/?$/.test(location.pathname)){wait(contact);wait(form)}else if(location.pathname==='/'||/^\/index/.test(location.pathname)){wait(earth);wait(mainBg);wait(mainOn);wait(mainKakao);wait(whyBg)}}
 run();
 })();
