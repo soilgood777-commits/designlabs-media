@@ -148,7 +148,28 @@ function column(){
  '@media(max-width:760px){'+H+'::before{top:88px;left:0;right:0;width:100%;height:calc(100% - 88px);aspect-ratio:auto;background-position:60% 0;filter:brightness(.33);-webkit-mask-image:linear-gradient(#000 70%,transparent);mask-image:linear-gradient(#000 70%,transparent)}}':'');
  r.appendChild(t);new MutationObserver(function(){if(!t.isConnected)r.appendChild(t)}).observe(r,{childList:true});return true}
 
-function run(){if(/\/column\/?$/.test(path)){if(LIST)pre(MP);columnCss()}else if(/\/contact\/?$/.test(path)){pre(SG);contactCss()}else if(/\/pricing\/?$/.test(path)){price();talk()}else if(/\/about\/?$/.test(path))pre(HA);else if(/\/process\/?$/.test(path)){pre(HP);css('@media(max-width:760px){section[data-screen-label="02 Steps"]>div>div:last-child>div>article{padding-top:calc(100% + 54px)!important}section[data-screen-label="01 Process Hero"]{padding:120px 20px 48px!important}section[data-screen-label="01 Process Hero"] .dlh1{min-height:48px}section[data-screen-label="01 Process Hero"] .dlh1 b{flex-basis:100%;font-size:14px!important;line-height:23.1px!important}}')}go()}
-function go(){if(/\/column\/?$/.test(location.pathname))wait(column);else if(/\/about\/?$/.test(location.pathname))wait(about);else if(/\/process\/?$/.test(location.pathname))wait(proc);else if(/\/pricing\/?$/.test(location.pathname))wait(priceLit);else if(/\/contact\/?$/.test(location.pathname))wait(contact);else if(location.pathname==='/'||/^\/index/.test(location.pathname))wait(earth)}
+/* ---------- 메인: 6단계 뒤 발사대, "잘 맞을까요" 도킹, "제대로 시작하세요" 첫걸음, 회색 카드 색 맞추기 ---------- */
+function mainCss(){
+ var P='#dlm #dlm-process',F='#dlm #dlm-fit .fbox',T='#dlm #dlm-start .rbt',u=function(n){return 'url('+B+n+'.webp)'};
+ css('#dlm .why .card,#dlm .qk{background:#0d1119!important;border-color:#232838!important}#dlm .qk:hover{background:#131926!important;border-color:rgba(255,138,0,.5)!important}'+
+ P+'{isolation:isolate}'+P+'::before{content:"";position:absolute;z-index:-1;inset:0;background:58% 30%/cover no-repeat;opacity:.62;-webkit-mask-image:linear-gradient(transparent,#000 16%,#000 55%,transparent 97%);mask-image:linear-gradient(transparent,#000 16%,#000 55%,transparent 97%);pointer-events:none}'+
+ P+'[data-bg]::before{background-image:'+u('pad')+'}'+
+ F+'{isolation:isolate;background:#080b13!important}'+F+' .orb{display:none!important}'+
+ F+'::before{content:"";position:absolute;z-index:-1;left:0;right:0;top:0;aspect-ratio:7/3;background:center/cover no-repeat;filter:brightness(.82);-webkit-mask-image:linear-gradient(#000 70%,transparent);mask-image:linear-gradient(#000 70%,transparent);pointer-events:none}'+
+ '#dlm-fit[data-bg] .fbox::before{background-image:'+u(S?'dock_s':'dock')+'}'+
+ F+' .fb{background:rgba(14,18,28,.86)!important;border-color:#262c3d!important}'+F+' .fb:hover{border-color:rgba(255,138,0,.55)!important}'+
+ T+'>*{display:none!important}'+T+'{width:116%!important;max-width:none!important;margin:-20px 0 -20px -14%!important;aspect-ratio:1080/869!important;background:center/cover no-repeat;-webkit-mask-image:radial-gradient(closest-side,#000 62%,transparent);mask-image:radial-gradient(closest-side,#000 62%,transparent)}'+
+ '#dlm-start[data-bg] .rbt{background-image:'+u('start')+'}'+
+ '@media(max-width:899px){'+T+'{width:min(100%,440px)!important;margin:-10px auto!important}}'+
+ '@media(max-width:760px){'+P+'::before{inset:0 0 auto;height:260px;background-position:66% 30%;opacity:.5}'+F+'{padding-top:178px!important}'+F+'::before{aspect-ratio:760/404}}');
+}
+/* 사진은 그 구간 가까이 내려왔을 때만 받아서 첫 화면 속도를 지켜요 */
+function mainBg(){
+ var e=['dlm-process','dlm-fit','dlm-start'].map(function(i){return document.getElementById(i)});if(!e[0]||!e[1]||!e[2])return false;
+ var o=new IntersectionObserver(function(z){z.forEach(function(q){if(q.isIntersecting){q.target.setAttribute('data-bg','');o.unobserve(q.target)}})},{rootMargin:'900px 0px'});
+ e.forEach(function(x){o.observe(x)});return true}
+
+function run(){if(path==='/'||/^\/index/.test(path))mainCss();else if(/\/column\/?$/.test(path)){if(LIST)pre(MP);columnCss()}else if(/\/contact\/?$/.test(path)){pre(SG);contactCss()}else if(/\/pricing\/?$/.test(path)){price();talk()}else if(/\/about\/?$/.test(path))pre(HA);else if(/\/process\/?$/.test(path)){pre(HP);css('@media(max-width:760px){section[data-screen-label="02 Steps"]>div>div:last-child>div>article{padding-top:calc(100% + 54px)!important}section[data-screen-label="01 Process Hero"]{padding:120px 20px 48px!important}section[data-screen-label="01 Process Hero"] .dlh1{min-height:48px}section[data-screen-label="01 Process Hero"] .dlh1 b{flex-basis:100%;font-size:14px!important;line-height:23.1px!important}}')}go()}
+function go(){if(/\/column\/?$/.test(location.pathname))wait(column);else if(/\/about\/?$/.test(location.pathname))wait(about);else if(/\/process\/?$/.test(location.pathname))wait(proc);else if(/\/pricing\/?$/.test(location.pathname))wait(priceLit);else if(/\/contact\/?$/.test(location.pathname))wait(contact);else if(location.pathname==='/'||/^\/index/.test(location.pathname)){wait(earth);wait(mainBg)}}
 run();
 })();
