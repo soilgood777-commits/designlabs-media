@@ -4,6 +4,7 @@ if(window.__dlsp)return;window.__dlsp=1;
 var me=document.currentScript&&document.currentScript.src||'',B=window.__dlspBase||me.replace(/space\.js.*$/,''),calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 function css(t){var s=document.createElement('style');s.textContent=t;document.head.appendChild(s)}
 function c(v){return v<0?0:v>1?1:v}
+addEventListener('error',function(v){var i=v.target;if(!i||i.tagName!=='IMG'||!B||i.src.indexOf(B)!==0)return;var n=+(i.dataset.r||0);if(n<3){i.dataset.r=n+1;setTimeout(function(){i.src=i.src.split('?')[0]+'?r='+(n+1)},600*(n+1))}},true);
 function wait(f,n){var x=f();if(x)return;if((n=n||0)<120)setTimeout(function(){wait(f,n+1)},100)}
 
 /* ---------- 소개: 빛을 든 우주인 ---------- */
@@ -77,7 +78,7 @@ function proc(){
  function mob(){[].slice.call(right.children).filter(function(e){return e.tagName==='DIV'}).forEach(function(d,i){var a=d.querySelector('article');if(i<6&&a&&!a.querySelector('.dlpr-m')){var m=document.createElement('div');m.className='dlpr-m';m.innerHTML=im(i,1);a.insertBefore(m,a.children[1]||null)}})}
  var p=document.createElement('div'),cur=-1;p.className='dlpr-p';p.innerHTML=A.map(function(_,i){return im(i)}).join('')+'<i></i>';
  var I=[].slice.call(p.querySelectorAll('img')),nums=function(){return [].slice.call(pin.children[1]?pin.children[1].children:[])};
- function size(){if(innerWidth<=760){return}var t=parseFloat(getComputedStyle(pin).top)||120,o=0;[].slice.call(pin.children).forEach(function(c){if(c!==p)o=Math.max(o,c.offsetTop+c.offsetHeight)});var H=Math.min(innerHeight-t-o-46,p.offsetWidth*1.335||900);p.style.height=Math.max(0,H)+'px';p.style.display=H<200?'none':''}
+ function size(){if(innerWidth<=760||!pin.offsetWidth){right.style.paddingBottom='';return}var t=parseFloat(getComputedStyle(pin).top)||120,o=0;[].slice.call(pin.children).forEach(function(c){if(c!==p)o=Math.max(o,c.offsetTop+c.offsetHeight)});right.style.paddingBottom=Math.round(innerHeight*.24)+'px';var H=Math.min(innerHeight*.94-t-o-46,p.offsetWidth*1.335||900);p.style.height=Math.max(0,H)+'px';p.style.display=H<200?'none':''}
  function sync(){if(!p.isConnected)pin.appendChild(p);mob();var n=-1;nums().forEach(function(e,i){if(e.style.opacity==='1')n=i});if(n<0||n===cur)return;
   I.forEach(function(e,i){e.classList.toggle('on',i===n)});if(n===4&&cur===3&&!calm){p.classList.remove('sk');void p.offsetWidth;p.classList.add('sk')}cur=n}
  pin.appendChild(p);if(!calm||1)sync();if(cur<0){I[0].classList.add('on')}size();
