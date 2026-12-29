@@ -356,7 +356,7 @@ function tellCss(){
  W+' i{position:absolute;top:0;bottom:0;left:calc(var(--p,0)*100%);width:90px;margin-left:-45px;background:linear-gradient(90deg,transparent,rgba(255,170,80,.42) 47%,#fff6e6 49.4%,#fff6e6 50.6%,rgba(255,170,80,.42) 53%,transparent);opacity:var(--o,0);transition:opacity .4s;mix-blend-mode:screen}'+
  W+' b{position:absolute;bottom:14px;padding:7px 13px;border-radius:99px;font:600 13.5px/1.3 Pretendard,sans-serif;letter-spacing:-.01em;transition:opacity .4s;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}'+
  W+' .a{right:14px;color:#d5dae3;background:rgba(10,14,22,.62)}'+W+' .z{left:14px;color:#1a0f00;background:#ff9a2e;opacity:0}'+W+'.on .a{opacity:0}'+W+'.on .z{opacity:1}'+
- '@media(min-width:900px){'+L+'{grid-template-columns:minmax(0,5fr) minmax(0,6fr)!important;grid-template-rows:auto 1fr;gap:clamp(24px,2.4vw,36px) clamp(40px,5vw,88px)!important}'+L+'>div:first-child{grid-column:1;grid-row:1}'+L+'>'+W+'{grid-column:2;grid-row:1/span 2;align-self:center}'+L+'>div:last-child{grid-column:1;grid-row:2;padding-top:0!important}}');
+ '@media(min-width:900px){'+L+'{grid-template-columns:minmax(0,5fr) minmax(0,6fr)!important;grid-template-rows:1fr 1fr;gap:clamp(24px,2.4vw,36px) clamp(40px,5vw,88px)!important}'+L+'>div:first-child{grid-column:1;grid-row:1;align-self:end}'+L+'>'+W+'{grid-column:2;grid-row:1/span 2;align-self:center}'+L+'>div:last-child{grid-column:1;grid-row:2;padding-top:0!important;font-size:clamp(17px,1.35vw,21px)!important;gap:14px!important}'+L+'>div:last-child p:last-child{font-size:clamp(19px,1.55vw,24px)!important;margin-top:8px!important}}');
 }
 function tell(){
  var g=[].slice.call(document.querySelectorAll('section[data-screen-label="02 Story"]>div')).filter(function(e){return !e.closest('.dl-pre')})[0];if(!g||g.children.length!==2)return false;
@@ -364,7 +364,7 @@ function tell(){
  w.innerHTML='<img src="'+B+'story_off'+z+'.webp" alt="관리가 멈춰 낡아 버린 홈페이지"><img src="'+B+'story_on'+z+'.webp" alt="오픈한 뒤에도 환하게 일하는 홈페이지"><i></i><b class="a">멈춰 버린 홈페이지</b><b class="z">오래 일하는 홈페이지</b>';
  g.insertBefore(w,g.lastElementChild);
  /* 그림이 이야기를 대신하니 글은 짧게 */
- var P=w.nextElementSibling.querySelectorAll('p');if(P.length===3&&/낡아갑니다/.test(P[0].textContent)){P[0].textContent='많은 홈페이지가 오픈하는 날 가장 빛나고, 조금씩 낡아갑니다.';P[1].innerHTML='디자인랩스는 그 반대를 만듭니다. <strong style="color:#fff;font-weight:700">1년 뒤에 더 잘 쓰이는 홈페이지.</strong>';P[2].textContent='처음 상담한 담당자가 끝까지 함께합니다.'}
+ var P=w.nextElementSibling.querySelectorAll('p');if(P.length===3&&/낡아갑니다/.test(P[0].textContent)){P[0].textContent='많은 홈페이지가 오픈하는 날 가장 빛나고, 조금씩 낡아갑니다.';P[1].innerHTML='디자인랩스는 그 반대를 만듭니다. <strong style="color:#fff;font-weight:700;display:inline-block">1년 뒤에 더 잘 쓰이는 홈페이지.</strong>';P[2].textContent='처음 상담한 담당자가 끝까지 함께합니다.'}
  function go(){k=0;var r=w.getBoundingClientRect(),h=innerHeight,p=calm?1:c((h*.72-r.top)/(h*.5));w.style.setProperty('--p',p.toFixed(4));w.style.setProperty('--o',p>.005&&p<.995?1:0);w.classList.toggle('on',p>.6)}
  function on(){if(!k){k=1;requestAnimationFrame(go)}}addEventListener('scroll',on,{passive:true});addEventListener('resize',on);go();return true}
 
