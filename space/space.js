@@ -183,10 +183,10 @@ function mainMove(){
 }
 /* 메인 폰: "제대로 시작하세요" 구간을 한 화면 안으로. 사진 위에 제목을 얹고 바로가기는 납작하게 */
 function mainShort(){
- var Z='#dlm #dlm-start',M='linear-gradient(#000 48%,rgba(0,0,0,.35) 76%,transparent)';
+ var Z='#dlm #dlm-start',M='linear-gradient(transparent,#000 16%,#000 50%,rgba(0,0,0,.35) 76%,transparent)';
  css('@media(max-width:760px){'+Z+'{padding-top:20px!important;padding-bottom:40px!important}'+Z+' .stt-g{display:block!important}'+
  Z+' .rbt{width:calc(100% + 44px)!important;max-width:none!important;margin:0 -22px!important;aspect-ratio:375/268!important;-webkit-mask-image:'+M+';mask-image:'+M+'}'+
- Z+' .stt-tx{position:relative;z-index:1;margin-top:-72px}'+Z+' .stt-tx .h2{margin-top:12px!important;text-shadow:0 2px 16px rgba(5,7,13,.9)}'+Z+' .stt-tx p{margin-top:12px!important;font-size:14.5px!important;line-height:1.65!important}'+
+ Z+' .stt-tx{position:relative;z-index:1;margin-top:-72px}'+Z+' .stt-tx .h2{margin-top:12px!important}'+Z+' .stt-tx p{margin-top:12px!important;font-size:14.5px!important;line-height:1.65!important}'+
  Z+' .qg{margin-top:20px!important;gap:8px!important}'+Z+' .qk{flex-direction:row!important;align-items:center!important;gap:10px;padding:10px 12px!important;border-radius:14px!important}'+
  Z+' .qk .qi{flex:none;width:32px!important;height:32px!important;border-radius:9px!important;font-size:14px!important}'+Z+' .qk .qr{flex:1;min-width:0;margin:0!important;gap:4px!important}'+Z+' .qk .qr b{font-size:14px!important;white-space:nowrap;letter-spacing:-.04em}'+Z+' .qk p{display:none!important}'+
  Z+' .cta{margin-top:12px!important}}');
