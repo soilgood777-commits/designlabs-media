@@ -161,7 +161,7 @@ function mainCss(){
  T+'>*{display:none!important}'+T+'{width:116%!important;max-width:none!important;margin:-20px 0 -20px -14%!important;aspect-ratio:1080/869!important;background:center/cover no-repeat;-webkit-mask-image:radial-gradient(closest-side,#000 42%,rgba(0,0,0,.72) 62%,rgba(0,0,0,.25) 82%,transparent);mask-image:radial-gradient(closest-side,#000 42%,rgba(0,0,0,.72) 62%,rgba(0,0,0,.25) 82%,transparent)}'+
  '#dlm #dlm-start[data-bg] .rbt{background-image:'+u('start')+'}'+
  '@media(max-width:899px){'+T+'{width:min(100%,440px)!important;margin:-10px auto!important}}'+
- '@media(max-width:760px){'+P+'::before{inset:0 0 auto;height:260px;background-position:66% 30%;opacity:.5}'+F+'{padding-top:178px!important}'+F+'::before{aspect-ratio:760/404}'+F+' .fb b{font-size:13px!important;letter-spacing:-.05em!important}}');
+ '@media(max-width:760px){'+P+'::before{inset:0 0 auto;height:260px;background-position:66% 30%;opacity:.5}'+F+'{padding-top:178px!important}'+F+'::before{aspect-ratio:760/404}'+F+' .fb{padding-right:42px!important}'+F+' .fb b{font-size:13px!important;letter-spacing:-.05em!important}'+F+' .fb .fc{top:0!important;bottom:0!important;right:12px!important;margin:auto 0!important}}');
 }
 /* 사진은 그 구간 가까이 내려왔을 때만 받아서 첫 화면 속도를 지켜요 */
 function mainBg(){
