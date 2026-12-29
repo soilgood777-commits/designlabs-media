@@ -57,7 +57,8 @@ function make(el,W,H,mob){
 var W=innerWidth,mob=W<768,done=0,I,v=document.createElement('video'),hero=function(){return document.querySelector('#dlm-hero video')};
 v.muted=true;v.defaultMuted=true;v.setAttribute('muted','');v.playsInline=true;v.setAttribute('playsinline','');v.preload='auto';v.src=B+'v/'+(mob?'bang_mo':'bang_pc')+'.mp4';v.load();
 /* 끝내기: 메인 영상을 처음으로 돌리고 덮개를 걷어요. fast면 바로 */
-function end(fast){if(done)return;done=1;var h=hero();try{if(h){h.currentTime=0;var p=h.play();if(p&&p.catch)p.catch(function(){})}}catch(e){}
+function rew(){var h=hero();try{if(h){h.currentTime=0;var p=h.play();if(p&&p.catch)p.catch(function(){})}}catch(e){}}
+function end(fast,keep){if(done)return;done=1;if(!keep)rew();
  el.style.transition='opacity '+(fast?.18:.3)+'s';el.style.pointerEvents='none';el.style.opacity=0;setTimeout(function(){if(el.parentNode)el.parentNode.removeChild(el);try{v.removeAttribute('src');v.load()}catch(e){}},fast?220:340);
  ['pointerdown','wheel','touchmove','keydown'].forEach(function(n){removeEventListener(n,skip,true)})}
 function skip(){end(1)}
@@ -74,9 +75,9 @@ function run(){
   v.addEventListener('ended',function(){var n=0;(function w(){var h=hero();if(!h||h.readyState>=2||n++>14)end();else setTimeout(w,100)})()},{once:true});
   var p=v.play();if(p&&p.catch)p.catch(function(){if(!q)light()});setTimeout(function(){if(!q)light()},700)}
  /* 영상이 제때 안 오면: 화면에서 바로 그리는 가벼운 폭발 */
- function light(){if(done||mode===2)return;mode=2;v.style.display='none';b0=performance.now()-I.bang}
+ function light(){if(done||mode===2)return;mode=2;v.style.display='none';b0=performance.now()-I.bang;rew()}
  function tick(n){if(done)return;if(!t0)t0=n;var t=n-t0;
-  if(mode===2){t=n-b0;el.style.background='none';if(t>=I.end){end();return}I.draw(t)}
+  if(mode===2){t=n-b0;el.style.background='none';if(t>=I.end){end(0,1);return}I.draw(t)}
   else if(mode===0){if(t<I.bang-10)I.draw(t);else{I.draw(I.bang-10);if(v.readyState>=3)boom();else if(t>I.bang+650)light()}}
   requestAnimationFrame(tick)}
  requestAnimationFrame(tick)}
