@@ -360,19 +360,23 @@ function mid(){
  function on(){if(!k){k=1;requestAnimationFrame(go)}}addEventListener('scroll',on,{passive:true});addEventListener('resize',on);go();return true}
 
 /* ---------- 서비스 상세 중간 2: 글 상자 대신 사진과 움직임 (RICH에 적은 페이지만) ---------- */
-var RICH={'web-design':1}[DT];
+/* 페이지마다: 점검판 사진, "이렇게 일합니다" 사진 네 장. six는 글이 긴 카드 여섯 장짜리 */
+var RICH={'web-design':{k:'m_chk',w:'craft path phone model'},'ai-visual':{k:'m_chk2',w:'ai stripe light hole'},'ux-design':{k:'m_chk',w:'map path phone dock'},branding:{k:'m_chk3',w:'model suits team give'},maintenance:{k:'m_chk3',w:'fix key self talk'},seo:{k:'m_chk2',w:'map eye talk check'},hospital:{six:1,w:'suits check self talk'},company:{six:1,w:'map craft self one'},landing:{six:1,w:'path land light dock'}}[DT];
 function richCss(){
  var D='#dlsub ',M='url('+B+'m_'+DT+'_',G=D+'.k-grid.k-grid',K=G+'>.k-card',T=D+'ol.k-steps.k-steps',L=D+'ol.k-chk.k-chk',W=D+'.k-why.k-why',P=D+'.k-pk.k-pk',i,a='';
- for(i=1;i<5;i++)a+=K+':nth-child('+i+')::before{background-image:'+M+'c'+i+'.webp)}';
+ for(i=1;i<7;i++)a+=K+':nth-child('+i+')::before{background-image:'+M+'c'+i+'.webp)}';
  for(i=1;i<7;i++)a+=T+' li:nth-child('+i+')::after{background-image:url('+B+'proc_'+i+'_c.webp)}'+T+'.s4 li:nth-child('+i+')::after{background-image:url('+B+'proc_'+Math.min(6,i+1)+'_c.webp)}';
  css(a+'@keyframes dlrOn{0%{filter:brightness(.12) saturate(.4);transform:scale(1.22)}16%{filter:brightness(1.5)}24%{filter:brightness(.25)}36%{filter:brightness(1.35)}44%{filter:brightness(.6)}100%{filter:brightness(1);transform:scale(1)}}'+
  /* 네 가지 형태 */
  K+'{isolation:isolate;display:flex;flex-direction:column;justify-content:flex-end;min-height:clamp(440px,35vw,540px);padding:24px 24px 26px!important;background:#070a12!important;border-radius:20px}'+
  K+'::before{content:"";position:absolute;z-index:-2;left:0;right:0;top:0;aspect-ratio:3/4;background:center/cover;filter:brightness(.12) saturate(.4);transition:transform 1.4s cubic-bezier(.2,.7,.2,1);transform-origin:50% 40%}'+K+'::after{left:0;top:auto;bottom:0;width:100%!important;height:74%!important;z-index:-1;opacity:1!important;animation:none!important;background:linear-gradient(transparent,rgba(7,10,18,.86) 38%,#070a12 70%)!important}'+
  K+'.dlk::before{animation:dlrOn 1.5s ease-out calc(var(--i,0)*.28s + .2s) both}'+K+':hover{border-color:rgba(255,138,0,.75)!important;box-shadow:0 24px 70px rgba(255,138,0,.16)}'+K+':hover::before{animation:none;filter:brightness(1.15);transform:scale(1.09)}'+K+' h3{font-size:22px!important;margin-top:6px!important}'+K+' ul{border-top-color:rgba(255,255,255,.14)!important}'+
+ (RICH.six?K+'{min-height:clamp(390px,30vw,440px)}'+K+'::before{aspect-ratio:3/2;transform-origin:50% 50%}'+K+'::after{height:68%!important;background:linear-gradient(transparent,rgba(7,10,18,.9) 34%,#070a12 56%)!important}'+K+' p{color:#c9ccd3!important}':'')+
+ /* 요금: 비용안내와 같은 사진 */
+ D+'.k-plan[data-pl]{overflow:hidden;isolation:isolate;padding-top:158px!important}'+D+'.k-plan[data-pl]::before{content:"";position:absolute;z-index:-1;left:0;right:0;top:0;aspect-ratio:1000/482;background:center/cover;-webkit-mask-image:linear-gradient(#000 40%,transparent 97%);mask-image:linear-gradient(#000 40%,transparent 97%);filter:brightness(.85);transition:transform 1.6s cubic-bezier(.2,.7,.2,1),filter .8s}'+D+'.k-plan[data-pl]:hover::before{transform:scale(1.08);filter:brightness(1.15)}'+[1,2,3].map(function(n){return D+'.k-plan[data-pl="'+n+'"]::before{background-image:url('+B+'plan_'+n+'.webp)}'}).join('')+
  /* 9가지: 출발 전 점검판 */
  L+'{position:relative;isolation:isolate;overflow:hidden;gap:0!important;padding:clamp(190px,20vw,300px) clamp(14px,1.6vw,26px) clamp(14px,1.6vw,24px)!important;border:1px solid #232d45;border-radius:22px;background:#070a12}'+
- L+'::before{content:"";position:absolute;z-index:-2;left:0;right:0;top:-5%;height:112%;background:url('+B+'m_chk'+(S?'_s':'')+'.webp) 50% 0/cover;filter:brightness(1.2);transform:translateY(calc(var(--s,0)*4%)) scale(1.03)}'+L+'::after{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(transparent 26%,rgba(7,10,18,.74) 50%,rgba(7,10,18,.94))}'+
+ L+'::before{content:"";position:absolute;z-index:-2;left:0;right:0;top:-5%;height:112%;background:url('+B+RICH.k+(S?'_s':'')+'.webp) 50% 0/cover;filter:brightness(1.2);transform:translateY(calc(var(--s,0)*4%)) scale(1.03)}'+L+'::after{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(transparent 26%,rgba(7,10,18,.74) 50%,rgba(7,10,18,.94))}'+
  L+' li{overflow:visible;border:0!important;border-top:1px solid rgba(160,185,235,.16)!important;border-radius:0!important;background:none!important;padding:19px 18px 19px 20px!important;opacity:1!important}'+L+' li::before{content:"";flex:none;width:11px;height:11px;margin-top:7px;border-radius:50%;background:#2a2118;border:1px solid #6d5a42;box-sizing:border-box;transition:all .35s}'+
  L+' li>b{display:none}'+L+' li::after{left:auto!important;right:14px;top:19px!important;width:auto!important;height:auto!important;background:none!important;content:"✓"!important;font:800 15px Pretendard,sans-serif;color:#ff9a2e;opacity:0;animation:none!important;transform:scale(2.4);transition:opacity .3s,transform .45s cubic-bezier(.2,1.6,.4,1)}'+L+' li strong,'+L+' li small{transition:opacity .5s;opacity:.5}'+
  L+' li.ok::before{background:#ffb35c;border-color:#ffe2ba;box-shadow:0 0 16px 4px rgba(255,138,0,.65)}'+L+' li.ok::after{opacity:1;transform:none}'+L+' li.ok strong,'+L+' li.ok small{opacity:1}'+
@@ -395,15 +399,16 @@ function richCss(){
  '@media(prefers-reduced-motion:reduce){'+K+'::before,'+T+' li::after{animation:none!important;filter:none!important}'+P+'::after,'+D+'.dlrf{animation:none}}');
 }
 function rich(){
- var q=function(x){return [].slice.call(document.querySelectorAll('#dlsub '+x)).filter(function(e){return !e.closest('.dl-pre')})[0]},l=q('ol.k-chk'),w=q('.k-why'),p=q('.k-pk');if(!l||!w||!p)return false;
+ var q=function(x){return [].slice.call(document.querySelectorAll('#dlsub '+x)).filter(function(e){return !e.closest('.dl-pre')})[0]},l=q('ol.k-chk'),w=q('.k-why'),p=q('.k-pk');if(!w||!w.querySelector('ol>li'))return false;
+ [].slice.call(document.querySelectorAll('#dlsub .k-plan')).forEach(function(e){var t=e.querySelector('h3').textContent;e.setAttribute('data-pl',/베이직/.test(t)?1:/스탠다드/.test(t)?2:3)});
  var see=function(e,f,m){var o=new IntersectionObserver(function(z){z.forEach(function(v){f(v.isIntersecting,o)})},{rootMargin:m||'0px 0px -30% 0px'});o.observe(e)};
- see(l,function(v,o){if(!v)return;o.disconnect();[].slice.call(l.children).forEach(function(e,i){setTimeout(function(){e.classList.add('ok')},calm?0:500+i*260)})});
- var fl=document.createElement('div');fl.className='dlrf';p.appendChild(fl);
- var li=[].slice.call(w.querySelectorAll('ol>li')),b=document.createElement('div'),n=-1,t=0,vis=false;b.className='dlrw';b.innerHTML=li.map(function(e,i){return '<img src="'+B+'m_'+DT+'_w'+(i+1)+'.webp" alt="" loading="lazy">'}).join('');w.firstElementChild.appendChild(b);
+ if(l)see(l,function(v,o){if(!v)return;o.disconnect();[].slice.call(l.children).forEach(function(e,i){setTimeout(function(){e.classList.add('ok')},calm?0:500+i*260)})});
+ if(p){var fl=document.createElement('div');fl.className='dlrf';p.appendChild(fl)}
+ var li=[].slice.call(w.querySelectorAll('ol>li')),b=document.createElement('div'),n=-1,t=0,vis=false;b.className='dlrw';b.innerHTML=li.map(function(e,i){return '<img src="'+B+'w_'+RICH.w.split(' ')[i%4]+'.webp" alt="" loading="lazy">'}).join('');w.firstElementChild.appendChild(b);
  function set(i){if(i===n)return;n=i;li.forEach(function(e,k){e.classList.toggle('on',k===i);b.children[k].classList.toggle('on',k===i)})}
  function run2(){clearInterval(t);if(vis&&!calm)t=setInterval(function(){set((n+1)%li.length)},4000)}
  set(0);li.forEach(function(e,i){e.addEventListener('mouseenter',function(){set(i);clearInterval(t)});e.addEventListener('mouseleave',run2);e.addEventListener('click',function(){set(i);run2()})});see(w,function(v){vis=v;run2()},'0px');
- var k=0;function mv(){k=0;[l,p].forEach(function(e){var r=e.getBoundingClientRect();if(r.bottom>0&&r.top<innerHeight)e.style.setProperty('--s',(((r.top+r.height/2)/innerHeight-.5)*-1).toFixed(3))})}
+ var k=0;function mv(){k=0;[l,p].forEach(function(e){if(!e)return;var r=e.getBoundingClientRect();if(r.bottom>0&&r.top<innerHeight)e.style.setProperty('--s',(((r.top+r.height/2)/innerHeight-.5)*-1).toFixed(3))})}
  if(!calm){addEventListener('scroll',function(){if(!k){k=1;requestAnimationFrame(mv)}},{passive:true});mv()}
  return true}
 
