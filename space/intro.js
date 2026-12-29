@@ -7,12 +7,14 @@ var ff=document.createElement('style');ff.textContent='@font-face{font-family:dl
 function make(el,W,H,mob){
  var a=mob?9/16:16/9,s=Math.max(W/a,H),vw=s*a,vh=s,cx=(W-vw)/2+vw*(mob?.513:.51),cy=(H-vh)/2+vh*(mob?.459:.481),D=Math.hypot(Math.max(cx,W-cx),Math.max(cy,H-cy))+180;
  var fs=mob?Math.min(34,W*.088):Math.min(64,W*.044);
- el.innerHTML='<canvas></canvas><b></b><i></i>';
- var cv=el.firstChild,b=cv.nextSibling,dot=el.lastChild;'DESIGN LABS'.split('').forEach(function(c){var x=document.createElement('span');x.textContent=c===' '?'\u00a0':c;b.appendChild(x)});
- var st=document.createElement('style');st.textContent='#dlin canvas{position:absolute;inset:0;width:100%;height:100%}#dlin b{position:absolute;left:0;top:0;white-space:nowrap;font:700 '+fs+'px/1 dlKanit,Kanit,sans-serif;letter-spacing:.01em;color:#fff}#dlin span{display:inline-block;will-change:transform,opacity}#dlin i{position:absolute;left:0;top:0;width:'+fs*7+'px;height:'+fs*7+'px;background:radial-gradient(circle,#ffab4d 0 2.1%,#ff9a2e 2.5%,rgba(255,138,0,.5) 2.9%,rgba(255,138,0,.2) 7%,rgba(255,138,0,.07) 18%,transparent 48%);will-change:transform}';
+ el.innerHTML='<canvas></canvas><canvas></canvas><i></i>';
+ var cv=el.firstChild,b=cv.nextSibling,dot=el.lastChild;/* 로고는 글자 대신 그림으로 그려요. 구글이 본문 글로 착각해 속도를 늦게 재지 않게 */
+ var st=document.createElement('style');st.textContent='#dlin canvas{position:absolute;inset:0;width:100%;height:100%}#dlin i{position:absolute;left:0;top:0;width:'+fs*7+'px;height:'+fs*7+'px;background:radial-gradient(circle,#ffab4d 0 2.1%,#ff9a2e 2.5%,rgba(255,138,0,.5) 2.9%,rgba(255,138,0,.2) 7%,rgba(255,138,0,.07) 18%,transparent 48%);will-change:transform}';
  document.head.appendChild(st);
- var ds=fs*.36,gap=fs*.42,tw=b.offsetWidth,x0=W/2-(tw+gap+ds)/2,tx=x0+ds+gap,ty=cy-fs*.5,S=[].slice.call(b.children),P=S.map(function(e){return tx+e.offsetLeft+e.offsetWidth/2});
- b.style.transform='translate('+tx+'px,'+ty+'px)';
+ var KL=Math.min(3,devicePixelRatio||1),lh=Math.ceil(fs*2),lg=b.getContext('2d'),fn='700 '+fs+'px dlKanit,Kanit,sans-serif',LT='DESIGN LABS'.split('');
+ b.width=Math.ceil(W*KL);b.height=lh*KL;b.style.cssText='width:'+W+'px;height:'+lh+'px;top:'+(cy-lh/2)+'px;bottom:auto';
+ lg.font=fn;var ms=lg.measureText('D'),by=lh/2+((ms.actualBoundingBoxAscent||fs*.7)-(ms.actualBoundingBoxDescent||0))/2,bx=0,S=LT.map(function(c){var w=lg.measureText(c).width+fs*.01,o={c:c,x:bx,w:w};bx+=w;return o});
+ var ds=fs*.36,gap=fs*.42,tw=bx,x0=W/2-(tw+gap+ds)/2,tx=x0+ds+gap,P=S.map(function(o){return tx+o.x+o.w/2});
  var c=function(v){return v<0?0:v>1?1:v},out=function(v){return 1-Math.pow(1-c(v),3)},inn=function(v){v=c(v);return v*v*v},io=function(v){v=c(v);return v<.5?4*v*v*v:1-Math.pow(-2*v+2,3)/2};
 
  /* 빅뱅: 씨앗을 고정해서 언제나 같은 모양으로 터져요 */
@@ -46,9 +48,10 @@ function make(el,W,H,mob){
   /* 글자를 삼킨 점이 한 번 부풀었다가, 숨을 참듯 바늘 끝만큼 작아져요 */
   var fl=Math.exp(-Math.pow((t-1130)/55,2)),sh0=io((t-1150)/120),sc=out(t/170)*(1+.9*Math.exp(-Math.pow((t-140)/80,2)))*(1+1.5*fl)*(1-.82*sh0);
   dot.style.transform='translate('+(dx-fs*3.5)+'px,'+(cy-fs*3.5)+'px) scale('+sc+')';dot.style.opacity=t>=T0?0:1;
-  S.forEach(function(e,i){var p=out((t-330-i*18)/230),q=inn((t-830-(S.length-i)*9)/220),z=1-.85*q,sh=Math.exp(-Math.pow((t-540-i*20)/65,2));
-   e.style.opacity=p*(1-c((q-.75)/.25));e.style.transform='translateX('+(-(1-p)*fs*.6+(dx-P[i])*q)+'px) scale('+z+')';e.style.filter=p<1?'blur('+(1-p)*7+'px)':q>0?'blur('+q*4+'px)':'none';
-   e.style.color='rgb(255,'+Math.round(255-95*Math.max(1-p,sh*.9))+','+Math.round(255-190*Math.max(1-p,sh*.9))+')'});
+  if(t<T0){lg.setTransform(KL,0,0,KL,0,0);lg.clearRect(0,0,W,lh);lg.font=fn;lg.textAlign='center';
+  S.forEach(function(e,i){var p=out((t-330-i*18)/230),q=inn((t-830-(S.length-i)*9)/220),z=1-.85*q,sh=Math.exp(-Math.pow((t-540-i*20)/65,2)),al=p*(1-c((q-.75)/.25)),X=P[i]-(1-p)*fs*.6+(dx-P[i])*q,m2=Math.max(1-p,sh*.9);if(al<.01||e.c===' ')return;
+   lg.setTransform(KL*z,0,0,KL*z,KL*X,KL*lh/2);lg.globalAlpha=al;if('filter' in lg)lg.filter=p<1?'blur('+(1-p)*7+'px)':q>0?'blur('+q*4+'px)':'none';
+   lg.fillStyle='rgb(255,'+Math.round(255-95*m2)+','+Math.round(255-190*m2)+')';lg.fillText(e.c,0,by-lh/2)});lg.globalAlpha=1;if('filter' in lg)lg.filter='none'}else if(b.width>1)b.width=1;
   var e=(t-T0)/LEN;el.style.background=e>=0?'none':'#05070d';if(e>=0)bang(Math.min(1,e));
   return e<0?1.35:1+.35*Math.pow(1-c(e),3);
  }}
