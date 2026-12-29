@@ -523,6 +523,7 @@ function period(){
  function tx(t){if(!/[1-5]\s?~\s?[2-7]\s?[주일]|자료 준비 상황/.test(t))return t;
   var m=t.match(/^(\s*(?:\d \/ 6 · )?)(3~5일|1~2주|1~2일)(\s*)$/);if(m)return m[1]+ST[m[2]]+m[3];
   return t.replace(/베이직\(랜딩 · 원페이지\)은 약 1~2주, 스탠다드\(메인 \+ 서브페이지\)는 약 1~2주, 프리미엄은 약 2~4주가 걸립니다\.|베이직과 스탠다드는 약 1~2주, 프리미엄은 약 2~4주가 걸립니다\./g,'상품과 관계없이 '+W+'가 걸립니다.')
+  .replace(/랜딩페이지\(베이직\)와 메인\+서브페이지\(스탠다드\)는 약 1~2주, 브랜드·모션·AI 영상까지 담는 프리미엄은 약 2~4주가 걸립니다\./g,'상품과 관계없이 '+W+'가 걸립니다. '+FB).replace(/스탠다드는 약 1~2주, 프리미엄은 약 2~4주입니다\./g,W+'입니다. '+FB)
   .replace(/스탠다드는 약 1~2주, 프리미엄은 약 2~4주가 걸립니다\.|베이직 기준 약 1~2주가 걸립니다\./g,W+'가 걸립니다.')
   .replace(/(준비되어 있으면 더 빨리 진행할 수 있습니다\.)(?! 피드백)/g,'$1 '+FB)
   .replace('베이직 기준 약 1~2주면',W+'면').replace('제작 범위에 따라 최소 1~3주 소요되며, 단계마다',W+', 피드백에 따라 달라질 수 있습니다. 단계마다')
@@ -538,15 +539,16 @@ function period(){
  function note(){
   var h='제작 기간은 자료를 모두 받은 날부터 계산하며, 피드백과 수정 범위에 따라 달라질 수 있습니다.',g=[].slice.call(document.querySelectorAll('#dlsub .k-plans'));
   var a=document.querySelectorAll('section[data-screen-label="02 Plans"] article');if(a.length)g.push(a[a.length-1].parentNode);
-  g.forEach(function(e){if(e.nextElementSibling&&e.nextElementSibling.className==='dlpn')return;var p=document.createElement('p');p.className='dlpn';p.textContent=h;e.parentNode.insertBefore(p,e.nextSibling)})}
+  g.forEach(function(e){if(e.nextElementSibling&&e.nextElementSibling.classList.contains('dlpn'))return;var p=document.createElement('p');p.className='dlpn';p.textContent=h;e.parentNode.insertBefore(p,e.nextSibling)})}
  css('#dlsub .dlpn{margin:20px 0 0!important;font:500 15px/1.65 Pretendard,sans-serif!important;color:#c3c7cf!important;text-align:center;word-break:keep-all;text-wrap:balance}@media(max-width:760px){#dlsub .dlpn{font-size:14px!important;margin-top:16px!important}}');
- function all(){[].slice.call(document.querySelectorAll('#dlm,#dlsub')).forEach(node);bars();note();[].slice.call(document.querySelectorAll('script[type="application/ld+json"]')).forEach(function(e){var t=e.textContent,u=tx(t);if(u!==t)e.textContent=u})}
- all();addEventListener('load',all);setTimeout(all,1500);
+ var R=/^\/column/.test(path)?'body':'#dlm,#dlsub';
+ function all(){[].slice.call(document.querySelectorAll(R)).forEach(node);bars();note();[].slice.call(document.querySelectorAll('script[type="application/ld+json"]')).forEach(function(e){var t=e.textContent,u=tx(t);if(u!==t)e.textContent=u})}
+ all();addEventListener('load',all);setTimeout(all,1500);if(R==='body')return;
  [].slice.call(document.querySelectorAll('#dlm,#dlsub')).forEach(function(r){new MutationObserver(function(z){z.forEach(function(q){if(q.type==='characterData')node(q.target);else [].slice.call(q.addedNodes).forEach(node)})}).observe(r,{childList:true,characterData:true,subtree:true})});
  [].slice.call(document.querySelectorAll('section[data-screen-label="03 Duration"]')).forEach(function(s){new MutationObserver(bars).observe(s,{attributes:true,attributeFilter:['style'],childList:true,subtree:true})});
 }
 
 function run(){if(DT){pre(DI);detailCss();if(RICH){midCss();richCss()}if(DT==='seo')readCss()}if(SUB)endCss();if(HERO){pre(HS);heroCss()}if(path==='/'||/^\/index/.test(path)){mainCss();mainMove();mainShort();whyCss()}else if(/\/column\/?$/.test(path)){if(LIST)pre(MP);columnCss()}else if(/\/contact\/?$/.test(path)){pre(SG);contactCss();formCss()}else if(/\/pricing\/?$/.test(path)){price();talk()}else if(/\/about\/?$/.test(path)){pre(HA);vowCss()}else if(/\/process\/?$/.test(path)){pre(HP);css('@media(max-width:760px){section[data-screen-label="02 Steps"]>div>div:last-child>div>article{padding-top:calc(100% + 54px)!important}section[data-screen-label="01 Process Hero"]{padding:120px 20px 48px!important}section[data-screen-label="01 Process Hero"] .dlh1{min-height:48px}section[data-screen-label="01 Process Hero"] .dlh1 b{flex-basis:100%;font-size:14px!important;line-height:23.1px!important}}')}go()}
-function go(){if(!/^\/column/.test(path))period();if(path==='/'||/^\/(index|portfolio|landing)/.test(path))sample();if(DT){wait(detail);if(RICH){wait(mid);wait(rich)}if(DT==='seo')wait(read)}if(SUB)wait(endPage);if(HERO)wait(hero);if(/\/column\/?$/.test(location.pathname))wait(column);else if(/\/about\/?$/.test(location.pathname))wait(about);else if(/\/process\/?$/.test(location.pathname))wait(proc);else if(/\/pricing\/?$/.test(location.pathname))wait(priceLit);else if(/\/contact\/?$/.test(location.pathname)){wait(contact);wait(form)}else if(location.pathname==='/'||/^\/index/.test(location.pathname)){wait(earth);wait(mainBg);wait(mainOn);wait(mainKakao);wait(whyBg)}}
+function go(){if(!/^\/column/.test(path)||/idx=(175945713|176047915)/.test(location.search))period();if(path==='/'||/^\/(index|portfolio|landing)/.test(path))sample();if(DT){wait(detail);if(RICH){wait(mid);wait(rich)}if(DT==='seo')wait(read)}if(SUB)wait(endPage);if(HERO)wait(hero);if(/\/column\/?$/.test(location.pathname))wait(column);else if(/\/about\/?$/.test(location.pathname))wait(about);else if(/\/process\/?$/.test(location.pathname))wait(proc);else if(/\/pricing\/?$/.test(location.pathname))wait(priceLit);else if(/\/contact\/?$/.test(location.pathname)){wait(contact);wait(form)}else if(location.pathname==='/'||/^\/index/.test(location.pathname)){wait(earth);wait(mainBg);wait(mainOn);wait(mainKakao);wait(whyBg)}}
 run();
 })();
