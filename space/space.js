@@ -200,7 +200,7 @@ function mainKakao(){var a=[].slice.call(document.querySelectorAll('#dlm-start a
 /* 메인 "계속 쓰이는 홈페이지": 영화 포스터 같은 카드 네 장, 폰은 옆으로 넘기기 */
 function whyCss(){
  var W='html #dlm .why',K=W+' .cards .cw .card';
- css(W+'{padding-top:clamp(56px,8vw,120px)!important;padding-bottom:clamp(48px,7vw,104px)!important}'+W+' .why-g{gap:clamp(22px,3vw,48px)!important}'+
+ css(W+'{padding-top:clamp(56px,8vw,120px)!important;padding-bottom:clamp(48px,7vw,104px)!important}'+W+' .why-g{gap:clamp(22px,3vw,48px)!important}'+W+' .why-ex p{text-wrap:balance;word-break:keep-all}'+
  K+'{display:block!important;height:auto!important;aspect-ratio:3/4.15;padding:0!important;border:1px solid #232838!important;border-radius:22px!important;overflow:hidden!important;background:#07090f!important}'+K+':hover{border-color:rgba(255,138,0,.7)!important}'+
  K+' .im{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;aspect-ratio:auto!important;border-radius:0!important;background:none!important}'+K+' .im img{display:none!important}'+
  K+' .im>div{background:center top/cover no-repeat;animation:dlmW 16s ease-in-out infinite alternate;filter:brightness(.92);transition:filter .7s!important}@keyframes dlmW{from{transform:scale(1)}to{transform:scale(1.09)}}'+
