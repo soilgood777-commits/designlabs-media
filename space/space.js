@@ -103,7 +103,7 @@ function price(){
 /* 비용안내 "함께 정해요": 빈 칸 대신 사진, 버튼은 한 줄로 */
 function talk(){
  var S='section[data-screen-label="04 Consult Form"]',X=S+'>div',G=X+'>div',L=G+'>div:first-child',R=G+'>div:last-child';
- css(X+'{background:linear-gradient(0deg,rgba(5,7,13,.92),rgba(5,7,13,.35) 38%,rgba(5,7,13,0) 60%),url('+B+'talk.webp) 50% 40%/cover no-repeat,#05070d!important;padding:clamp(32px,3.2vw,48px)!important}'+
+ css(X+'{background:linear-gradient(0deg,rgba(5,7,13,.92),rgba(5,7,13,.35) 38%,rgba(5,7,13,0) 60%) border-box,#05070d url('+B+'talk.webp) 50% 40%/cover no-repeat border-box!important;padding:clamp(32px,3.2vw,48px)!important}'+
  G+'{display:block!important}'+L+'{position:static!important}'+L+'>div:last-child{flex-flow:row wrap!important;gap:8px 22px!important;margin-top:18px!important}'+
  R+'{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px!important;margin-top:34px}'+
  R+'>a{padding:14px 18px!important;border-radius:14px!important}'+R+'>a:not(:nth-child(3)){background:rgba(10,12,18,.78)!important;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}'+
