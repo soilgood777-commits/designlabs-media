@@ -342,7 +342,7 @@ function hero(){
 /* ---------- 소개 "네 가지 약속": 사진 네 장을 같은 크기로, 우주 사진으로 ---------- */
 function vowCss(){
  var L='section[data-screen-label="03 Principles"]>div>div:last-child',R=L+'>div',I=R+'>div:first-child',X=R+'>div:last-child';
- css(I+'{aspect-ratio:16/9!important;border-radius:16px!important}'+I+'>span{opacity:1!important;color:#fff!important;text-shadow:0 0 3px rgba(5,7,12,.9),0 1px 12px rgba(5,7,12,.95),0 0 26px rgba(5,7,12,.8)}'+[1,2,3,4].map(function(i){return R+':nth-child('+i+')>div:first-child>img{content:url('+B+'vow_'+i+(S?'_s':'')+'.webp)}'}).join('')+
+ css(I+'{aspect-ratio:16/9!important;border-radius:16px!important}'+I+'>span{opacity:1!important;text-shadow:0 0 3px rgba(5,7,12,.9),0 1px 12px rgba(5,7,12,.95),0 0 26px rgba(5,7,12,.8)}'+[1,2,3,4].map(function(i){return R+':nth-child('+i+')>div:first-child>img{content:url('+B+'vow_'+i+(S?'_s':'')+'.webp)}'}).join('')+
  '@media(min-width:900px){'+L+'{gap:clamp(40px,4.4vw,72px)!important}'+R+'{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;gap:clamp(32px,5vw,88px)!important}'+X+' p{max-width:460px!important}}');
 }
 
