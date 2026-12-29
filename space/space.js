@@ -1,0 +1,64 @@
+/* 디자인랩스 우주 효과: 소개 첫 화면(우주인), 메인 맨 아래(지구). 이 파일을 부르는 한 줄을 지우면 원래대로 돌아가요. */
+(function(){
+if(window.__dlsp)return;window.__dlsp=1;
+var me=document.currentScript&&document.currentScript.src||'',B=window.__dlspBase||me.replace(/space\.js.*$/,''),calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function css(t){var s=document.createElement('style');s.textContent=t;document.head.appendChild(s)}
+function c(v){return v<0?0:v>1?1:v}
+function wait(f,n){var x=f();if(x)return;if((n=n||0)<120)setTimeout(function(){wait(f,n+1)},100)}
+
+/* ---------- 소개: 빛을 든 우주인 ---------- */
+function about(){
+ var S='section[data-screen-label="01 About Hero"]',sec=document.querySelector(S);if(!sec||sec.closest('.dl-pre'))return false;
+ css('html{overflow-x:visible!important}body{overflow-x:clip!important;overflow-y:visible!important}'+
+ '.dlsp-w{position:relative;height:260vh}.dlsp-w>'+S+'{position:sticky!important;top:0;height:100vh!important;height:100svh!important}'+
+ '.dlsp-w>'+S+'>div:not(.dlsp):not(:last-child){visibility:hidden!important}'+
+ '.dlsp-w>'+S+'>div:last-child{z-index:3}'+
+ '.dlsp{position:absolute;inset:0;overflow:hidden;background:#05070d}.dlsp *{pointer-events:none}.dlsp-c{position:absolute;left:0;top:0;will-change:transform}.dlsp-c img{display:block;width:100%!important;height:100%!important;max-width:none!important}'+
+ '.dlsp-g{position:absolute;left:0;top:0;width:26vmax;height:26vmax;margin:-13vmax 0 0 -13vmax;border-radius:50%;background:radial-gradient(closest-side,rgba(255,170,80,.55),rgba(255,122,26,.2) 35%,rgba(255,122,26,0));mix-blend-mode:screen}'+
+ '.dlsp canvas,.dlsp-s,.dlsp-b,.dlsp-o{position:absolute;inset:0;width:100%;height:100%}.dlsp-b,.dlsp-o{opacity:0}.dlsp-o{background:#05070d}'+
+ '.dlsp-s{background:linear-gradient(90deg,rgba(5,7,13,.62),rgba(5,7,13,0) 52%),linear-gradient(rgba(5,7,13,.35),rgba(5,7,13,0) 14%,rgba(5,7,13,0) 62%,rgba(5,7,13,.78))}'+
+ '@media(max-width:760px){.dlsp-s{background:linear-gradient(rgba(5,7,13,.3),rgba(5,7,13,0) 14%,rgba(5,7,13,0) 42%,rgba(5,7,13,.86) 64%,#05070d 82%)}.dlsp-c img{-webkit-mask-image:linear-gradient(#000 80%,transparent);mask-image:linear-gradient(#000 80%,transparent)}}');
+ var w=document.createElement('div');w.className='dlsp-w';sec.parentNode.insertBefore(w,sec);w.appendChild(sec);
+ var d=document.createElement('div');d.className='dlsp';d.innerHTML='<div class="dlsp-c"><img src="'+B+'about_hero.webp" alt="블랙홀 아래에서 빛을 손에 든 우주인"></div><div class="dlsp-g"></div><canvas aria-hidden="true"></canvas><div class="dlsp-s"></div><div class="dlsp-b"></div><div class="dlsp-o"></div>';
+ sec.insertBefore(d,sec.lastElementChild);
+ var q=function(s){return d.querySelector(s)},cam=q('.dlsp-c'),gl=q('.dlsp-g'),cv=q('canvas'),sh=q('.dlsp-s'),bl=q('.dlsp-b'),ou=q('.dlsp-o'),x=cv.getContext('2d'),LX=.6247,LY=.6272,W,H,D,iw,ih,ox,oy,P=[],T=[],p=0,t=0,last=0,vis=true;
+ cam.style.transformOrigin=LX*100+'% '+LY*100+'%';
+ function s(a,b){return c((p-a)/(b-a))}function e(t){return t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2}
+ function size(){W=d.clientWidth;H=d.clientHeight;D=Math.min(2,devicePixelRatio||1);var m=W<=760,bh=m?H*.8:H;iw=Math.max(W,bh*16/9);ih=iw*9/16;ox=m?-(iw*.645-W/2):-(iw-W)/2;oy=m?0:(H-ih)/2;ox=Math.min(0,Math.max(W-iw,ox));
+  cam.style.width=iw+'px';cam.style.height=ih+'px';cv.width=W*D;cv.height=H*D;T=[];for(var i=0;i<(m?40:90);i++)T.push([Math.random()*W,Math.random()*H*.5,Math.random()*6.3,.4+Math.random()*1.1]);draw()}
+ function draw(){p=c(-w.getBoundingClientRect().top/(w.offsetHeight-H));
+  var k=e(s(.02,.92)),z=1+k*k*5.2+(calm?0:Math.sin(t*.25)*.006),lx=ox+iw*LX,ly=oy+ih*LY,mx=(W/2-lx)*k*.8,my=(H/2-ly)*k*.8,gx=lx+mx,gy=ly+my,b=s(.62,.86);
+  cam.style.transform='translate('+(ox+mx).toFixed(1)+'px,'+(oy+my).toFixed(1)+'px) scale('+z.toFixed(4)+')';
+  gl.style.transform='translate('+gx.toFixed(1)+'px,'+gy.toFixed(1)+'px) scale('+((1+Math.sin(t*2.1)*.1+Math.sin(t*5.3)*.04)*(.62+k*4)).toFixed(3)+')';
+  sh.style.opacity=1-s(.1,.5);bl.style.background='radial-gradient(circle at '+gx+'px '+gy+'px,#FFE3BC 0%,#FF9A3C '+(18+b*20)+'%,rgba(255,110,10,.85) '+(34+b*36)+'%,rgba(120,40,0,.6) 100%)';bl.style.opacity=b;ou.style.opacity=s(.86,.99);
+  var tx=sec.lastElementChild;tx.style.setProperty('opacity',1-s(.08,.3),'important');
+  x.setTransform(D,0,0,D,0,0);x.clearRect(0,0,W,H);if(b>=1)return;
+  T.forEach(function(o){x.fillStyle='rgba(255,236,214,'+((.15+.6*Math.abs(Math.sin(t*.7+o[2])))*(1-k)).toFixed(3)+')';x.fillRect(o[0],o[1],o[3],o[3])});
+  x.globalCompositeOperation='lighter';P.forEach(function(o){x.fillStyle='rgba(255,'+o.g+',60,'+(Math.sin(Math.PI*c(o.a/o.l))*.9).toFixed(3)+')';x.beginPath();x.arc(gx+o.x*(1+k*3),gy+o.y*(1+k*3),o.s*(1+k*1.5),0,6.3);x.fill()});x.globalCompositeOperation='source-over'}
+ function loop(n){requestAnimationFrame(loop);var u=Math.min(.05,(n-last)/1000);last=n;if(!vis)return;t+=u;
+  if(P.length<46&&Math.random()<.5)P.push({x:(Math.random()-.5)*8,y:(Math.random()-.5)*8,vx:(Math.random()-.5)*16,vy:-8-Math.random()*22,a:0,l:2+Math.random()*3.5,s:.5+Math.random()*1.3,g:120+Math.random()*90|0,w:Math.random()*6});
+  for(var i=P.length;i--;){var o=P[i];o.a+=u;o.x+=(o.vx+Math.sin(t*1.6+o.w)*9)*u;o.y+=o.vy*u;if(o.a>o.l)P.splice(i,1)}draw()}
+ if(calm)w.style.height='100vh';size();addEventListener('resize',size);
+ if(calm)addEventListener('scroll',draw,{passive:true});else{requestAnimationFrame(loop);new IntersectionObserver(function(z){vis=z[0].isIntersecting}).observe(w)}
+ return true}
+
+/* ---------- 메인 맨 아래: 불이 켜지는 지구 ---------- */
+function earth(){
+ var f=document.querySelector('#dlm footer.ft');if(!f)return false;var top=f.querySelector('.ft-d .ft-top'),mo=f.querySelector('.ft-m');if(!top||!mo||!mo.firstElementChild)return false;
+ css('@property --dlr{syntax:"<percentage>";inherits:true;initial-value:0%}'+
+ '#dlm .ft{overflow:hidden}#dlm .ft-top{border-bottom:0!important;padding-bottom:0!important;position:relative;z-index:2}#dlm .ft-mid{position:relative;z-index:2;padding-top:0!important}'+
+ '.dlsp-e{position:relative;width:100vw;left:50%;margin:-5vw 0 -3vw -50vw;aspect-ratio:2560/1097;-webkit-mask-image:linear-gradient(transparent,#000 12%,#000 70%,transparent);mask-image:linear-gradient(transparent,#000 12%,#000 70%,transparent);pointer-events:none}'+
+ '.dlsp-e img,.dlsp-l{position:absolute;inset:0;width:100%!important;height:100%!important;max-width:none!important}'+
+ '.dlsp-l{--dlr:0%;-webkit-mask-image:radial-gradient(circle at 48.2% 54.5%,#000 calc(var(--dlr) - 14%),transparent var(--dlr));mask-image:radial-gradient(circle at 48.2% 54.5%,#000 calc(var(--dlr) - 14%),transparent var(--dlr))}'+
+ '.dlsp-e.go .dlsp-l{--dlr:125%;transition:--dlr 5.2s cubic-bezier(.45,.05,.4,1) .9s}'+
+ '.dlsp-d{position:absolute;left:48.2%;top:54.5%;width:10px;height:10px;margin:-5px;border-radius:50%;background:#FFB45E;box-shadow:0 0 14px 5px rgba(255,138,0,.9),0 0 60px 20px rgba(255,138,0,.4);transform:scale(0)}.dlsp-e.go .dlsp-d{transform:scale(1);transition:transform .5s cubic-bezier(.3,1.8,.5,1) .2s}'+
+ '.dlsp-d::before,.dlsp-d::after{content:"";position:absolute;inset:-4px;border:1.5px solid #FFB45E;border-radius:50%;opacity:0}.dlsp-e.go .dlsp-d::before{animation:dlspR 3s ease-out 1s infinite}.dlsp-e.go .dlsp-d::after{animation:dlspR 3s ease-out 2.2s infinite}@keyframes dlspR{0%{transform:scale(1);opacity:.9}100%{transform:scale(9);opacity:0}}'+
+ '.ft-m .dlsp-e{width:240vw;margin:-14px 0 -30px -115.7vw}'+
+ '@media(prefers-reduced-motion:reduce){.dlsp-e.go .dlsp-l,.dlsp-e.go .dlsp-d{transition:none}.dlsp-d::before,.dlsp-d::after{animation:none!important}}');
+ function mk(){var a=document.createElement('div');a.className='dlsp-e';a.innerHTML='<img loading="lazy" src="'+B+'earth_off.webp" alt="밤의 지구와 한반도"><div class="dlsp-l"><img loading="lazy" src="'+B+'earth_on.webp" alt=""></div><div class="dlsp-d"></div>';
+  new IntersectionObserver(function(z){z.forEach(function(q){var r=q.boundingClientRect,v=Math.min(r.bottom,innerHeight)-Math.max(r.top,0);if(q.isIntersecting&&v>r.height*.4)a.classList.add('go');else if(!q.isIntersecting)a.classList.remove('go')})},{threshold:[0,.1,.17,.2,.25,.3,.42,.5,.6]}).observe(a);return a}
+ top.after(mk());mo.firstElementChild.after(mk());return true}
+
+function run(){if(/\/about\/?$/.test(location.pathname))wait(about);else wait(earth)}
+document.readyState==='loading'?addEventListener('DOMContentLoaded',run):run();
+})();
