@@ -404,12 +404,18 @@ function detailCss(){
  '.dldt{position:absolute;z-index:0;top:62px;right:'+(W?'max(-5vw,calc((100% - 1704px)/2))':'max(0px,calc((100% - 1560px)/2))')+';width:min(84vw,1280px);aspect-ratio:7/3;pointer-events:none;-webkit-mask-image:'+V+';mask-image:'+V+'}'+
  '.dldt>div{position:absolute;inset:0;-webkit-mask-image:'+G+';mask-image:'+G+'}'+
  '.dldt img{display:block;width:100%!important;height:100%!important;max-width:none!important;object-fit:cover;transform-origin:72% 50%;animation:dldtI .5s ease-out both,dldtZ 16s cubic-bezier(.2,.6,.3,1) both}@keyframes dldtI{from{opacity:0}}@keyframes dldtZ{from{transform:scale(1.07)}}'+
- '@media(max-width:760px){.dldt img{animation-name:none,dldtZ}.dldt{top:0;left:0;right:0;width:100%;height:min(100%,560px);aspect-ratio:auto}.dldt>div{-webkit-mask-image:none;mask-image:none}.dldt img{filter:brightness('+(/company|hospital|branding|maintenance/.test(DT)?'.32':'.42')+')}}'+
+ /* 폰: 사진은 위에 밝게, 글은 그 아래에. 같은 여백이 상단 코드(dl-first-css)에도 있어요 */
+ '@media(max-width:760px){'+H+'{padding-top:calc(64px + 70vw)!important}.dldt img{animation-name:none,dldtZ;object-position:'+{'web-design':'50% 40%','ai-visual':'50% 40%','ux-design':'50% 62%',branding:'50% 56%',maintenance:'50% 34%',seo:'50% 52%',hospital:'50% 42%',company:'50% 58%',landing:'50% 58%'}[DT]+'}.dldt{top:58px;left:0;right:0;width:100%;height:82vw;aspect-ratio:auto;-webkit-mask-image:linear-gradient(#000 66%,transparent);mask-image:linear-gradient(#000 66%,transparent)}.dldt>div{-webkit-mask-image:none;mask-image:none}'+
+ H+' .k-h1 b{display:block}'+H+' .k-ans>b{display:block}.dlan{display:block;margin-top:12px;padding:0;border:0;background:none;font:600 14.5px/1.6 Pretendard,sans-serif;color:#ffb566;cursor:pointer}.dlan::after{content:"";display:inline-block;width:7px;height:7px;margin:0 0 3px 8px;border:solid #ffb566;border-width:0 1.5px 1.5px 0;transform:rotate(45deg)}.dlar{display:none}.dlao .dlar{display:inline}.dlao .dlan{display:none}}@media(min-width:761px){.dlan{display:none}}'+
  '@media(prefers-reduced-motion:reduce){.dldt img{animation:none}}');
 }
 function detail(){
  var h=[].slice.call(document.querySelectorAll('.k-hero')).filter(function(e){return !e.closest('.dl-pre')})[0];if(!h)return false;
- var d=document.createElement('div');d.className='dldt';d.innerHTML='<div><img src="'+U(DI)+'" alt="" fetchpriority="high"></div>';h.insertBefore(d,h.firstChild);return true}
+ var d=document.createElement('div');d.className='dldt';d.innerHTML='<div><img src="'+U(DI)+'" alt="" fetchpriority="high"></div>';h.insertBefore(d,h.firstChild);
+ /* 폰: 줄이 바뀌면 혼자 남는 가운뎃점 지우기, '한눈에 보는 답'은 첫 문장만 먼저 */
+ if(S){[].slice.call(h.querySelectorAll('.k-h1')).forEach(function(e){[].slice.call(e.childNodes).forEach(function(n){if(n.nodeType===3)n.nodeValue=n.nodeValue.replace(/\s*·\s*$/,'')})});
+  var p=h.querySelector('.k-ans p'),t=p&&p.children.length===0&&p.textContent,k=t?t.indexOf('다. ')+2:0;if(k>10){var r=document.createElement('span'),b=document.createElement('button');r.className='dlar';r.textContent=t.slice(k);b.type='button';b.className='dlan';b.textContent='자세히 보기';b.onclick=function(){p.parentNode.classList.add('dlao')};p.textContent=t.slice(0,k);p.appendChild(r);p.parentNode.appendChild(b)}}
+ return true}
 
 /* ---------- 서비스 상세 중간: 빈칸 메우기, 단계 항로, 칸마다 켜지는 빛, 간격 줄이기 ---------- */
 function midCss(){
