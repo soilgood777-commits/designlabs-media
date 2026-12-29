@@ -88,7 +88,25 @@ function proc(){
  var k=0;addEventListener('scroll',function(){if(!k){k=1;requestAnimationFrame(function(){k=0;sync()})}},{passive:true});setInterval(sync,500);
  return true}
 
-function run(){if(/\/about\/?$/.test(path))pre(HA);else if(/\/process\/?$/.test(path)){pre(HP);css('@media(max-width:760px){section[data-screen-label="02 Steps"]>div>div:last-child>div>article{padding-top:calc(100% + 54px)!important}section[data-screen-label="01 Process Hero"]{padding:120px 20px 48px!important}section[data-screen-label="01 Process Hero"] .dlh1{min-height:48px}section[data-screen-label="01 Process Hero"] .dlh1 b{flex-basis:100%;font-size:14px!important;line-height:23.1px!important}}')}go()}
-function go(){if(/\/about\/?$/.test(location.pathname))wait(about);else if(/\/process\/?$/.test(location.pathname))wait(proc);else if(location.pathname==='/'||/^\/index/.test(location.pathname))wait(earth)}
+/* ---------- 비용안내: 상품이 올라갈수록 더 먼 우주로 ---------- */
+function price(){
+ var S='section[data-screen-label="02 Plans"] article',a='aspect-ratio:1000/482';
+ css('section[data-screen-label="01 Pricing Hero"]{padding-bottom:clamp(32px,3.6vw,52px)!important}'+
+ S+'{padding-top:clamp(104px,10vw,156px)!important}'+
+ S+'::before{content:"";position:absolute;left:0;right:0;top:0;'+a+';background:center/cover no-repeat;pointer-events:none;-webkit-mask-image:linear-gradient(#000 38%,transparent 97%);mask-image:linear-gradient(#000 38%,transparent 97%);filter:brightness(.85) saturate(.9);transition:transform 1.8s cubic-bezier(.2,.7,.2,1),filter 1s;transform-origin:50% 40%}'+
+ [1,2,3].map(function(i){return S+':nth-of-type('+i+')::before{background-image:url('+B+'plan_'+i+'.webp)}'}).join('')+
+ S+':hover::before,'+S+'[data-lit]::before{transform:scale(1.09);filter:brightness(1.12)}'+
+ S+':hover,'+S+'[data-lit]{border-color:rgba(255,138,0,.75)!important}'+
+ S+'>div:nth-of-type(2){margin-top:22px!important}'+S+' h2,'+S+'>p{text-shadow:0 1px 10px #000}'+
+ '@media(prefers-reduced-motion:reduce){'+S+'::before{transition:none;transform:none!important}}');
+}
+/* 폰에는 마우스가 없으니, 화면에 들어온 카드의 사진이 켜져요 */
+function priceLit(){
+ var c=[].slice.call(document.querySelectorAll('section[data-screen-label="02 Plans"] article')).filter(function(e){return !e.closest('.dl-pre')});if(c.length<3)return false;
+ var m=matchMedia('(hover:none),(max-width:760px)'),o=new IntersectionObserver(function(z){z.forEach(function(q){if(q.isIntersecting&&m.matches)q.target.setAttribute('data-lit','');else q.target.removeAttribute('data-lit')})},{rootMargin:'-25% -30% -50% -30%'});
+ c.forEach(function(e){o.observe(e)});return true}
+
+function run(){if(/\/pricing\/?$/.test(path))price();else if(/\/about\/?$/.test(path))pre(HA);else if(/\/process\/?$/.test(path)){pre(HP);css('@media(max-width:760px){section[data-screen-label="02 Steps"]>div>div:last-child>div>article{padding-top:calc(100% + 54px)!important}section[data-screen-label="01 Process Hero"]{padding:120px 20px 48px!important}section[data-screen-label="01 Process Hero"] .dlh1{min-height:48px}section[data-screen-label="01 Process Hero"] .dlh1 b{flex-basis:100%;font-size:14px!important;line-height:23.1px!important}}')}go()}
+function go(){if(/\/about\/?$/.test(location.pathname))wait(about);else if(/\/process\/?$/.test(location.pathname))wait(proc);else if(/\/pricing\/?$/.test(location.pathname))wait(priceLit);else if(location.pathname==='/'||/^\/index/.test(location.pathname))wait(earth)}
 run();
 })();
