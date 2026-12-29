@@ -88,7 +88,7 @@ function proc(){
  var k=0;addEventListener('scroll',function(){if(!k){k=1;requestAnimationFrame(function(){k=0;sync()})}},{passive:true});setInterval(sync,500);
  return true}
 
-function run(){if(/\/about\/?$/.test(path))pre(HA);else if(/\/process\/?$/.test(path)){pre(HP);css('@media(max-width:760px){section[data-screen-label="02 Steps"]>div>div:last-child>div>article{padding-top:calc(100% + 54px)!important}}')}go()}
+function run(){if(/\/about\/?$/.test(path))pre(HA);else if(/\/process\/?$/.test(path)){pre(HP);css('@media(max-width:760px){section[data-screen-label="02 Steps"]>div>div:last-child>div>article{padding-top:calc(100% + 54px)!important}section[data-screen-label="01 Process Hero"]{padding:120px 20px 48px!important}section[data-screen-label="01 Process Hero"] .dlh1{min-height:48px}section[data-screen-label="01 Process Hero"] .dlh1 b{flex-basis:100%;font-size:14px!important;line-height:23.1px!important}}')}go()}
 function go(){if(/\/about\/?$/.test(location.pathname))wait(about);else if(/\/process\/?$/.test(location.pathname))wait(proc);else if(location.pathname==='/'||/^\/index/.test(location.pathname))wait(earth)}
 run();
 })();
