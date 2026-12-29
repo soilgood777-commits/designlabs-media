@@ -117,7 +117,23 @@ function priceLit(){
  var m=matchMedia('(hover:none),(max-width:760px)'),o=new IntersectionObserver(function(z){z.forEach(function(q){if(q.isIntersecting&&m.matches)q.target.setAttribute('data-lit','');else q.target.removeAttribute('data-lit')})},{rootMargin:'-25% -30% -50% -30%'});
  c.forEach(function(e){o.observe(e)});return true}
 
-function run(){if(/\/pricing\/?$/.test(path)){price();talk()}else if(/\/about\/?$/.test(path))pre(HA);else if(/\/process\/?$/.test(path)){pre(HP);css('@media(max-width:760px){section[data-screen-label="02 Steps"]>div>div:last-child>div>article{padding-top:calc(100% + 54px)!important}section[data-screen-label="01 Process Hero"]{padding:120px 20px 48px!important}section[data-screen-label="01 Process Hero"] .dlh1{min-height:48px}section[data-screen-label="01 Process Hero"] .dlh1 b{flex-basis:100%;font-size:14px!important;line-height:23.1px!important}}')}go()}
-function go(){if(/\/about\/?$/.test(location.pathname))wait(about);else if(/\/process\/?$/.test(location.pathname))wait(proc);else if(/\/pricing\/?$/.test(location.pathname))wait(priceLit);else if(location.pathname==='/'||/^\/index/.test(location.pathname))wait(earth)}
+/* ---------- 문의하기: 우주의 신호를 듣는 안테나 ---------- */
+var SG=S?'sig_s.webp':'sig.webp';
+function contactCss(){
+ var H='section[data-screen-label="01 Inquiry Hero"]',M='linear-gradient(#000 78%,transparent)';
+ css(H+'>div[aria-hidden]{visibility:hidden}'+
+ '.dlct{position:absolute;right:0;top:0;height:100%;aspect-ratio:7/3;pointer-events:none;-webkit-mask-image:'+M+';mask-image:'+M+'}'+
+ '.dlct img{display:block;width:100%!important;height:100%!important;max-width:none!important;object-fit:cover;-webkit-mask-image:linear-gradient(90deg,transparent,#000 45%);mask-image:linear-gradient(90deg,transparent,#000 45%);animation:dlctI 1.6s ease-out both}@keyframes dlctI{from{opacity:0}}'+
+ '.dlct i{position:absolute;left:67.8%;top:12.6%;width:0;height:0}.dlct i::before,.dlct i::after{content:"";position:absolute;width:260px;height:260px;margin:-130px;border:1px solid #FFB45E;border-radius:50%;opacity:0;animation:dlctR 4.5s ease-in infinite}.dlct i::after{animation-delay:2.25s}@keyframes dlctR{0%{transform:scale(1);opacity:0}25%{opacity:.34}90%{opacity:.6}100%{transform:scale(.04);opacity:0}}'+
+ '@media(min-width:761px){section[data-screen-label="03 Inquiry Form"]>div{overflow:clip!important}}'+
+ '@media(max-width:760px){.dlct{left:0;width:100%;aspect-ratio:auto}.dlct img{object-position:50% 0;filter:brightness(.6);-webkit-mask-image:linear-gradient(90deg,rgba(0,0,0,.25),#000 70%);mask-image:linear-gradient(90deg,rgba(0,0,0,.25),#000 70%)}.dlct i{display:none}}'+
+ '@media(prefers-reduced-motion:reduce){.dlct img,.dlct i::before,.dlct i::after{animation:none}}');
+}
+function contact(){
+ var h=[].slice.call(document.querySelectorAll('section[data-screen-label="01 Inquiry Hero"]')).filter(function(e){return !e.closest('.dl-pre')})[0];if(!h)return false;
+ var d=document.createElement('div');d.className='dlct';d.innerHTML='<img src="'+B+SG+'" alt=""><i></i>';h.insertBefore(d,h.firstChild);return true}
+
+function run(){if(/\/contact\/?$/.test(path)){pre(SG);contactCss()}else if(/\/pricing\/?$/.test(path)){price();talk()}else if(/\/about\/?$/.test(path))pre(HA);else if(/\/process\/?$/.test(path)){pre(HP);css('@media(max-width:760px){section[data-screen-label="02 Steps"]>div>div:last-child>div>article{padding-top:calc(100% + 54px)!important}section[data-screen-label="01 Process Hero"]{padding:120px 20px 48px!important}section[data-screen-label="01 Process Hero"] .dlh1{min-height:48px}section[data-screen-label="01 Process Hero"] .dlh1 b{flex-basis:100%;font-size:14px!important;line-height:23.1px!important}}')}go()}
+function go(){if(/\/about\/?$/.test(location.pathname))wait(about);else if(/\/process\/?$/.test(location.pathname))wait(proc);else if(/\/pricing\/?$/.test(location.pathname))wait(priceLit);else if(/\/contact\/?$/.test(location.pathname))wait(contact);else if(location.pathname==='/'||/^\/index/.test(location.pathname))wait(earth)}
 run();
 })();
