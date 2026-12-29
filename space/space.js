@@ -137,7 +137,18 @@ function contact(){
  var h=[].slice.call(document.querySelectorAll('section[data-screen-label="01 Inquiry Hero"]')).filter(function(e){return !e.closest('.dl-pre')})[0];if(!h)return false;
  var d=document.createElement('div');d.className='dlct';d.innerHTML='<img src="'+B+SG+'" alt=""><i></i>';h.insertBefore(d,h.firstChild);return true}
 
-function run(){if(/\/contact\/?$/.test(path)){pre(SG);contactCss()}else if(/\/pricing\/?$/.test(path)){price();talk()}else if(/\/about\/?$/.test(path))pre(HA);else if(/\/process\/?$/.test(path)){pre(HP);css('@media(max-width:760px){section[data-screen-label="02 Steps"]>div>div:last-child>div>article{padding-top:calc(100% + 54px)!important}section[data-screen-label="01 Process Hero"]{padding:120px 20px 48px!important}section[data-screen-label="01 Process Hero"] .dlh1{min-height:48px}section[data-screen-label="01 Process Hero"] .dlh1 b{flex-basis:100%;font-size:14px!important;line-height:23.1px!important}}')}go()}
-function go(){if(/\/about\/?$/.test(location.pathname))wait(about);else if(/\/process\/?$/.test(location.pathname))wait(proc);else if(/\/pricing\/?$/.test(location.pathname))wait(priceLit);else if(/\/contact\/?$/.test(location.pathname))wait(contact);else if(location.pathname==='/'||/^\/index/.test(location.pathname))wait(earth)}
+/* ---------- 칼럼: 출발 전에 별 지도를 보는 우주인(목록만), 배경은 다른 페이지와 같은 밤하늘색 ---------- */
+var MP=S?'map_s.webp':'map.webp',LIST=!/bmode=/.test(location.search);
+function columnCss(){css('html{overflow-x:visible!important}body{overflow-x:clip!important;overflow-y:visible!important}html,body,.section_wrap,.section_wrap .doz_row,#dl-post-hero{background-color:#05070d!important}')}
+function column(){
+ var b=document.querySelector('#dl-board'),r=b&&b.shadowRoot;if(!r||!r.querySelector('.dl-hdr'))return false;
+ var H='section[data-screen-label="Board Hero"]',t=document.createElement('style');
+ t.textContent='.dl-body,.dl-body>div,.dl-hdr{background:#05070d!important}'+H+'{background-color:#05070d!important}'+(LIST?H+'>div[aria-hidden]{display:none}'+
+ H+'::before{content:"";position:absolute;top:84px;right:max(0px,calc((100vw - 1500px)/2));width:min(82vw,1240px);aspect-ratio:7/3;background:url('+B+MP+') center/cover no-repeat;-webkit-mask-image:linear-gradient(90deg,transparent,#000 50%,#000 88%,transparent),linear-gradient(#000 82%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,#000 50%,#000 88%,transparent),linear-gradient(#000 82%,transparent);mask-composite:intersect}'+
+ '@media(max-width:760px){'+H+'::before{top:54px;left:0;right:0;width:100%;height:calc(100% - 54px);aspect-ratio:auto;background-position:60% 0;filter:brightness(.42);-webkit-mask-image:linear-gradient(#000 70%,transparent);mask-image:linear-gradient(#000 70%,transparent)}}':'');
+ r.appendChild(t);new MutationObserver(function(){if(!t.isConnected)r.appendChild(t)}).observe(r,{childList:true});return true}
+
+function run(){if(/\/column\/?$/.test(path)){if(LIST)pre(MP);columnCss()}else if(/\/contact\/?$/.test(path)){pre(SG);contactCss()}else if(/\/pricing\/?$/.test(path)){price();talk()}else if(/\/about\/?$/.test(path))pre(HA);else if(/\/process\/?$/.test(path)){pre(HP);css('@media(max-width:760px){section[data-screen-label="02 Steps"]>div>div:last-child>div>article{padding-top:calc(100% + 54px)!important}section[data-screen-label="01 Process Hero"]{padding:120px 20px 48px!important}section[data-screen-label="01 Process Hero"] .dlh1{min-height:48px}section[data-screen-label="01 Process Hero"] .dlh1 b{flex-basis:100%;font-size:14px!important;line-height:23.1px!important}}')}go()}
+function go(){if(/\/column\/?$/.test(location.pathname))wait(column);else if(/\/about\/?$/.test(location.pathname))wait(about);else if(/\/process\/?$/.test(location.pathname))wait(proc);else if(/\/pricing\/?$/.test(location.pathname))wait(priceLit);else if(/\/contact\/?$/.test(location.pathname))wait(contact);else if(location.pathname==='/'||/^\/index/.test(location.pathname))wait(earth)}
 run();
 })();
