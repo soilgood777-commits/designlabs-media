@@ -59,6 +59,32 @@ function earth(){
   new IntersectionObserver(function(z){z.forEach(function(q){var r=q.boundingClientRect,v=Math.min(r.bottom,innerHeight)-Math.max(r.top,0);if(q.isIntersecting&&v>r.height*.4)a.classList.add('go');else if(!q.isIntersecting)a.classList.remove('go')})},{threshold:[0,.1,.17,.2,.25,.3,.42,.5,.6]}).observe(a);return a}
  top.after(mk());mo.firstElementChild.after(mk());return true}
 
-function run(){if(/\/about\/?$/.test(location.pathname))wait(about);else wait(earth)}
+/* ---------- 제작 과정: 우주선이 완성돼 날아가는 여섯 장면 ---------- */
+function proc(){
+ var q=function(l){return [].slice.call(document.querySelectorAll('section[data-screen-label="'+l+'"]')).filter(function(e){return !e.closest('.dl-pre')})[0]},he=q('01 Process Hero'),st=q('02 Steps');if(!he||!st)return false;
+ var g=st.firstElementChild,as=g.querySelector('aside'),pin=as&&as.firstElementChild,right=g.lastElementChild;if(!pin||!right)return false;
+ css('.dlpr-h{position:absolute;inset:0;pointer-events:none;overflow:hidden}.dlpr-h img{width:100%!important;height:100%!important;max-width:none!important;object-fit:cover;object-position:60% 45%;display:block;animation:dlprZ 14s ease-out both;-webkit-mask-image:linear-gradient(#000 62%,transparent);mask-image:linear-gradient(#000 62%,transparent)}@keyframes dlprZ{from{transform:scale(1.07)}to{transform:none}}'+
+ '.dlpr-h::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(5,7,13,.72),rgba(5,7,13,.25) 45%,rgba(5,7,13,0) 60%),linear-gradient(rgba(5,7,13,.5),rgba(5,7,13,0) 22%)}'+
+ 'section[data-screen-label="01 Process Hero"]>div[aria-hidden]{visibility:hidden}'+
+ '.dlpr-p{position:relative;margin-top:22px;border-radius:18px;overflow:hidden;background:#0a0e16;border:1px solid rgba(255,255,255,.1)}.dlpr-p img{position:absolute;inset:0;width:100%!important;height:100%!important;max-width:none!important;object-fit:cover;object-position:50% 58%;opacity:0;transform:scale(1.06);transition:opacity 1s ease,transform 5s cubic-bezier(.2,.6,.2,1)}.dlpr-p img.on{opacity:1;transform:none}'+
+ '.dlpr-p.sk{animation:dlprS .7s linear}@keyframes dlprS{0%,100%{transform:none}15%{transform:translate(-3px,2px)}30%{transform:translate(4px,-2px)}45%{transform:translate(-3px,-2px)}60%{transform:translate(3px,2px)}80%{transform:translate(-1px,1px)}}'+
+ '.dlpr-p i{position:absolute;inset:0;background:radial-gradient(circle at 50% 78%,#FFE3BC,#FF9A3C 30%,rgba(255,110,10,.5) 60%,rgba(255,110,10,0));opacity:0}.dlpr-p.sk i{animation:dlprF 1.1s ease-out}@keyframes dlprF{0%{opacity:0}18%{opacity:.95}100%{opacity:0}}'+
+ '.dlpr-m{display:none}@media(max-width:760px){.dlpr-m{display:block;position:relative;aspect-ratio:1/1;margin:0 0 22px;border-radius:16px;overflow:hidden;background:#0a0e16}.dlpr-m img{width:100%!important;height:100%!important;max-width:none!important;object-fit:cover;object-position:50% 62%;display:block}.dlpr-h img{object-position:66% 45%}.dlpr-h::after{background:linear-gradient(rgba(5,7,13,.55),rgba(5,7,13,.35) 40%,rgba(5,7,13,.55))}}'+
+ '@media(prefers-reduced-motion:reduce){.dlpr-h img,.dlpr-p.sk,.dlpr-p.sk i{animation:none}.dlpr-p img{transition:none;transform:none}}');
+ var A=['두 사람이 텅 빈 발사대를 바라보는 새벽','발사대에 주황 빛으로 그려진 우주선 설계도','설계도에 우주선의 모습이 입혀지는 장면','불꽃이 튀며 우주선이 조립되는 장면','우주선이 발사되는 장면','우주선이 지구 곁을 도는 장면'];
+ function im(i,l){return '<img src="'+B+'proc_'+(i+1)+'.webp" alt="'+A[i]+'"'+(l?' loading="lazy"':'')+'>'}
+ var h=document.createElement('div');h.className='dlpr-h';h.innerHTML='<img src="'+B+'proc_hero.webp" alt="">';he.insertBefore(h,he.firstChild);
+ function mob(){[].slice.call(right.children).filter(function(e){return e.tagName==='DIV'}).forEach(function(d,i){var a=d.querySelector('article');if(i<6&&a&&!a.querySelector('.dlpr-m')){var m=document.createElement('div');m.className='dlpr-m';m.innerHTML=im(i,1);a.insertBefore(m,a.children[1]||null)}})}
+ var p=document.createElement('div'),cur=-1;p.className='dlpr-p';p.innerHTML=A.map(function(_,i){return im(i)}).join('')+'<i></i>';
+ var I=[].slice.call(p.querySelectorAll('img')),nums=function(){return [].slice.call(pin.children[1]?pin.children[1].children:[])};
+ function size(){if(innerWidth<=760){return}var t=parseFloat(getComputedStyle(pin).top)||120,o=0;[].slice.call(pin.children).forEach(function(c){if(c!==p)o=Math.max(o,c.offsetTop+c.offsetHeight)});var H=Math.min(innerHeight-t-o-46,p.offsetWidth*1.335||900);p.style.height=Math.max(0,H)+'px';p.style.display=H<200?'none':''}
+ function sync(){if(!p.isConnected)pin.appendChild(p);mob();var n=-1;nums().forEach(function(e,i){if(e.style.opacity==='1')n=i});if(n<0||n===cur)return;
+  I.forEach(function(e,i){e.classList.toggle('on',i===n)});if(n===4&&cur===3&&!calm){p.classList.remove('sk');void p.offsetWidth;p.classList.add('sk')}cur=n}
+ pin.appendChild(p);if(!calm||1)sync();if(cur<0){I[0].classList.add('on')}size();
+ addEventListener('resize',size);addEventListener('load',size);setTimeout(size,1200);
+ var k=0;addEventListener('scroll',function(){if(!k){k=1;requestAnimationFrame(function(){k=0;sync()})}},{passive:true});setInterval(sync,500);
+ return true}
+
+function run(){if(/\/about\/?$/.test(location.pathname))wait(about);else if(/\/process\/?$/.test(location.pathname))wait(proc);else if(location.pathname==='/'||/^\/index/.test(location.pathname))wait(earth)}
 document.readyState==='loading'?addEventListener('DOMContentLoaded',run):run();
 })();
