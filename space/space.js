@@ -194,7 +194,7 @@ function ship(){
  var el=document.createElement('div');el.className='dlship';el.innerHTML='<b><i></i><img src="'+B+'ship.webp" alt=""></b>';root.insertBefore(el,first);
  var pts=[],H=0,x=0,y=0,a=Math.PI,sc=1,lastY=scrollY,lt=0,run=0,idle=0,land=null,gone=false,fl=.35,wide=function(){return innerWidth>760};
  function map(){H=document.documentElement.scrollHeight;var W=[.93,.07,.95,.06,.94,.07,.94,.5],n=0;pts=[[W[0],hero.offsetHeight*.96]];
-  [].slice.call(root.children).forEach(function(e){if((e.tagName==='SECTION'||e===ft)&&e!==first&&e.offsetHeight){n++;pts.push([W[Math.min(n,W.length-1)],e.getBoundingClientRect().top+scrollY])}})}
+  [].slice.call(root.children).forEach(function(e){if((e.tagName==='SECTION'||e===ft)&&e!==first&&e.offsetHeight){n++;var w=W[Math.min(n,W.length-1)];pts.push([w,e.getBoundingClientRect().top+scrollY-(w<.3?34:0)])}})}
  function goal(){var c=scrollY+innerHeight*.52,i=0;while(i<pts.length-2&&c>pts[i+1][1])i++;var p=pts[i],q=pts[i+1],t=(c-p[1])/(q[1]-p[1]);t=t<0?0:t>1?1:t;t=t*t*t*(t*(t*6-15)+10);
   return[(p[0]+(q[0]-p[0])*t)*innerWidth,Math.max(110,Math.min(innerHeight-90,p[1]+(q[1]-p[1])*t-scrollY))]}
  function put(){el.style.transform='translate('+x.toFixed(1)+'px,'+y.toFixed(1)+'px) rotate('+a.toFixed(3)+'rad) scale('+sc.toFixed(3)+')';el.style.setProperty('--f',fl.toFixed(2))}
