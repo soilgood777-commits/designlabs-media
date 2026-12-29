@@ -120,13 +120,17 @@ function priceLit(){
 /* ---------- 문의하기: 우주의 신호를 듣는 안테나 ---------- */
 var SG=S?'sig_s.webp':'sig.webp';
 function contactCss(){
- var H='section[data-screen-label="01 Inquiry Hero"]',M='linear-gradient(#000 78%,transparent)';
+ var C='section[data-screen-label="02 Channels"]>div>a',H='section[data-screen-label="01 Inquiry Hero"]',M='linear-gradient(#000 78%,transparent)';
  css(H+'>div[aria-hidden]{visibility:hidden}'+
  '.dlct{position:absolute;right:9%;top:64px;height:calc(100% - 64px);aspect-ratio:7/3;pointer-events:none;-webkit-mask-image:'+M+';mask-image:'+M+'}'+
  '.dlct img{display:block;width:100%!important;height:100%!important;max-width:none!important;object-fit:cover;-webkit-mask-image:linear-gradient(90deg,transparent,#000 45%,#000 84%,transparent);mask-image:linear-gradient(90deg,transparent,#000 45%,#000 84%,transparent);animation:dlctI 1.6s ease-out both}@keyframes dlctI{from{opacity:0}}'+
  '.dlct i{position:absolute;left:67.8%;top:12.6%;width:0;height:0}.dlct i::before,.dlct i::after{content:"";position:absolute;width:260px;height:260px;margin:-130px;border:1px solid #FFB45E;border-radius:50%;opacity:0;animation:dlctR 4.5s ease-in infinite}.dlct i::after{animation-delay:2.25s}@keyframes dlctR{0%{transform:scale(1);opacity:0}25%{opacity:.34}90%{opacity:.6}100%{transform:scale(.04);opacity:0}}'+
  '@media(min-width:761px){section[data-screen-label="03 Inquiry Form"]>div{overflow:clip!important}}'+
  '@media(max-width:760px){.dlct{left:0;right:0;top:0;width:100%;height:100%;aspect-ratio:auto}.dlct img{object-position:50% 0;filter:brightness(.42);-webkit-mask-image:linear-gradient(90deg,rgba(0,0,0,.25),#000 70%);mask-image:linear-gradient(90deg,rgba(0,0,0,.25),#000 70%)}.dlct i{display:none}}'+
+ C+'{isolation:isolate}'+C+'::before{content:"";position:absolute;z-index:-1;right:0;top:0;height:100%;width:100%;background:right center/cover no-repeat;pointer-events:none;-webkit-mask-image:linear-gradient(90deg,transparent 30%,#000 64%);mask-image:linear-gradient(90deg,transparent 30%,#000 64%);filter:brightness(.8);transform-origin:80% 60%;transition:transform 1.6s cubic-bezier(.2,.7,.2,1),filter .8s}'+
+ [1,2,3].map(function(i){return C+':nth-of-type('+i+')::before{background-image:url('+B+'ch_'+i+'.webp)}'}).join('')+
+ C+':hover::before{transform:scale(1.07);filter:brightness(1.25)}'+C+':hover{border-color:rgba(255,138,0,.75)!important}'+
+ '@media(max-width:760px){'+C+'::before{right:50px;width:auto;aspect-ratio:800/482;-webkit-mask-image:linear-gradient(90deg,transparent 30%,#000 64%,#000 90%,transparent);mask-image:linear-gradient(90deg,transparent 30%,#000 64%,#000 90%,transparent)}}'+
  '@media(prefers-reduced-motion:reduce){.dlct img,.dlct i::before,.dlct i::after{animation:none}}');
 }
 function contact(){
