@@ -64,7 +64,7 @@ function end(fast,keep){if(done)return;done=1;if(!keep)rew();
 function skip(){end(1)}
 ['pointerdown','wheel','touchmove','keydown'].forEach(function(n){addEventListener(n,skip,{capture:true,passive:true})});
 document.addEventListener('visibilitychange',function(){if(document.hidden)end(1)});
-setTimeout(function(){end(1)},6000);
+setTimeout(function(){end(1)},6900);
 function run(){
  if(done)return;var m=document.createElement('div');m.style.cssText='position:absolute;height:100vh';el.appendChild(m);var H=m.offsetHeight||innerHeight;el.removeChild(m);
  I=make(el,W,H,mob);el.appendChild(v);I.draw(0);
@@ -76,13 +76,13 @@ function run(){
   var p=v.play();if(p&&p.catch)p.catch(function(){if(!q)light()});setTimeout(function(){if(!q)light()},700)}
  /* 영상이 제때 안 오면: 화면에서 바로 그리는 가벼운 폭발 */
  function light(){if(done||mode===2)return;mode=2;v.style.display='none';b0=performance.now()-I.bang;rew()}
- function tick(n){if(done)return;if(!t0)t0=n;var t=n-t0;
+ function tick(n){if(done)return;if(!t0)t0=n;var t=(n-t0)*.78;
   if(mode===2){t=n-b0;el.style.background='none';if(t>=I.end){end(0,1);return}I.draw(t)}
   else if(mode===1&&v.style.opacity==='1'){
    /* 불구름이 우리를 지나쳐 가고, 걷힌 가운데로 메인 화면이 바로 열려요 */
    var h=hero(),left=(v.duration||9)-v.currentTime;
-   if(!s0&&(left<.58||v.ended)&&(!h||h.readyState>=2||(v.ended&&(b0=b0||n)&&n-b0>1400))){s0=n;rew()}
-   if(s0){var o=(n-s0)/680;if(o>=1){el.style.opacity=0;end(1,1);return}
+   if(!s0&&(left<.95||v.ended)&&(!h||h.readyState>=2||(v.ended&&(b0=b0||n)&&n-b0>1400))){s0=n;rew()}
+   if(s0){var o=(n-s0)/1250;if(o>=1){el.style.opacity=0;end(1,1);return}
     var q=o*o,R=I.D*2.1*Math.pow(o,1.8),M='radial-gradient(circle at '+I.cx+'px '+I.cy+'px,transparent '+(R*.34)+'px,rgba(0,0,0,.22) '+(R*.6)+'px,rgba(0,0,0,.72) '+(R*.9)+'px,#000 '+(R*1.15+4)+'px)';
     v.style.transform='scale('+(1+1.25*q)+')';el.style.background='none';el.style.webkitMaskImage=M;el.style.maskImage=M}}
   else if(mode===0){if(t<I.bang-10)I.draw(t);else{I.draw(I.bang-10);if(v.readyState>=3)boom();else if(t>I.bang+650)light()}}
