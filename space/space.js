@@ -74,7 +74,7 @@ function proc(){
  css('.dlpr-h{position:absolute;inset:0;pointer-events:none;overflow:hidden}.dlpr-h img{width:100%!important;height:100%!important;max-width:none!important;object-fit:cover;object-position:60% 45%;display:block;animation:dlprZ 14s ease-out both;-webkit-mask-image:linear-gradient(#000 62%,transparent);mask-image:linear-gradient(#000 62%,transparent)}@keyframes dlprZ{from{transform:scale(1.07)}to{transform:none}}'+
  '.dlpr-h::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(5,7,13,.72),rgba(5,7,13,.25) 45%,rgba(5,7,13,0) 60%),linear-gradient(rgba(5,7,13,.5),rgba(5,7,13,0) 22%)}'+
  'section[data-screen-label="01 Process Hero"]>div[aria-hidden]{visibility:hidden}'+
- '.dlpr-p{position:relative;margin-top:22px;border-radius:18px;overflow:hidden;background:#0a0e16;border:1px solid rgba(255,255,255,.1)}.dlpr-p img{position:absolute;inset:0;width:100%!important;height:100%!important;max-width:none!important;object-fit:cover;object-position:50% 58%;opacity:0;transform:scale(1.06);transition:opacity 1s ease,transform 5s cubic-bezier(.2,.6,.2,1)}.dlpr-p img.on{opacity:1;transform:none}'+
+ '.dlpr-p{position:relative;margin-top:22px;border-radius:18px;overflow:hidden;background:#0a0e16;border:1px solid rgba(255,255,255,.1)}.dlpr-p img{position:absolute;inset:0;width:100%!important;height:100%!important;max-width:none!important;object-fit:cover;object-position:50% 58%}'+
  '.dlpr-p.sk{animation:dlprS .7s linear}@keyframes dlprS{0%,100%{transform:none}15%{transform:translate(-3px,2px)}30%{transform:translate(4px,-2px)}45%{transform:translate(-3px,-2px)}60%{transform:translate(3px,2px)}80%{transform:translate(-1px,1px)}}'+
  '.dlpr-p i{position:absolute;inset:0;background:radial-gradient(circle at 50% 78%,#FFE3BC,#FF9A3C 30%,rgba(255,110,10,.5) 60%,rgba(255,110,10,0));opacity:0}.dlpr-p.sk i{animation:dlprF 1.1s ease-out}@keyframes dlprF{0%{opacity:0}18%{opacity:.95}100%{opacity:0}}'+
  '.dlpr-m{display:none}@media(max-width:760px){.dlpr-m{display:block;position:absolute;left:0;right:0;top:32px;aspect-ratio:1/1;margin:0;border-radius:16px;overflow:hidden;background:#0a0e16}.dlpr-m img{width:100%!important;height:100%!important;max-width:none!important;object-fit:cover;object-position:50% 62%;display:block}.dlpr-h img{object-position:66% 45%}.dlpr-h::after{background:linear-gradient(rgba(5,7,13,.55),rgba(5,7,13,.35) 40%,rgba(5,7,13,.55))}}'+
@@ -82,15 +82,35 @@ function proc(){
  var A=['두 사람이 텅 빈 발사대를 바라보는 새벽','발사대에 주황 빛으로 그려진 우주선 설계도','설계도에 우주선의 모습이 입혀지는 장면','불꽃이 튀며 우주선이 조립되는 장면','우주선이 발사되는 장면','우주선이 지구 곁을 도는 장면'];
  function im(i,l){return '<img src="'+B+'proc_'+(i+1)+'.webp" alt="'+A[i]+'"'+(l?' loading="lazy"':'')+'>'}
  var h=document.createElement('div');h.className='dlpr-h';h.innerHTML='<img src="'+U(HP)+'" alt="">';he.insertBefore(h,he.firstChild);
- function mob(){[].slice.call(right.children).filter(function(e){return e.tagName==='DIV'}).forEach(function(d,i){var a=d.querySelector('article');if(i<6&&a&&!a.querySelector('.dlpr-m')){var m=document.createElement('div');m.className='dlpr-m';m.innerHTML=im(i,1);a.insertBefore(m,a.children[1]||null)}})}
- var p=document.createElement('div'),cur=-1;p.className='dlpr-p';p.innerHTML=A.map(function(_,i){return im(i)}).join('')+'<i></i>';
- var I=[].slice.call(p.querySelectorAll('img')),nums=function(){return [].slice.call(pin.children[1]?pin.children[1].children:[])};
- function size(){if(innerWidth<=760||!pin.offsetWidth){right.style.paddingBottom='';return}var t=parseFloat(getComputedStyle(pin).top)||120,o=0;[].slice.call(pin.children).forEach(function(c){if(c!==p)o=Math.max(o,c.offsetTop+c.offsetHeight)});right.style.paddingBottom=Math.round(innerHeight*.24)+'px';var H=Math.min(innerHeight*.94-t-o-46,p.offsetWidth*1.335||900);p.style.height=Math.max(0,H)+'px';p.style.display=H<200?'none':''}
- function sync(){if(!p.isConnected)pin.appendChild(p);mob();var n=-1;nums().forEach(function(e,i){if(e.style.opacity==='1')n=i});if(n<0||n===cur)return;
-  I.forEach(function(e,i){e.classList.toggle('on',i===n)});if(n===4&&cur===3&&!calm){p.classList.remove('sk');void p.offsetWidth;p.classList.add('sk')}cur=n}
- pin.appendChild(p);if(!calm||1)sync();if(cur<0){I[0].classList.add('on')}size();
+ /* 스크롤을 따라 빛줄기가 올라가며 다음 단계의 우주선이 드러나요 */
+ var X=g.parentNode===st?'section[data-screen-label="02 Steps"] aside>div':'',K='cubic-bezier(.2,.7,.2,1)';
+ css('@media(min-width:761px){'+X+'{height:min(80vh,780px)!important;top:max(84px,calc((100vh - min(80vh,780px))/2 + 20px))!important;box-sizing:border-box;padding:30px 30px 26px;border-radius:22px;overflow:hidden;display:flex;flex-direction:column;border:1px solid rgba(255,138,0,.22);background:#070b14}'+
+ X+'>div:not(.dlpr-p){position:relative;z-index:2}'+X+'>div:nth-child(2)>div>div:first-child{font-size:clamp(84px,7.4vw,128px)!important}'+X+'>div:nth-child(2)>div>div:last-child{margin-top:12px!important;text-shadow:0 2px 14px #05070d}'+X+'>div:nth-child(3){margin-top:auto!important}'+
+ X+'>.dlpr-p{position:absolute;inset:0;margin:0;border:0;border-radius:0}'+X+'>.dlpr-p::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(5,7,13,.5),rgba(5,7,13,0) 34%,rgba(5,7,13,0) 74%,rgba(5,7,13,.86))}}'+
+ '.dlpr-p img{opacity:1;transform:none;transition:none;will-change:clip-path}'+
+ '.dlpr-l{position:absolute;left:0;right:0;height:2px;margin-top:-1px;background:linear-gradient(90deg,rgba(255,150,50,0),#ffb35c 22%,#fff1dc 52%,#ffb35c 80%,rgba(255,150,50,0));box-shadow:0 0 18px 3px rgba(255,138,0,.75),0 0 70px 14px rgba(255,120,10,.35);opacity:0;z-index:1}'+
+ '.dlpr-l::before{content:"";position:absolute;left:0;right:0;top:2px;height:90px;background:linear-gradient(rgba(255,150,50,.26),rgba(255,150,50,0))}'+
+ '.dlpr-u{position:absolute;z-index:3;right:22px;top:26px;bottom:92px;width:46px;font:600 11px/1 Kanit,Pretendard,sans-serif;letter-spacing:.06em;color:#ffd9ae}.dlpr-u::before{content:"";position:absolute;right:0;top:0;bottom:0;width:9px;background:repeating-linear-gradient(rgba(255,255,255,.34) 0 1px,transparent 1px 2.5%);-webkit-mask-image:linear-gradient(transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(transparent,#000 6%,#000 94%,transparent)}'+
+ '.dlpr-u b{position:absolute;right:0;top:100%;white-space:nowrap;font-weight:600;transform:translateY(-50%);padding-right:22px;text-shadow:0 1px 6px #05070d}.dlpr-u b::after{content:"";position:absolute;right:0;top:50%;width:16px;height:2px;margin-top:-1px;background:#ff8a00;box-shadow:0 0 10px #ff8a00}'+
+ '.dlpr-m img+img{position:absolute;inset:0}');
+ function ease(t){t=t<0?0:t>1?1:t;return t*t*(3-2*t)}
+ var arts=[];function list(){arts=[].slice.call(right.children).filter(function(e){return e.tagName==='DIV'&&e.querySelector('article')}).slice(0,6).map(function(e){return e.querySelector('article')})}
+ function mob(){arts.forEach(function(a,i){if(a.querySelector('.dlpr-m'))return;var m=document.createElement('div');m.className='dlpr-m';m.innerHTML=(i?im(i-1,1).replace(/alt="[^"]*"/,'alt=""'):'')+im(i,1)+(i?'<div class="dlpr-l"></div>':'');a.insertBefore(m,a.children[1]||null)})}
+ var p=document.createElement('div');p.className='dlpr-p';p.innerHTML=A.map(function(_,i){return im(i)}).join('')+'<div class="dlpr-l"></div><i></i><div class="dlpr-u" aria-hidden="true"><b>0%</b></div>';
+ var I=[].slice.call(p.querySelectorAll('img')),ln=p.querySelector('.dlpr-l'),pc=p.querySelector('.dlpr-u b'),old=-1,hot=0;
+ function line(e,t){e.style.top=(1-t)*100+'%';e.style.opacity=t<=0||t>=1?0:Math.min(1,Math.sin(Math.PI*t)*2.2)}
+ function at(){var m=innerHeight*.5,v=0,y=arts.map(function(a){var r=a.getBoundingClientRect();return r.top+Math.min(r.height,360)/2});for(var i=0;i<y.length;i++)if(y[i]<=m)v=i+(i<y.length-1?(m-y[i])/(y[i+1]-y[i]):0);return v}
+ function draw(){
+  if(!pin.offsetWidth||innerWidth<=760){arts.forEach(function(a,i){var x=a.querySelector('.dlpr-m');if(!x||!i)return;var r=x.getBoundingClientRect();if(r.bottom<-50||r.top>innerHeight+50)return;var t=ease(((innerHeight*.86-r.top)/r.height-.35)/.75),b=x.querySelectorAll('img')[1];if(calm)t=1;b.style.clipPath=i===5?'':'inset('+(1-t)*100+'% 0 0 0)';if(i===5)b.style.opacity=t;line(x.querySelector('.dlpr-l'),i===5?0:t)});return}
+  var v=at(),n=Math.min(4,Math.floor(v)),t=ease((v-n-.22)/.56);if(calm)t=t>.5?1:0;var k=n+t;if(Math.abs(k-old)<.0005)return;
+  I.forEach(function(e,i){var on=i<n?0:i===n?1:i===n+1?t:0;e.style.visibility=on>0?'visible':'hidden';e.style.clipPath=i===n+1&&i<5?'inset('+(1-t)*100+'% 0 0 0)':'none';e.style.opacity=i===5&&n===4?t:1;e.style.transform=i===5&&n===4?'translateY('+(1-t)*-9+'%) scale('+(1.12-.12*t)+')':i===4&&n===4?'translateY('+t*16+'%) scale('+(1+t*.16)+')':'none'});
+  line(ln,n<4?t:0);if(old>=0&&old<3.45&&k>=3.45&&!calm&&Date.now()-hot>1500){hot=Date.now();p.classList.remove('sk');void p.offsetWidth;p.classList.add('sk')}
+  old=k;pc.style.top=(1-k/5)*100+'%';pc.textContent=Math.round(k/5*100)+'%'}
+ function size(){right.style.paddingBottom=innerWidth<=760||!pin.offsetWidth?'':Math.round(innerHeight*.24)+'px';old=-1;draw()}
+ function sync(){list();if(!p.isConnected){pin.appendChild(p);old=-1}mob();draw()}
+ pin.appendChild(p);sync();size();
  addEventListener('resize',size);addEventListener('load',size);setTimeout(size,1200);
- var k=0;addEventListener('scroll',function(){if(!k){k=1;requestAnimationFrame(function(){k=0;sync()})}},{passive:true});setInterval(sync,500);
+ var k=0;addEventListener('scroll',function(){if(!k){k=1;requestAnimationFrame(function(){k=0;draw()})}},{passive:true});setInterval(sync,500);
  return true}
 
 /* ---------- 비용안내: 상품이 올라갈수록 더 먼 우주로 ---------- */
