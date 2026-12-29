@@ -197,6 +197,24 @@ function mainShort(){
 /* 메인 "카카오톡 상담" 버튼: 문의하기 대신 카카오톡 채팅으로 바로 */
 function mainKakao(){var a=[].slice.call(document.querySelectorAll('#dlm-start a.qk')).filter(function(e){return /카카오톡/.test(e.textContent)});if(!a.length)return false;
  a.forEach(function(e){e.href='https://pf.kakao.com/_hLxhWX/chat';e.target='_blank';e.rel='noopener'});return true}
+/* 메인 "계속 쓰이는 홈페이지": 영화 포스터 같은 카드 네 장, 폰은 옆으로 넘기기 */
+function whyCss(){
+ var W='html #dlm .why',K=W+' .cards .cw .card';
+ css(W+'{padding-top:clamp(56px,8vw,120px)!important;padding-bottom:clamp(48px,7vw,104px)!important}'+W+' .why-g{gap:clamp(22px,3vw,48px)!important}'+
+ K+'{display:block!important;height:auto!important;aspect-ratio:3/4.15;padding:0!important;border:1px solid #232838!important;border-radius:22px!important;overflow:hidden!important;background:#07090f!important}'+K+':hover{border-color:rgba(255,138,0,.7)!important}'+
+ K+' .im{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;aspect-ratio:auto!important;border-radius:0!important;background:none!important}'+K+' .im img{display:none!important}'+
+ K+' .im>div{background:center top/cover no-repeat;animation:dlmW 16s ease-in-out infinite alternate;filter:brightness(.92);transition:filter .7s!important}@keyframes dlmW{from{transform:scale(1)}to{transform:scale(1.09)}}'+
+ W+' .cw:nth-child(even) .card .im>div{animation-direction:alternate-reverse}'+K+':hover .im>div{filter:brightness(1.22)}'+
+ K+' .im>span{opacity:1!important;background:linear-gradient(rgba(5,7,12,0) 38%,rgba(5,7,12,.78) 62%,rgba(5,7,12,.96) 84%)!important}'+
+ [1,2,3,4].map(function(i){return W+'[data-bg] .cw:nth-child('+i+') .card .im>div{background-image:url('+B+'why_'+i+'.webp)}'}).join('')+
+ K+' .bd{position:absolute!important;left:0;right:0;bottom:0;padding:clamp(20px,1.7vw,30px)!important}'+K+' h3{margin-top:8px!important}'+K+' p{margin-top:10px!important;padding:0!important;line-height:1.62!important}'+
+ '@media(min-width:1024px){'+W+' .cards{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:18px!important}'+K+' h3{font-size:clamp(17px,1.4vw,23px)!important}'+K+' p{font-size:15px!important}}'+
+ '@media(max-width:767px){'+W+' .cards{display:grid!important;grid-template-columns:repeat(4,76%)!important;gap:12px!important;overflow-x:auto!important;overflow-y:hidden!important;margin:0 -22px!important;padding:2px 22px 6px!important;scroll-padding:0 22px!important;scrollbar-width:none}'+W+' .cards::-webkit-scrollbar{display:none}'+
+ K+' .bd{padding:18px!important}'+K+' h3{font-size:18px!important;gap:8px!important;margin:0!important}'+K+' p{font-size:13.5px!important;margin-top:8px!important}}'+
+ '@media(prefers-reduced-motion:reduce){'+K+' .im>div{animation:none}}');
+}
+function whyBg(){var w=document.querySelector('#dlm .why');if(!w)return false;
+ var o=new IntersectionObserver(function(z){z.forEach(function(q){if(q.isIntersecting){w.setAttribute('data-bg','');o.disconnect()}})},{rootMargin:'300px 0px'});o.observe(w);return true}
 function mainOn(){var f=document.querySelector('#dlm-fit .fbox');if(!f)return false;
  new IntersectionObserver(function(z){z.forEach(function(q){var e=document.getElementById('dlm-fit');if(q.isIntersecting&&q.intersectionRatio>=.3)e.setAttribute('data-on','');else if(!q.isIntersecting)e.removeAttribute('data-on')})},{threshold:[0,.3]}).observe(f);return true}
 
@@ -226,7 +244,7 @@ function endPage(){
  var d=document.createElement('section');d.className='dlend';d.innerHTML='<div class="dlend-t"><small>LET\'S BUILD TOGETHER</small><h2>다음 홈페이지<br><b>디자인랩스와 시작하세요</b></h2><a href="/contact">프로젝트 문의하기 →</a></div>';
  d.appendChild(mk());f.parentNode.insertBefore(d,f);return true}
 
-function run(){if(SUB)endCss();if(path==='/'||/^\/index/.test(path)){mainCss();mainMove();mainShort()}else if(/\/column\/?$/.test(path)){if(LIST)pre(MP);columnCss()}else if(/\/contact\/?$/.test(path)){pre(SG);contactCss()}else if(/\/pricing\/?$/.test(path)){price();talk()}else if(/\/about\/?$/.test(path))pre(HA);else if(/\/process\/?$/.test(path)){pre(HP);css('@media(max-width:760px){section[data-screen-label="02 Steps"]>div>div:last-child>div>article{padding-top:calc(100% + 54px)!important}section[data-screen-label="01 Process Hero"]{padding:120px 20px 48px!important}section[data-screen-label="01 Process Hero"] .dlh1{min-height:48px}section[data-screen-label="01 Process Hero"] .dlh1 b{flex-basis:100%;font-size:14px!important;line-height:23.1px!important}}')}go()}
-function go(){if(SUB)wait(endPage);if(/\/column\/?$/.test(location.pathname))wait(column);else if(/\/about\/?$/.test(location.pathname))wait(about);else if(/\/process\/?$/.test(location.pathname))wait(proc);else if(/\/pricing\/?$/.test(location.pathname))wait(priceLit);else if(/\/contact\/?$/.test(location.pathname))wait(contact);else if(location.pathname==='/'||/^\/index/.test(location.pathname)){wait(earth);wait(mainBg);wait(mainOn);wait(mainKakao)}}
+function run(){if(SUB)endCss();if(path==='/'||/^\/index/.test(path)){mainCss();mainMove();mainShort();whyCss()}else if(/\/column\/?$/.test(path)){if(LIST)pre(MP);columnCss()}else if(/\/contact\/?$/.test(path)){pre(SG);contactCss()}else if(/\/pricing\/?$/.test(path)){price();talk()}else if(/\/about\/?$/.test(path))pre(HA);else if(/\/process\/?$/.test(path)){pre(HP);css('@media(max-width:760px){section[data-screen-label="02 Steps"]>div>div:last-child>div>article{padding-top:calc(100% + 54px)!important}section[data-screen-label="01 Process Hero"]{padding:120px 20px 48px!important}section[data-screen-label="01 Process Hero"] .dlh1{min-height:48px}section[data-screen-label="01 Process Hero"] .dlh1 b{flex-basis:100%;font-size:14px!important;line-height:23.1px!important}}')}go()}
+function go(){if(SUB)wait(endPage);if(/\/column\/?$/.test(location.pathname))wait(column);else if(/\/about\/?$/.test(location.pathname))wait(about);else if(/\/process\/?$/.test(location.pathname))wait(proc);else if(/\/pricing\/?$/.test(location.pathname))wait(priceLit);else if(/\/contact\/?$/.test(location.pathname))wait(contact);else if(location.pathname==='/'||/^\/index/.test(location.pathname)){wait(earth);wait(mainBg);wait(mainOn);wait(mainKakao);wait(whyBg)}}
 run();
 })();
