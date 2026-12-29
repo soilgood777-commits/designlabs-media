@@ -181,6 +181,16 @@ function mainMove(){
  T+'::after{content:"";position:absolute;left:30%;top:8%;width:62%;height:62%;background:radial-gradient(closest-side,rgba(255,206,140,.6),rgba(255,160,60,.18) 50%,rgba(255,160,60,0));mix-blend-mode:screen;animation:dlmL 5s ease-in-out infinite alternate}@keyframes dlmL{from{opacity:.1}to{opacity:.75}}'+
  '@media(prefers-reduced-motion:reduce){'+P+'::before,'+T+'::before,'+T+'::after,'+F+'[data-on] .fbox .orb::before{animation:none}'+F+' .fbox::before,'+F+' .fbox::after{transition:none;transform:none}}');
 }
+/* 메인 폰: "제대로 시작하세요" 구간을 한 화면 안으로. 사진 위에 제목을 얹고 바로가기는 납작하게 */
+function mainShort(){
+ var Z='#dlm #dlm-start',M='linear-gradient(#000 48%,rgba(0,0,0,.35) 76%,transparent)';
+ css('@media(max-width:760px){'+Z+'{padding-top:20px!important;padding-bottom:40px!important}'+Z+' .stt-g{display:block!important}'+
+ Z+' .rbt{width:calc(100% + 44px)!important;max-width:none!important;margin:0 -22px!important;aspect-ratio:375/268!important;-webkit-mask-image:'+M+';mask-image:'+M+'}'+
+ Z+' .stt-tx{position:relative;z-index:1;margin-top:-72px}'+Z+' .stt-tx .h2{margin-top:12px!important;text-shadow:0 2px 16px rgba(5,7,13,.9)}'+Z+' .stt-tx p{margin-top:12px!important;font-size:14.5px!important;line-height:1.65!important}'+
+ Z+' .qg{margin-top:20px!important;gap:8px!important}'+Z+' .qk{flex-direction:row!important;align-items:center!important;gap:10px;padding:10px 12px!important;border-radius:14px!important}'+
+ Z+' .qk .qi{flex:none;width:32px!important;height:32px!important;border-radius:9px!important;font-size:14px!important}'+Z+' .qk .qr{flex:1;min-width:0;margin:0!important;gap:4px!important}'+Z+' .qk .qr b{font-size:14px!important;white-space:nowrap;letter-spacing:-.04em}'+Z+' .qk p{display:none!important}'+
+ Z+' .cta{margin-top:12px!important}}');
+}
 function mainOn(){var f=document.querySelector('#dlm-fit .fbox');if(!f)return false;
  new IntersectionObserver(function(z){z.forEach(function(q){var e=document.getElementById('dlm-fit');if(q.isIntersecting&&q.intersectionRatio>=.3)e.setAttribute('data-on','');else if(!q.isIntersecting)e.removeAttribute('data-on')})},{threshold:[0,.3]}).observe(f);return true}
 
@@ -190,7 +200,7 @@ function mainBg(){
  var o=new IntersectionObserver(function(z){z.forEach(function(q){if(q.isIntersecting){q.target.setAttribute('data-bg','');o.unobserve(q.target)}})},{rootMargin:'900px 0px'});
  e.forEach(function(x){o.observe(x)});return true}
 
-function run(){if(path==='/'||/^\/index/.test(path)){mainCss();mainMove()}else if(/\/column\/?$/.test(path)){if(LIST)pre(MP);columnCss()}else if(/\/contact\/?$/.test(path)){pre(SG);contactCss()}else if(/\/pricing\/?$/.test(path)){price();talk()}else if(/\/about\/?$/.test(path))pre(HA);else if(/\/process\/?$/.test(path)){pre(HP);css('@media(max-width:760px){section[data-screen-label="02 Steps"]>div>div:last-child>div>article{padding-top:calc(100% + 54px)!important}section[data-screen-label="01 Process Hero"]{padding:120px 20px 48px!important}section[data-screen-label="01 Process Hero"] .dlh1{min-height:48px}section[data-screen-label="01 Process Hero"] .dlh1 b{flex-basis:100%;font-size:14px!important;line-height:23.1px!important}}')}go()}
+function run(){if(path==='/'||/^\/index/.test(path)){mainCss();mainMove();mainShort()}else if(/\/column\/?$/.test(path)){if(LIST)pre(MP);columnCss()}else if(/\/contact\/?$/.test(path)){pre(SG);contactCss()}else if(/\/pricing\/?$/.test(path)){price();talk()}else if(/\/about\/?$/.test(path))pre(HA);else if(/\/process\/?$/.test(path)){pre(HP);css('@media(max-width:760px){section[data-screen-label="02 Steps"]>div>div:last-child>div>article{padding-top:calc(100% + 54px)!important}section[data-screen-label="01 Process Hero"]{padding:120px 20px 48px!important}section[data-screen-label="01 Process Hero"] .dlh1{min-height:48px}section[data-screen-label="01 Process Hero"] .dlh1 b{flex-basis:100%;font-size:14px!important;line-height:23.1px!important}}')}go()}
 function go(){if(/\/column\/?$/.test(location.pathname))wait(column);else if(/\/about\/?$/.test(location.pathname))wait(about);else if(/\/process\/?$/.test(location.pathname))wait(proc);else if(/\/pricing\/?$/.test(location.pathname))wait(priceLit);else if(/\/contact\/?$/.test(location.pathname))wait(contact);else if(location.pathname==='/'||/^\/index/.test(location.pathname)){wait(earth);wait(mainBg);wait(mainOn)}}
 run();
 })();
