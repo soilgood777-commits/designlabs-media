@@ -222,7 +222,8 @@ function columnCss(){css('html{overflow-x:visible!important}body{overflow-x:clip
 function column(){
  var b=document.querySelector('#dl-board'),r=b&&b.shadowRoot;if(!r||!r.querySelector('.dl-hdr'))return false;
  var H='section[data-screen-label="Board Hero"]',t=document.createElement('style');
- t.textContent='.dl-body,.dl-body>div,.dl-hdr{background:#05070d!important}'+H+'{background-color:#05070d!important}'+(LIST?H+'{background-image:none!important}'+H+'>div[aria-hidden]{display:none}'+
+ /* 예전 노란 카톡 버튼은 새 문의 버튼과 겹쳐서 숨겨요 */
+ t.textContent='.dl-float{display:none!important}.dl-body,.dl-body>div,.dl-hdr{background:#05070d!important}'+H+'{background-color:#05070d!important}'+(LIST?H+'{background-image:none!important}'+H+'>div[aria-hidden]{display:none}'+
  H+'::before{content:"";position:absolute;top:84px;right:max(0px,calc((100vw - 1500px)/2));width:min(82vw,1240px);aspect-ratio:7/3;background:url('+B+MP+') center/cover no-repeat;-webkit-mask-image:linear-gradient(90deg,transparent,#000 50%,#000 88%,transparent),linear-gradient(#000 82%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,#000 50%,#000 88%,transparent),linear-gradient(#000 82%,transparent);mask-composite:intersect}'+
  '@media(max-width:760px){'+H+'::before{top:88px;left:0;right:0;width:100%;height:calc(100% - 88px);aspect-ratio:auto;background-position:60% 0;filter:brightness(.33);-webkit-mask-image:linear-gradient(#000 70%,transparent);mask-image:linear-gradient(#000 70%,transparent)}}':'');
  r.appendChild(t);new MutationObserver(function(){if(!t.isConnected)r.appendChild(t)}).observe(r,{childList:true});return true}
@@ -631,7 +632,7 @@ function fabCss(){
  +'@keyframes dlfab{to{transform:rotate(1turn)}}}@media(prefers-reduced-motion:reduce){'+s([Q,K],'::before')+'{animation:none}}');
 }
 
-/* ---------- 칼럼: 문의 버튼이 원래 없는 페이지라 같은 버튼을 넣어요 (PC는 동그라미, 폰은 아래쪽 줄) ---------- */
+/* ---------- 칼럼: 카톡 버튼 하나만 있던 페이지라 같은 버튼을 넣어요 (PC는 동그라미, 폰은 아래쪽 줄) ---------- */
 function fabCol(){
  if(document.querySelector('a[aria-label="카카오톡 상담"]'))return;
  css('.dlfabw{display:none}@media(min-width:768px){.dlfabw{position:fixed;right:clamp(16px,2vw,32px);bottom:clamp(20px,4vh,40px);z-index:48;display:flex;flex-direction:column;align-items:flex-end}.dlfabw a{display:block;text-decoration:none}}');
