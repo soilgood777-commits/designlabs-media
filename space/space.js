@@ -397,6 +397,7 @@ function richCss(){
  L+'{padding-top:150px!important}'+L+'::before{height:auto;aspect-ratio:900/536;top:0}'+L+'::after{background:linear-gradient(transparent 60px,#070a12 215px)}'+L+' li{padding:12px 34px 12px 8px!important}'+L+' li::after{top:13px!important;right:8px}'+
  D+'.dlrw{flex:none;aspect-ratio:16/10;min-height:0;margin-top:20px}'+W+'{gap:14px!important}'+W+' li{padding:16px 0!important;grid-template-columns:34px minmax(0,1fr)!important}'+W+' li.on{padding-left:12px!important}'+
  P+'{padding:min(56vw,230px) 20px 26px!important}'+P+'::before{inset:0 0 auto;aspect-ratio:860/636;background:linear-gradient(transparent 45%,#070a12 97%),url('+B+'m_pk_s.webp) 50% 0/cover;transform:none}'+D+'.dlrf{left:52%;top:150px;width:60%;margin:-30% 0 0 -30%}}'+
+ (RICH.six?'@media(max-width:767px){'+K+'{min-height:318px}}':'')+
  '@media(prefers-reduced-motion:reduce){'+K+'::before,'+T+' li::after{animation:none!important;filter:none!important}'+P+'::after,'+D+'.dlrf{animation:none}}');
 }
 function rich(){
