@@ -151,7 +151,10 @@ function talk(){
 function priceLit(){
  var c=[].slice.call(document.querySelectorAll('section[data-screen-label="02 Plans"] article')).filter(function(e){return !e.closest('.dl-pre')});if(c.length<3)return false;
  var m=matchMedia('(hover:none),(max-width:760px)'),o=new IntersectionObserver(function(z){z.forEach(function(q){if(q.isIntersecting&&m.matches)q.target.setAttribute('data-lit','');else q.target.removeAttribute('data-lit')})},{rootMargin:'-25% -30% -50% -30%'});
- c.forEach(function(e){o.observe(e)});return true}
+ c.forEach(function(e){o.observe(e)});
+ /* 폰에서 상품이 위아래로 쌓여 있으니 "옆으로 넘겨 비교하세요" 안내와 점은 감춰요 */
+ [].slice.call(document.querySelectorAll('section[data-screen-label="02 Plans"] span')).forEach(function(e){if(/옆으로 넘겨/.test(e.textContent)&&!e.children.length)e.parentNode.style.setProperty('display','none','important')});
+ return true}
 
 /* ---------- 문의하기: 우주의 신호를 듣는 안테나 ---------- */
 var SG=S?'sig_s.webp':'sig.webp';
