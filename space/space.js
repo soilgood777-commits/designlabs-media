@@ -263,6 +263,13 @@ function hero(){
  d.innerHTML='<div><img src="'+B+HS+'" alt="">'+st.map(function(a,i){return '<i style="left:'+a[0]+'%;top:'+a[1]+'%;--k:'+a[2]+'66;animation-delay:'+i*1.5+'s"></i>'}).join('')+'</div>';
  h.insertBefore(d,h.firstChild);return true}
 
+/* ---------- 소개 "네 가지 약속": 사진 네 장을 같은 크기로, 우주 사진으로 ---------- */
+function vowCss(){
+ var L='section[data-screen-label="03 Principles"]>div>div:last-child',R=L+'>div',I=R+'>div:first-child',X=R+'>div:last-child';
+ css(I+'{aspect-ratio:16/9!important;border-radius:16px!important}'+[1,2,3,4].map(function(i){return R+':nth-child('+i+')>div:first-child>img{content:url('+B+'vow_'+i+(S?'_s':'')+'.webp)}'}).join('')+
+ '@media(min-width:900px){'+L+'{gap:clamp(40px,4.4vw,72px)!important}'+R+'{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;gap:clamp(32px,5vw,88px)!important}'+R+':nth-child(even)>div:last-child{padding-left:clamp(0px,5vw,88px)}'+X+' p{max-width:460px!important}}');
+}
+
 /* ---------- 서비스 상세 9곳: 첫 화면 문구에 맞는 우주 사진 ---------- */
 var DT=(path.match(/^\/(web-design|ai-visual|ux-design|branding|maintenance|seo|hospital|company|landing)\/?$/)||[])[1],DI=DT?'d_'+DT+(S?'_s':'')+'.webp':'';
 function detailCss(){
@@ -278,7 +285,7 @@ function detail(){
  var h=[].slice.call(document.querySelectorAll('.k-hero')).filter(function(e){return !e.closest('.dl-pre')})[0];if(!h)return false;
  var d=document.createElement('div');d.className='dldt';d.innerHTML='<div><img src="'+B+DI+'" alt=""></div>';h.insertBefore(d,h.firstChild);return true}
 
-function run(){if(DT){pre(DI);detailCss()}if(SUB)endCss();if(HERO){pre(HS);heroCss()}if(path==='/'||/^\/index/.test(path)){mainCss();mainMove();mainShort();whyCss()}else if(/\/column\/?$/.test(path)){if(LIST)pre(MP);columnCss()}else if(/\/contact\/?$/.test(path)){pre(SG);contactCss()}else if(/\/pricing\/?$/.test(path)){price();talk()}else if(/\/about\/?$/.test(path))pre(HA);else if(/\/process\/?$/.test(path)){pre(HP);css('@media(max-width:760px){section[data-screen-label="02 Steps"]>div>div:last-child>div>article{padding-top:calc(100% + 54px)!important}section[data-screen-label="01 Process Hero"]{padding:120px 20px 48px!important}section[data-screen-label="01 Process Hero"] .dlh1{min-height:48px}section[data-screen-label="01 Process Hero"] .dlh1 b{flex-basis:100%;font-size:14px!important;line-height:23.1px!important}}')}go()}
+function run(){if(DT){pre(DI);detailCss()}if(SUB)endCss();if(HERO){pre(HS);heroCss()}if(path==='/'||/^\/index/.test(path)){mainCss();mainMove();mainShort();whyCss()}else if(/\/column\/?$/.test(path)){if(LIST)pre(MP);columnCss()}else if(/\/contact\/?$/.test(path)){pre(SG);contactCss()}else if(/\/pricing\/?$/.test(path)){price();talk()}else if(/\/about\/?$/.test(path)){pre(HA);vowCss()}else if(/\/process\/?$/.test(path)){pre(HP);css('@media(max-width:760px){section[data-screen-label="02 Steps"]>div>div:last-child>div>article{padding-top:calc(100% + 54px)!important}section[data-screen-label="01 Process Hero"]{padding:120px 20px 48px!important}section[data-screen-label="01 Process Hero"] .dlh1{min-height:48px}section[data-screen-label="01 Process Hero"] .dlh1 b{flex-basis:100%;font-size:14px!important;line-height:23.1px!important}}')}go()}
 function go(){if(DT)wait(detail);if(SUB)wait(endPage);if(HERO)wait(hero);if(/\/column\/?$/.test(location.pathname))wait(column);else if(/\/about\/?$/.test(location.pathname))wait(about);else if(/\/process\/?$/.test(location.pathname))wait(proc);else if(/\/pricing\/?$/.test(location.pathname))wait(priceLit);else if(/\/contact\/?$/.test(location.pathname))wait(contact);else if(location.pathname==='/'||/^\/index/.test(location.pathname)){wait(earth);wait(mainBg);wait(mainOn);wait(mainKakao);wait(whyBg)}}
 run();
 })();
