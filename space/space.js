@@ -283,10 +283,13 @@ function whyCss(){
  K+' .bd{position:absolute!important;left:0;right:0;bottom:0;padding:clamp(20px,1.7vw,30px)!important}'+K+' h3{margin-top:8px!important}'+K+' p{margin-top:10px!important;padding:0!important;line-height:1.62!important}'+
  '@media(min-width:1024px){'+W+' .cards{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:18px!important}'+K+' h3{font-size:clamp(17px,1.4vw,23px)!important}'+K+' p{font-size:15px!important}}'+
  '@media(max-width:767px){'+W+' .cards{display:grid!important;grid-template-columns:repeat(4,76%)!important;gap:12px!important;overflow-x:auto!important;overflow-y:hidden!important;margin:0 -22px!important;padding:2px 22px 6px!important;scroll-padding:0 22px!important;scrollbar-width:none}'+W+' .cards::-webkit-scrollbar{display:none}'+
- K+' .bd{padding:18px!important}'+K+' h3{font-size:18px!important;gap:8px!important;margin:0!important}'+K+' p{font-size:13.5px!important;margin-top:8px!important}}'+
+ K+' .bd{padding:18px!important}'+K+' h3{font-size:min(18px,4.4vw)!important;letter-spacing:-.035em!important;white-space:nowrap;gap:8px!important;margin:0!important}'+K+' p{font-size:13.5px!important;margin-top:8px!important}}'+
  '@media(prefers-reduced-motion:reduce){'+K+' .im>div{animation:none}}');
 }
 function whyBg(){var w=document.querySelector('#dlm .why');if(!w)return false;
+ /* 카드 네 장의 POINT 줄과 제목, 설명이 같은 높이에서 시작하게 */
+ var ww=0;function row(){var c=[].slice.call(w.querySelectorAll('.cards .card .bd'));['h3',''].forEach(function(q){var e=c.map(function(b){return q?b.querySelector(q):b}).filter(Boolean);e.forEach(function(x){x.style.minHeight=''});var h=Math.max.apply(0,e.map(function(x){return x.offsetHeight}));if(h>0)e.forEach(function(x){x.style.setProperty('min-height',h+'px','important')})})}
+ row();[900,2700,5000].forEach(function(t){setTimeout(row,t)});if(document.fonts&&document.fonts.ready)document.fonts.ready.then(row);addEventListener('resize',function(){if(innerWidth!==ww){ww=innerWidth;row()}});
  var o=new IntersectionObserver(function(z){z.forEach(function(q){if(q.isIntersecting){w.setAttribute('data-bg','');o.disconnect()}})},{rootMargin:'300px 0px'});o.observe(w);return true}
 function mainOn(){var f=document.querySelector('#dlm-fit .fbox');if(!f)return false;
  new IntersectionObserver(function(z){z.forEach(function(q){var e=document.getElementById('dlm-fit');if(q.isIntersecting&&q.intersectionRatio>=.3)e.setAttribute('data-on','');else if(!q.isIntersecting)e.removeAttribute('data-on')})},{threshold:[0,.3]}).observe(f);return true}
