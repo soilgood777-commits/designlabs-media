@@ -621,12 +621,13 @@ function fabCss(){
  +s([Q,K])+'{--c:#ff8a00;--l:#ffd9a3;position:relative!important;overflow:visible!important;width:68px!important;height:68px!important;border-radius:50%!important;color:var(--l)!important;background:radial-gradient(circle,#04060b 0 62%,rgba(4,6,11,.75) 72%)!important;box-shadow:0 0 34px -4px var(--c),0 0 80px -16px var(--c)!important;transition:transform .3s,box-shadow .3s!important}'
  +s([K])+'{--c:#fee500;--l:#fffbd0}'
  +s([Q,K],'::before')+'{content:"";position:absolute;inset:-1px;border-radius:50%;background:conic-gradient(#fff,var(--l) 8%,var(--c) 24%,rgba(0,0,0,.55) 52%,var(--c) 80%,#fff);-webkit-mask:radial-gradient(closest-side,transparent 90%,#000 93%,#000 98%,transparent);mask:radial-gradient(closest-side,transparent 90%,#000 93%,#000 98%,transparent);animation:dlfab 5s linear infinite}'
- +s([Q,K],'::after')+'{content:"견적문의";position:absolute;right:calc(100% + 14px);top:50%;transform:translateY(-50%);padding:8px 12px;border-radius:99px;background:rgba(5,7,13,.62);color:#fff;font:600 15px/1 Pretendard,sans-serif;letter-spacing:-.01em;white-space:nowrap}'
+ +s([Q,K],'::after')+'{content:"견적문의";position:absolute;right:calc(100% + 14px);top:50%;opacity:0;pointer-events:none;transform:translate(8px,-50%);transition:opacity .25s,transform .25s;padding:8px 12px;border-radius:99px;background:rgba(5,7,13,.78);color:#fff;font:600 15px/1 Pretendard,sans-serif;letter-spacing:-.01em;white-space:nowrap}'
  +s([K],'::after')+'{content:"카톡 상담"}'
  +s([Q,K],' svg')+'{position:absolute!important;left:-20px!important;top:0!important;width:108px!important;height:68px!important;max-width:none!important;box-sizing:border-box!important;padding:20.5px 40.5px!important;background:'+orb('#ff8a00','#ffd9a3')+' center/108px 68px no-repeat!important}'
  +s([K],' svg')+'{background-image:'+orb('#fee500','#fffbd0')+'!important}'
  +s([Q,K],':hover')+'{transform:scale(1.07)!important;box-shadow:0 0 44px 0 var(--c),0 0 96px -10px var(--c)!important}'
  +s([Q,K],':focus-visible')+'{outline:2px solid #fff!important;outline-offset:5px}'
+ +s([Q,K],':hover::after')+','+s([Q,K],':focus-visible::after')+'{opacity:1;transform:translate(0,-50%)}'
  +'@keyframes dlfab{to{transform:rotate(1turn)}}}@media(prefers-reduced-motion:reduce){'+s([Q,K],'::before')+'{animation:none}}');
 }
 
