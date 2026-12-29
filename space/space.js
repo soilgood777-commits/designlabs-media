@@ -355,7 +355,7 @@ function mid(){
  ks.forEach(function(e){var a=[].slice.call(e.parentNode.children),t=e.offsetTop;e.style.setProperty('--i',a.filter(function(z){return z.offsetTop===t}).indexOf(e))});
  var o=new IntersectionObserver(function(z){z.forEach(function(v){if(v.isIntersecting){v.target.classList.add('dlk');o.unobserve(v.target)}})},{rootMargin:'0px 0px -12% 0px'});ks.forEach(function(e){o.observe(e)});
  var li=[].slice.call(st.children),m=0,k=0;
- function go(){k=0;var r=st.getBoundingClientRect(),h=innerHeight,w=innerWidth>=1100,p=calm?1:c(w?(h*.84-r.top)/(h*.42):(h*.7-r.top)/r.height);if(p<=m)return;m=p;st.style.setProperty('--p',p.toFixed(4));st.style.setProperty('--o',p>.01?1:0);
+ function go(){k=0;var r=st.getBoundingClientRect(),h=innerHeight,w=innerWidth>=1100,p=calm?1:c(w?(h*.84-r.top)/(h*.42):(h*.7-r.top)/r.height);if(p<=m)return;m=p;st.style.setProperty('--p',p.toFixed(4));st.style.setProperty('--o',p>(w?.02:44/Math.max(200,r.height))?1:0);
   li.forEach(function(e,i){if(p>=(w?i/li.length+.02:Math.min(.97,i/Math.max(1,li.length-1)*.98+.01)))e.classList.add('lit')})}
  function on(){if(!k){k=1;requestAnimationFrame(go)}}addEventListener('scroll',on,{passive:true});addEventListener('resize',on);go();return true}
 
