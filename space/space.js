@@ -266,12 +266,12 @@ function hero(){
 /* ---------- 서비스 상세 9곳: 첫 화면 문구에 맞는 우주 사진 ---------- */
 var DT=(path.match(/^\/(web-design|ai-visual|ux-design|branding|maintenance|seo|hospital|company|landing)\/?$/)||[])[1],DI=DT?'d_'+DT+(S?'_s':'')+'.webp':'';
 function detailCss(){
- var H='.k-hero',G='linear-gradient(90deg,transparent 24%,#000 50%,#000 90%,transparent)',V='linear-gradient(transparent,#000 9%,#000 72%,transparent)';
+ var H='.k-hero',W=/company|hospital/.test(DT),G='linear-gradient(90deg,transparent '+(W?'40%,#000 70%':DT==='landing'?'32%,#000 58%':'24%,#000 50%')+',#000 90%,transparent)',V='linear-gradient(transparent,#000 9%,#000 72%,transparent)';
  css(H+'{position:relative}'+H+' .bgt{visibility:hidden}'+H+'>.k-in{position:relative;z-index:1}'+
- '.dldt{position:absolute;z-index:0;top:62px;right:max(0px,calc((100% - 1560px)/2));width:min(84vw,1280px);aspect-ratio:7/3;pointer-events:none;-webkit-mask-image:'+V+';mask-image:'+V+'}'+
+ '.dldt{position:absolute;z-index:0;top:62px;right:'+(W?'max(-5vw,calc((100% - 1704px)/2))':'max(0px,calc((100% - 1560px)/2))')+';width:min(84vw,1280px);aspect-ratio:7/3;pointer-events:none;-webkit-mask-image:'+V+';mask-image:'+V+'}'+
  '.dldt>div{position:absolute;inset:0;-webkit-mask-image:'+G+';mask-image:'+G+'}'+
  '.dldt img{display:block;width:100%!important;height:100%!important;max-width:none!important;object-fit:cover;transform-origin:72% 50%;animation:dldtI 1.4s ease-out both,dldtZ 16s cubic-bezier(.2,.6,.3,1) both}@keyframes dldtI{from{opacity:0}}@keyframes dldtZ{from{transform:scale(1.07)}}'+
- '@media(max-width:760px){.dldt{top:0;left:0;right:0;width:100%;height:min(100%,560px);aspect-ratio:auto}.dldt>div{-webkit-mask-image:none;mask-image:none}.dldt img{filter:brightness(.42)}}'+
+ '@media(max-width:760px){.dldt{top:0;left:0;right:0;width:100%;height:min(100%,560px);aspect-ratio:auto}.dldt>div{-webkit-mask-image:none;mask-image:none}.dldt img{filter:brightness('+(/company|hospital|branding|maintenance/.test(DT)?'.32':'.42')+')}}'+
  '@media(prefers-reduced-motion:reduce){.dldt img{animation:none}}');
 }
 function detail(){
