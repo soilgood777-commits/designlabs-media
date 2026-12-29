@@ -134,6 +134,8 @@ function price(){
  S+':hover::before,'+S+'[data-lit]::before{transform:scale(1.09);filter:brightness(1.12)}'+
  S+':hover,'+S+'[data-lit]{border-color:rgba(255,138,0,.75)!important}'+
  S+'>div:nth-of-type(2){margin-top:22px!important}'+S+' h2,'+S+'>p{text-shadow:0 1px 10px #000}'+
+ /* 폰에서 상품이 위아래로 쌓여 있으니 "옆으로 넘겨 비교하세요" 안내와 점은 감춰요 */
+ ['height:6px','height: 6px'].map(function(x){return 'section[data-screen-label="02 Plans"] div:has(>span[style*="'+x+'"]){display:none!important}'}).join('')+
  '@media(prefers-reduced-motion:reduce){'+S+'::before{transition:none;transform:none!important}}');
 }
 /* 비용안내 "함께 정해요": 빈 칸 대신 사진, 버튼은 한 줄로 */
@@ -152,8 +154,6 @@ function priceLit(){
  var c=[].slice.call(document.querySelectorAll('section[data-screen-label="02 Plans"] article')).filter(function(e){return !e.closest('.dl-pre')});if(c.length<3)return false;
  var m=matchMedia('(hover:none),(max-width:760px)'),o=new IntersectionObserver(function(z){z.forEach(function(q){if(q.isIntersecting&&m.matches)q.target.setAttribute('data-lit','');else q.target.removeAttribute('data-lit')})},{rootMargin:'-25% -30% -50% -30%'});
  c.forEach(function(e){o.observe(e)});
- /* 폰에서 상품이 위아래로 쌓여 있으니 "옆으로 넘겨 비교하세요" 안내와 점은 감춰요 */
- [].slice.call(document.querySelectorAll('section[data-screen-label="02 Plans"] span')).forEach(function(e){if(/옆으로 넘겨/.test(e.textContent)&&!e.children.length)e.parentNode.style.setProperty('display','none','important')});
  return true}
 
 /* ---------- 문의하기: 우주의 신호를 듣는 안테나 ---------- */
