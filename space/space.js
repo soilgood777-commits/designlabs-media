@@ -616,7 +616,9 @@ function brochure(){function f(){[].slice.call(document.querySelectorAll('a[href
 function fabCss(){
  var Q='a[aria-label="견적문의"]',K='a[aria-label="카카오톡 상담"]',P=['.fab ','.k-fc ','[data-screen-label="Floating CTA"] '];
  function s(x,t){return P.map(function(p){return x.map(function(a){return p+a+(t||'')}).join(',')}).join(',')}
- function orb(c,l){return 'url("data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 108 68" fill="none" stroke-linecap="round"><defs><linearGradient id="g"><stop stop-color="'+c+'" stop-opacity="0"/><stop offset=".2" stop-color="'+l+'"/><stop offset=".42" stop-color="'+c+'" stop-opacity=".25"/><stop offset=".58" stop-color="'+c+'" stop-opacity=".25"/><stop offset=".8" stop-color="'+l+'"/><stop offset="1" stop-color="'+c+'" stop-opacity="0"/></linearGradient></defs><g transform="rotate(-13 54 34)"><path d="M2 34a52 10 0 0 0 104 0" stroke="'+c+'" stroke-opacity=".3" stroke-width="5"/><path d="M2 34a52 10 0 0 0 104 0" stroke="url(#g)" stroke-width="1.8"/></g></svg>')+'")'}
+ /* 고리는 그림(background)이 아니라 가리개(mask)로 그려요. 그림이면 구글이 이 작은 버튼을 '페이지에서 가장 큰 그림'으로 착각해 속도 점수가 떨어져요 */
+ var O='url("data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 108 68" fill="none" stroke-linecap="round"><defs><linearGradient id="g"><stop stop-opacity="0"/><stop offset=".2"/><stop offset=".42" stop-opacity=".25"/><stop offset=".58" stop-opacity=".25"/><stop offset=".8"/><stop offset="1" stop-opacity="0"/></linearGradient></defs><g transform="rotate(-13 54 34)"><path d="M2 34a52 10 0 0 0 104 0" stroke="#000" stroke-opacity=".3" stroke-width="5"/><path d="M2 34a52 10 0 0 0 104 0" stroke="url(#g)" stroke-width="1.8"/></g></svg>')+'") center/108px 68px no-repeat';
+ function box(t){return P.map(function(p){return p.trim()+t}).join(',')}
  css('@media(min-width:768px){'
  +P.map(function(p){return p.trim()}).join(',')+'{gap:20px!important}.fab .fab-tip{display:none!important}'
  +s([Q,K])+'{--c:#ff8a00;--l:#ffd9a3;position:relative!important;overflow:visible!important;width:68px!important;height:68px!important;border-radius:50%!important;color:var(--l)!important;background:radial-gradient(circle,#04060b 0 62%,rgba(4,6,11,.75) 72%)!important;box-shadow:0 0 34px -4px var(--c),0 0 80px -16px var(--c)!important;transition:transform .3s,box-shadow .3s!important}'
@@ -624,8 +626,9 @@ function fabCss(){
  +s([Q,K],'::before')+'{content:"";position:absolute;inset:-1px;border-radius:50%;background:conic-gradient(#fff,var(--l) 8%,var(--c) 24%,rgba(0,0,0,.55) 52%,var(--c) 80%,#fff);-webkit-mask:radial-gradient(closest-side,transparent 90%,#000 93%,#000 98%,transparent);mask:radial-gradient(closest-side,transparent 90%,#000 93%,#000 98%,transparent);animation:dlfab 5s linear infinite}'
  +s([Q,K],'::after')+'{content:"견적문의";position:absolute;right:calc(100% + 14px);top:50%;opacity:0;pointer-events:none;transform:translate(8px,-50%);transition:opacity .25s,transform .25s;padding:8px 12px;border-radius:99px;background:rgba(5,7,13,.78);color:#fff;font:600 15px/1 Pretendard,sans-serif;letter-spacing:-.01em;white-space:nowrap}'
  +s([K],'::after')+'{content:"카톡 상담"}'
- +s([Q,K],' svg')+'{position:absolute!important;left:-20px!important;top:0!important;width:108px!important;height:68px!important;max-width:none!important;box-sizing:border-box!important;padding:20.5px 40.5px!important;background:'+orb('#ff8a00','#ffd9a3')+' center/108px 68px no-repeat!important}'
- +s([K],' svg')+'{background-image:'+orb('#fee500','#fffbd0')+'!important}'
+ +s([Q,K],' svg')+'{position:absolute!important;left:-20px!important;top:0!important;width:108px!important;height:68px!important;max-width:none!important;box-sizing:border-box!important;padding:20.5px 40.5px!important}'
+ +box('::before')+','+box('::after')+'{content:"";position:absolute;right:-20px;bottom:0;width:108px;height:68px;z-index:1;pointer-events:none;-webkit-mask:'+O+';mask:'+O+';background:linear-gradient(90deg,#fee500,#fffbd0 20%,#fee500 45% 55%,#fffbd0 80%,#fee500)}'
+ +box('::before')+'{bottom:88px;background:linear-gradient(90deg,#ff8a00,#ffd9a3 20%,#ff8a00 45% 55%,#ffd9a3 80%,#ff8a00)}'
  +s([Q,K],':hover')+'{transform:scale(1.07)!important;box-shadow:0 0 44px 0 var(--c),0 0 96px -10px var(--c)!important}'
  +s([Q,K],':focus-visible')+'{outline:2px solid #fff!important;outline-offset:5px}'
  +s([Q,K],':hover::after')+','+s([Q,K],':focus-visible::after')+'{opacity:1;transform:translate(0,-50%)}'

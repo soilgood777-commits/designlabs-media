@@ -18,9 +18,9 @@ function make(el,W,H,mob){
  var c=function(v){return v<0?0:v>1?1:v},out=function(v){return 1-Math.pow(1-c(v),3)},inn=function(v){v=c(v);return v*v*v},io=function(v){v=c(v);return v<.5?4*v*v*v:1-Math.pow(-2*v+2,3)/2};
 
  /* 빅뱅: 씨앗을 고정해서 언제나 같은 모양으로 터져요 */
- var K=Math.min(1.5,devicePixelRatio||1),g=cv.getContext('2d'),sd=7,rnd=function(){sd=(sd*16807)%2147483647;return sd/2147483647};
+ var K=mob?.8:Math.min(1.25,devicePixelRatio||1),g=cv.getContext('2d'),sd=7,rnd=function(){sd=(sd*16807)%2147483647;return sd/2147483647};
  cv.width=W*K;cv.height=H*K;g.scale(K,K);
- var CO=['255,255,255','255,240,214','255,190,110','255,138,0','255,96,40','120,170,255','150,190,255'],N=mob?260:520,Q=[];
+ var CO=['255,255,255','255,240,214','255,190,110','255,138,0','255,96,40','120,170,255','150,190,255'],N=mob?150:420,Q=[];
  for(var n=0;n<N;n++){var u=rnd(),f=rnd();Q.push({a:rnd()*6.2832,v:.12+1.25*Math.pow(u,.8),w:.7+2.1*f*f,c:CO[Math.min(6,rnd()*7|0)],d:rnd()*.07,l:.55+rnd()*.45})}
  function spr(c){var x=document.createElement('canvas');x.width=x.height=128;var y=x.getContext('2d'),z=y.createRadialGradient(64,64,0,64,64,64);z.addColorStop(0,'rgba('+c+',.42)');z.addColorStop(.4,'rgba('+c+',.15)');z.addColorStop(1,'rgba('+c+',0)');y.fillStyle=z;y.fillRect(0,0,128,128);return x}
  var GS=[spr('255,120,20'),spr('255,176,84'),spr('70,110,255'),spr('255,86,24')],NB=[];for(n=0;n<(mob?16:22);n++)NB.push({a:rnd()*6.2832,v:.18+rnd()*.75,s:.3+rnd()*.55,g:GS[n%4]});
