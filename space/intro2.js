@@ -2,7 +2,7 @@
    상단 코드(Header Code)의 dl-intro 묶음이 이 파일을 불러요. 그 묶음을 지우면 로딩 화면이 없어져요. */
 (function(){
 var el=document.getElementById('dlin');if(!el||el.__on)return;el.__on=1;
-var me=document.currentScript&&document.currentScript.src||'',B=window.__dlInBase||me.replace(/space\/intro\.js.*$/,'');
+var me=document.currentScript&&document.currentScript.src||'',B=window.__dlInBase||me.replace(/space\/intro2?\.js.*$/,'');
 var ff=document.createElement('style');ff.textContent='#dlinv{position:fixed;left:0;top:0;width:100%;height:100vh;object-fit:cover;opacity:0;z-index:2147483001;pointer-events:none;mix-blend-mode:screen}';document.head.appendChild(ff);
 function make(el,W,H,mob){
  var a=mob?9/16:16/9,s=Math.max(W/a,H),vw=s*a,vh=s,cx=(W-vw)/2+vw*(mob?.513:.51),cy=(H-vh)/2+vh*(mob?.459:.481),D=Math.hypot(Math.max(cx,W-cx),Math.max(cy,H-cy))+180;
