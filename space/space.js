@@ -245,7 +245,7 @@ function cards(){var g=document.querySelector('#dl-colgrid'),m=g&&g.querySelecto
  [].forEach.call(m,function(i){var k=(i.getAttribute('src')||'').match(/\/col_(company|dental|choose|pick7|med|plat|period|aivid|981|978|975|970)\.webp/);if(k)i.src=B+(S?'cc_'+({dental:'dental2',970:'970b'}[k[1]]||k[1]):'cp_'+(k[1]==='company'?'company3':k[1]))+'.webp'});return true}
 
 /* ---------- 모든 페이지 아래 칼럼 카드 줄: 칼럼 페이지와 같은 사진으로 ---------- */
-function relCss(){css('#dl-relcol a.k{background:#07090f!important;border-color:#232838}#dl-relcol.home a.k img{height:auto!important;bottom:auto!important;aspect-ratio:1;object-position:50% 0}#dl-relcol.home a.k::after{background:linear-gradient(rgba(7,9,15,.35),rgba(7,9,15,0) 18% 40%,rgba(7,9,15,.8) 64%,#07090f 80%)!important}'+
+function relCss(){css('#dl-relcol a.k{background:#07090f!important;border-color:#232838}#dl-relcol.home a.k img{height:auto!important;bottom:auto!important;aspect-ratio:1;object-position:50% 0}#dl-relcol.home a.k::after{background:linear-gradient(rgba(7,9,15,.88),rgba(7,9,15,.72) 13%,rgba(7,9,15,0) 26% 40%,rgba(7,9,15,.8) 64%,#07090f 80%)!important}'+
  '#dl-relcol:not(.home) a.k img{object-position:50% 32%}#dl-relcol:not(.home) a.k::after{background:linear-gradient(rgba(7,9,15,.05),rgba(7,9,15,.5) 45%,rgba(7,9,15,.93))!important}')}
 function rel(){var m=document.querySelectorAll('#dl-relcol a.k img');if(!m.length)return false;
  [].forEach.call(m,function(i){var k=(i.getAttribute('src')||'').match(/\/col_(company|dental|choose|pick7|med|plat|period|aivid|981|978|975|970|934)\.webp/);if(k)i.src=B+({company:'ck_company',970:'cc_970b',dental:S?'cc_dental2':'cp_dental'}[k[1]]||(S?'cc_':'cp_')+k[1])+'.webp'});return true}
