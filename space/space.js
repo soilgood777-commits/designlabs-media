@@ -688,7 +688,7 @@ function menuCss(){
 /* ---------- 폰 메뉴 효과: 열면 별빛이 쏟아지고, 블랙홀이 나타나고, 메뉴가 한 줄씩 날아와요 ---------- */
 function menuFx(){
  var A='#dlm .mm,#dlsub .k-mm,[data-screen-label="Mobile Menu"],.dlcm',E='cubic-bezier(.16,.8,.24,1)',R='.dlfx nav>a,.dlfx nav>.r,.dlfx a[style*="52px"]';
- css('.dlfx{background:#04060c!important}.dlfx>*{position:relative;z-index:1}.dlfx>.dlfxb{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none}'
+ css('.dlfx{background:#04060c!important}.dlfx .dl-msubl a,.dlfx .s a{border-color:rgba(255,255,255,.1)!important;text-shadow:0 1px 12px rgba(0,0,0,.9)}.dlfx>*{position:relative;z-index:1}.dlfx>.dlfxb{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none}'
  +'.dlfxb i{position:absolute;inset:0;background:url('+B+'menu_bh.webp) 50% 44%/cover;transform-origin:52% 45%;animation:dlfxz 1.5s '+E+' both,dlfxd 14s 1.5s ease-in-out infinite alternate}'
  +'.dlfxb u{position:absolute;inset:0;background:linear-gradient(90deg,rgba(4,6,12,.8),rgba(4,6,12,.5) 60%,rgba(4,6,12,.18)),linear-gradient(rgba(4,6,12,.35),transparent 20% 70%,rgba(4,6,12,.55))}.dlfxb canvas{position:absolute;inset:0;width:100%;height:100%}'
  +'@keyframes dlfxz{from{transform:translate(26%,13%) scale(4.6);opacity:0}35%{opacity:1}to{transform:translate(26%,13%) scale(1.5);opacity:1}}@keyframes dlfxd{to{transform:translate(23%,11%) scale(1.62)}}'
@@ -696,7 +696,7 @@ function menuFx(){
  +'@keyframes dlfxl{from{transform:scaleX(0);opacity:1}60%{opacity:1}to{transform:scaleX(1);opacity:0}}'
  +R+'{animation:dlfxi .62s '+E+' both;animation-delay:calc(.22s + var(--i,0)*.065s);border-color:rgba(255,255,255,.13)!important;text-shadow:0 1px 14px rgba(0,0,0,.75)}'
  +'.dlfx .dlfxr::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:linear-gradient(90deg,transparent,#ff8a00 60%,#fff);transform-origin:0 50%;animation:dlfxl .8s ease-out both;animation-delay:calc(.42s + var(--i,0)*.065s);pointer-events:none}.dlfx .dlfxr{position:relative}'
- +'.dlfx .dlfxr:active{background:linear-gradient(90deg,rgba(255,138,0,.28),transparent)}.dlfx small,.dlfx a[style*="52px"] span[style*="14px"]{color:#b9bec9!important}');
+ +'.dlfx .dlfxr:active{background:linear-gradient(90deg,rgba(255,138,0,.28),transparent)}.dlfx small,.dlfx .dl-msubl a small,.dlfx nav .s a small,.dlfx a[style*="52px"] span[style*="14px"]{color:#b9bec9!important}');
  function warp(c){
   var W=innerWidth,H=innerHeight,K=Math.min(2,devicePixelRatio||1),g=c.getContext('2d'),S=[],t0=performance.now(),l=t0,cx=W*.79,cy=H*.6;c.width=W*K;c.height=H*K;g.scale(K,K);
   for(var i=0;i<150;i++)S.push({a:Math.random()*6.283,r:Math.random(),z:.3+Math.random()*.7,o:Math.random()<.28});
@@ -708,7 +708,7 @@ function menuFx(){
  function look(){[].slice.call(document.querySelectorAll(A)).forEach(function(m){var o=m.classList.contains('dlcm')?m.classList.contains('op'):open(m),b=m.querySelector(':scope>.dlfxb');
   if(o&&!b){b=document.createElement('div');b.className='dlfxb';b.innerHTML='<i></i><canvas></canvas><u></u>';m.insertBefore(b,m.firstChild);
    var r=[].slice.call(m.querySelectorAll('nav>a,nav>.r,a[style*="52px"]'));r.forEach(function(x,i){x.classList.add('dlfxr');x.style.setProperty('--i',i)});m.classList.add('dlfx');warp(b.querySelector('canvas'))}
-  else if(!o&&b&&!b.__x){b.__x=1;setTimeout(function(){if(b.parentNode&&!(m.classList.contains('dlcm')?m.classList.contains('op'):open(m))){b.parentNode.removeChild(b);m.classList.remove('dlfx')}else b.__x=0},380)}})}
+  else if(!o&&!b)m.classList.remove('dlfx');else if(!o&&b&&!b.__x){b.__x=1;setTimeout(function(){if(b.parentNode&&!(m.classList.contains('dlcm')?m.classList.contains('op'):open(m))){b.parentNode.removeChild(b);m.classList.remove('dlfx')}else b.__x=0},380)}})}
  if(calm||innerWidth>1100)return;
  /* 누른 뒤 1초 동안 메뉴가 열리거나 닫히는지 지켜봐요 */
  var end=0,on=0;function go(){end=performance.now()+1000;if(on)return;on=1;(function f(){look();if(performance.now()<end)requestAnimationFrame(f);else on=0})()}
