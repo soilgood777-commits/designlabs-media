@@ -234,9 +234,9 @@ function column(){
 /* ---------- 칼럼 카드(폰): 맨 위 글은 넓게, 나머지는 사진 톤을 맞추고 제목은 아래 어두운 자리에. 새 글은 원래 사진 그대로 나와요 ---------- */
 function cardCss(){css('@media(max-width:760px){#dl-colgrid{margin:8px -11px 40px!important}#dl-colgrid a.dlc-cc{background:#07090f!important;border-color:#232838!important}#dl-colgrid a.dlc-cc .dlc-vis{aspect-ratio:3/4!important;background:#07090f!important}'+
  '#dl-colgrid .dlc-img{height:auto!important;bottom:auto!important;aspect-ratio:1;object-position:50% 0}#dl-colgrid .dlc-hasimg::after{background:linear-gradient(rgba(7,9,15,0) 34%,rgba(7,9,15,.82) 58%,#07090f 74%)!important}'+
- '#dl-colgrid a.dlc-cc:first-child{grid-column:1/-1}#dl-colgrid a.dlc-cc:first-child .dlc-vis{aspect-ratio:1.18!important}#dl-colgrid a.dlc-cc:first-child .dlc-img{aspect-ratio:1.36}#dl-colgrid a.dlc-cc:first-child .dlc-hasimg::after{background:linear-gradient(rgba(7,9,15,0) 58%,rgba(7,9,15,.86) 78%,#07090f 88%)!important}#dl-colgrid a.dlc-cc:first-child .dlc-vt2{left:16px!important;right:16px!important;bottom:16px!important}}')}
+ '#dl-colgrid a.dlc-cc:is(:first-child,:last-child:nth-child(even)){grid-column:1/-1}#dl-colgrid a.dlc-cc:is(:first-child,:last-child:nth-child(even)) .dlc-vis{aspect-ratio:1.18!important}#dl-colgrid a.dlc-cc:is(:first-child,:last-child:nth-child(even)) .dlc-img{aspect-ratio:1.36;object-position:50% 12%}#dl-colgrid a.dlc-cc:is(:first-child,:last-child:nth-child(even)) .dlc-hasimg::after{background:linear-gradient(rgba(7,9,15,0) 58%,rgba(7,9,15,.86) 78%,#07090f 88%)!important}#dl-colgrid a.dlc-cc:is(:first-child,:last-child:nth-child(even)) .dlc-vt2{left:16px!important;right:16px!important;bottom:16px!important}}')}
 function cards(){var g=document.querySelector('#dl-colgrid'),m=g&&g.querySelectorAll('.dlc-img');if(!m||!m.length)return false;
- [].forEach.call(m,function(i){var k=(i.getAttribute('src')||'').match(/\/col_(company|dental|choose|pick7|med|plat|period|aivid|981|978|975|970)\.webp/);if(k)i.src=B+'cc_'+k[1]+'.webp'});return true}
+ [].forEach.call(m,function(i){var k=(i.getAttribute('src')||'').match(/\/col_(company|dental|choose|pick7|med|plat|period|aivid|981|978|975|970)\.webp/);if(k)i.src=B+'cc_'+({dental:'dental2',970:'970b'}[k[1]]||k[1])+'.webp'});return true}
 
 /* ---------- 메인: 6단계 뒤 발사대, "잘 맞을까요" 도킹, "제대로 시작하세요" 첫걸음, 회색 카드 색 맞추기 ---------- */
 function mainCss(){
