@@ -362,7 +362,7 @@ function hero(){
 /* 포트폴리오·문의하기 폰: 글씨 뒤는 어둡게 두고, 글씨가 없는 위쪽과 오른쪽만 밝게 */
 function litCss(){css('@media(max-width:760px){section[data-screen-label="01 Portfolio Hero"] .dlhr{left:17vw}section[data-screen-label="01 Portfolio Hero"] .dlhr>div{-webkit-mask-image:linear-gradient(90deg,transparent,#000 30%);mask-image:linear-gradient(90deg,transparent,#000 30%)}section[data-screen-label="01 Portfolio Hero"] .dlhr img{filter:brightness(.98)}'+
  'section[data-screen-label="01 Portfolio Hero"] .dlhr::after{content:"";position:absolute;inset:0 0 0 -17vw;background:linear-gradient(rgba(5,7,13,0) 48%,rgba(5,7,13,.7) 66%,rgba(5,7,13,.82)),linear-gradient(90deg,rgba(5,7,13,.8) 40%,rgba(5,7,13,.42) 60%,rgba(5,7,13,0) 74%)}'+
- '.dlct img{filter:brightness(1)!important;-webkit-mask-image:none!important;mask-image:none!important}.dlct::after{content:"";position:absolute;inset:0;background:radial-gradient(150px 150px at 100% 190px,rgba(5,7,13,0),rgba(5,7,13,.0) 40%,transparent),linear-gradient(90deg,rgba(5,7,13,.74) 0 62%,rgba(5,7,13,.12) 88%) 0 120px/100% 130px no-repeat,linear-gradient(90deg,rgba(5,7,13,.74) 0 62%,rgba(5,7,13,.74)) 0 250px/100% 400px no-repeat,linear-gradient(rgba(5,7,13,.05) 30px,rgba(5,7,13,.6)) 0 0/100% 120px no-repeat}}')}
+ '.dlct img{filter:brightness(1)!important;-webkit-mask-image:none!important;mask-image:none!important}.dlct::after{content:"";position:absolute;inset:0;background:radial-gradient(270px 215px at 84% 40px,rgba(5,7,13,0) 38%,rgba(5,7,13,.42) 70%,rgba(5,7,13,.72) 100%)}}')}
 
 /* 서비스 폰: 우주정거장은 위에 밝게, 글씨는 그 아래 어두운 곳에 */
 function svcCss(){var H='section[data-screen-label="01 Service Hero"]';
