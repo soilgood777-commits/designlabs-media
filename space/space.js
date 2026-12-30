@@ -681,7 +681,7 @@ function colMenu(){
 function menuCss(){
  var L='[data-screen-label="Mobile Menu"]';
  css('@media(max-width:1100px){#dlm .mm b,#dlsub .k-mm nav>a strong,'+L+' span[style*="font-size:28px"],'+L+' span[style*="font-size: 28px"]{font-size:22px!important}.dlcm nav .r strong{font-size:22px!important}'
- +'#dlm .mm-top,#dlsub .k-mm-h,'+L+'>div:first-child,.dlcm .h{padding:18px 20px!important}'
+ +'#dlm .mm-top,#dlsub .k-mm-h,'+L+'>div:first-child:not(.dlfxb),'+L+'>.dlfxb+div,.dlcm .h{padding:18px 20px!important}'
  +'#dlm .mm nav>a,#dlsub .k-mm nav>a,'+L+' a[style*="52px"],.dlcm .r>a{padding-top:14px!important;padding-bottom:14px!important}}');
 }
 
@@ -702,15 +702,17 @@ function menuFx(){
   for(var i=0;i<150;i++)S.push({a:Math.random()*6.283,r:Math.random(),z:.3+Math.random()*.7,o:Math.random()<.28});
   (function f(n){if(!c.isConnected)return;requestAnimationFrame(f);if(document.hidden)return;var e=(n-t0)/1000,d=Math.min(.05,(n-l)/1000);l=n;var v=e<1.1?Math.pow(1-e/1.1,2)*2.6:0;g.clearRect(0,0,W,H);g.lineCap='round';
    S.forEach(function(s){s.r+=(v+.012)*s.z*d;if(s.r>1.15){s.r=v>.2?.03+Math.random()*.2:Math.random();s.a=Math.random()*6.283}
-    var D=H*1.05,x=Math.cos(s.a),y=Math.sin(s.a),p=s.r*D,q=Math.max(0,p-v*s.z*95),al=Math.min(1,s.r*3)*(v>.05?.95:.35+.4*Math.abs(Math.sin(e*s.z*1.4+s.a*3)));
+    var D=H*1.05,x=Math.cos(s.a),y=Math.sin(s.a),p=s.r*D,q=Math.max(0,p-v*s.z*150),al=Math.min(1,s.r*3)*(v>.05?.95:.35+.4*Math.abs(Math.sin(e*s.z*1.4+s.a*3)));
     g.globalAlpha=al;g.strokeStyle=s.o?'#ffab52':'#e9f0ff';g.lineWidth=s.z*(v>.05?1.9:1.5);g.beginPath();g.moveTo(cx+x*q,cy+y*q);g.lineTo(cx+x*(p+.6),cy+y*(p+.6));g.stroke()})})(t0)}
  function open(m){return getComputedStyle(m).pointerEvents!=='none'&&getComputedStyle(m).visibility!=='hidden'&&m.getClientRects().length>0}
  function look(){[].slice.call(document.querySelectorAll(A)).forEach(function(m){var o=m.classList.contains('dlcm')?m.classList.contains('op'):open(m),b=m.querySelector(':scope>.dlfxb');
   if(o&&!b){b=document.createElement('div');b.className='dlfxb';b.innerHTML='<i></i><canvas></canvas><u></u>';m.insertBefore(b,m.firstChild);
    var r=[].slice.call(m.querySelectorAll('nav>a,nav>.r,a[style*="52px"]'));r.forEach(function(x,i){x.classList.add('dlfxr');x.style.setProperty('--i',i)});m.classList.add('dlfx');warp(b.querySelector('canvas'))}
-  else if(!o&&b){setTimeout(function(){if(b.parentNode&&!(m.classList.contains('dlcm')?m.classList.contains('op'):open(m))){b.parentNode.removeChild(b);m.classList.remove('dlfx')}},380)}})}
+  else if(!o&&b&&!b.__x){b.__x=1;setTimeout(function(){if(b.parentNode&&!(m.classList.contains('dlcm')?m.classList.contains('op'):open(m))){b.parentNode.removeChild(b);m.classList.remove('dlfx')}else b.__x=0},380)}})}
  if(calm||innerWidth>1100)return;
- addEventListener('click',function(){setTimeout(look,20);setTimeout(look,140)},true);addEventListener('keydown',function(){setTimeout(look,60)});
+ /* 누른 뒤 1초 동안 메뉴가 열리거나 닫히는지 지켜봐요 */
+ var end=0,on=0;function go(){end=performance.now()+1000;if(on)return;on=1;(function f(){look();if(performance.now()<end)requestAnimationFrame(f);else on=0})()}
+ addEventListener('click',go,true);addEventListener('keydown',go,true);
 }
 
 function run(){fabCss();menuCss();menuFx();if(/\/company\/?$/.test(path))wait(firstCase);if(/^\/column/.test(path)){fabCol();wait(colMenu)}if(DT){pre(DI);detailCss();if(RICH){midCss();richCss()}if(DT==='seo')readCss()}if(SUB)endCss();if(HERO){pre(HS);heroCss()}if(path==='/'||/^\/index/.test(path)){mainCss();mainMove();mainShort();whyCss()}else if(/\/column\/?$/.test(path)){if(LIST)pre(MP);columnCss()}else if(/\/contact\/?$/.test(path)){pre(SG);contactCss();formCss()}else if(/\/pricing\/?$/.test(path)){price();talk()}else if(/\/about\/?$/.test(path)){pre(HA);tellCss();vowCss();oneCss()}else if(/\/process\/?$/.test(path)){pre(HP);css('@media(max-width:760px){section[data-screen-label="02 Steps"]>div>div:last-child>div>article{padding-top:calc(100% + 54px)!important}section[data-screen-label="01 Process Hero"]{padding:120px 20px 48px!important}section[data-screen-label="01 Process Hero"] .dlh1{min-height:48px}section[data-screen-label="01 Process Hero"] .dlh1 b{flex-basis:100%;font-size:14px!important;line-height:23.1px!important}}')}go()}
