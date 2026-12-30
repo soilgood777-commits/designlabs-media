@@ -514,6 +514,10 @@ function rich(){
 function sample(){
  var O='원디자인 한강뷰',N='랩스닭칼국수',k=0;
  function fix(){k=0;
+  /* 피부과는 실제 고객 사이트가 아니라 우리가 기획한 시안이라, 사례 글과 같게 '디자인 시안'으로 표시해요 */
+  [].slice.call(document.querySelectorAll('a[href*="media199299811.imweb.me"]')).forEach(function(l){
+   [].slice.call(l.querySelectorAll('span')).forEach(function(e){if(!e.children.length&&e.textContent.trim()==='프리미엄')e.textContent='디자인 시안'});
+   [].slice.call(l.querySelectorAll('img')).forEach(function(e){if(e.alt.indexOf('제작 사례')>-1)e.alt=e.alt.replace('제작 사례','디자인 시안')})});
   [].slice.call(document.querySelectorAll('a[href*="boongsoo.imweb.me"]')).forEach(function(l){
    [].slice.call(l.querySelectorAll('h3,small,span')).forEach(function(e){if(e.children.length)return;var t=e.textContent.trim();if(t===O)e.textContent=N;else if(t==='가맹 창업 안내 사이트')e.textContent='자체 제작 샘플';else if(t==='원페이지 랜딩 · 아임웹 제작')e.textContent='프랜차이즈 창업 랜딩 · 자체 제작 샘플'});
    [].slice.call(l.querySelectorAll('img')).forEach(function(e){if(e.alt.indexOf(O)>-1)e.alt=e.alt.replace(O,N).replace('제작 사례','자체 제작 샘플')})});
@@ -718,6 +722,6 @@ function menuFx(){
 }
 
 function run(){fabCss();menuCss();menuFx();if(/\/company\/?$/.test(path))wait(firstCase);if(/^\/column/.test(path)){fabCol();wait(colMenu)}if(DT){pre(DI);detailCss();if(RICH){midCss();richCss()}if(DT==='seo')readCss()}if(SUB)endCss();if(HERO){pre(HS);heroCss()}if(path==='/'||/^\/index/.test(path)){mainCss();mainMove();mainShort();whyCss()}else if(/\/column\/?$/.test(path)){if(LIST)pre(MP);columnCss()}else if(/\/contact\/?$/.test(path)){pre(SG);contactCss();formCss()}else if(/\/pricing\/?$/.test(path)){price();talk()}else if(/\/about\/?$/.test(path)){pre(HA);tellCss();vowCss();oneCss()}else if(/\/process\/?$/.test(path)){pre(HP);css('@media(max-width:760px){section[data-screen-label="02 Steps"]>div>div:last-child>div>article{padding-top:calc(100% + 54px)!important}section[data-screen-label="01 Process Hero"]{padding:120px 20px 48px!important}section[data-screen-label="01 Process Hero"] .dlh1{min-height:48px}section[data-screen-label="01 Process Hero"] .dlh1 b{flex-basis:100%;font-size:14px!important;line-height:23.1px!important}}')}go()}
-function go(){brochure();if(!/^\/column/.test(path)||/idx=(175945713|176047915)/.test(location.search))period();if(path==='/'||/^\/(index|portfolio|landing)/.test(path))sample();if(DT){wait(detail);if(RICH){wait(mid);wait(rich)}if(DT==='seo')wait(read)}if(SUB)wait(endPage);if(HERO)wait(hero);if(/\/column\/?$/.test(location.pathname))wait(column);else if(/\/about\/?$/.test(location.pathname)){wait(about);wait(tell);wait(one)}else if(/\/process\/?$/.test(location.pathname))wait(proc);else if(/\/pricing\/?$/.test(location.pathname))wait(priceLit);else if(/\/contact\/?$/.test(location.pathname)){wait(contact);wait(form)}else if(location.pathname==='/'||/^\/index/.test(location.pathname)){wait(earth);wait(mainBg);wait(mainOn);wait(mainKakao);wait(whyBg)}}
+function go(){brochure();if(!/^\/column/.test(path)||/idx=(175945713|176047915)/.test(location.search))period();if(path==='/'||/^\/(index|portfolio|landing|hospital)/.test(path))sample();if(DT){wait(detail);if(RICH){wait(mid);wait(rich)}if(DT==='seo')wait(read)}if(SUB)wait(endPage);if(HERO)wait(hero);if(/\/column\/?$/.test(location.pathname))wait(column);else if(/\/about\/?$/.test(location.pathname)){wait(about);wait(tell);wait(one)}else if(/\/process\/?$/.test(location.pathname))wait(proc);else if(/\/pricing\/?$/.test(location.pathname))wait(priceLit);else if(/\/contact\/?$/.test(location.pathname)){wait(contact);wait(form)}else if(location.pathname==='/'||/^\/index/.test(location.pathname)){wait(earth);wait(mainBg);wait(mainOn);wait(mainKakao);wait(whyBg)}}
 run();
 })();
