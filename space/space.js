@@ -655,55 +655,29 @@ function firstCase(){
  g.insertBefore(a,g.firstChild);return true;
 }
 
-/* ---------- 포트폴리오: 작품을 크게, PC 화면과 폰 화면 같이. 아래 '사례로 자세히' 칸은 같은 작품이라 하나로 합쳤어요 ---------- */
-function worksCss(){
- css('section[data-screen-label="02 Works Grid"]>div:not(.wk),section[data-screen-label="03 Case Study"]{display:none!important}'
- +'.wk{max-width:1400px;margin:0 auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(44px,4.6vw,76px) clamp(20px,2.4vw,40px);word-break:keep-all}'
- +'.wk .c{min-width:0}.wk .c.f{grid-column:1/-1}'
- +'.wk .v{position:relative;display:block;aspect-ratio:16/10.6;border-radius:22px;overflow:hidden;background:#0b0e16;isolation:isolate;perspective:1400px;border:1px solid rgba(255,255,255,.09);transition:border-color .4s,box-shadow .5s}'
- +'.wk .f .v{aspect-ratio:16/8}'
- +'.wk .v::before{content:"";position:absolute;inset:-8%;z-index:-1;background:var(--b) center/100% 100%;filter:blur(38px) saturate(1.5) brightness(.8);transform:translateZ(0)}'
- +'.wk .v::after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(75% 75% at 50% 42%,transparent,rgba(4,6,12,.62))}'
- +'.wk .p{position:absolute;left:7%;top:9.5%;width:78%;border-radius:clamp(7px,.8vw,12px);overflow:hidden;background:#14161d;box-shadow:0 30px 70px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.16);transform-origin:50% 100%;transition:transform 1.1s cubic-bezier(.2,.75,.2,1),opacity .8s}'
- +'.wk .f .p{left:12%;top:8%;width:68%}'
- +'.wk .p::before{content:"";display:block;height:clamp(14px,1.7vw,24px);background:radial-gradient(circle at 12px 50%,#ff5f57 0 3px,transparent 3.6px),radial-gradient(circle at 23px 50%,#febc2e 0 3px,transparent 3.6px),radial-gradient(circle at 34px 50%,#28c840 0 3px,transparent 3.6px),#1a1c24}'
- +'.wk img{display:block;width:100%;height:auto;max-width:none}.wk .p img{aspect-ratio:1280/735;object-fit:cover;object-position:top}'
- +'.wk .m{position:absolute;right:5.5%;bottom:6.5%;width:20%;border-radius:clamp(11px,1.5vw,24px);overflow:hidden;border:clamp(2.5px,.32vw,5px) solid #0a0b0f;background:#0a0b0f;box-shadow:0 0 0 1px rgba(255,255,255,.3),0 26px 56px rgba(0,0,0,.65);transition:transform 1.2s .16s cubic-bezier(.2,.75,.2,1),opacity .8s .16s}'
- +'.wk .f .m{right:10.5%;width:16%}.wk .m img{aspect-ratio:390/844;object-fit:cover;object-position:top}'
- +'.wk .go .p{opacity:0;transform:translateY(16%) rotateX(24deg) scale(.94)}.wk .go .m{opacity:0;transform:translateY(38%)}'
- +'.wk .t{padding:clamp(16px,1.6vw,24px) 2px 0}.wk .k{display:flex;align-items:center;gap:10px;font-size:15px!important;font-weight:600;color:#ffb566}.wk .k i{font-style:normal;padding:4px 11px;border-radius:99px;border:1px solid rgba(255,255,255,.24);color:#fff;font-size:13.5px!important}'
- +'.wk h2{margin:10px 0 0;font-size:clamp(21px,2vw,30px)!important;font-weight:800;line-height:1.3;letter-spacing:-.03em;color:#fff}.wk p{margin:8px 0 0;font-size:clamp(16px,1.15vw,17.5px)!important;line-height:1.6;color:#d3d7df}'
- +'.wk .l{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:14px}.wk .l a{font-size:16px!important;font-weight:700;color:#ff9a26;padding:4px 0}.wk .l a+a{color:#e8eaf0}.wk .l a:hover{text-decoration:underline;text-underline-offset:5px}'
- +'.wk .b{display:none}@media(hover:hover){.wk .v:hover{border-color:rgba(255,154,38,.65);box-shadow:0 0 60px -14px rgba(255,138,0,.5)}.wk .v:hover .p{transform:translateY(-1.4%) scale(1.015)}.wk .v:hover .m{transform:translateY(-5%) scale(1.04)}}'
- +'@media(max-width:767px){.wk{grid-template-columns:minmax(0,1fr);gap:40px}.wk .v,.wk .f .v{aspect-ratio:16/12.2;border-radius:18px}.wk .p,.wk .f .p{left:4.5%;top:7%;width:85%}.wk .m,.wk .f .m{right:4%;bottom:5%;width:25%}.wk h2{font-size:21px!important}'
- +'.wk:not(.all) .c:nth-of-type(n+7){display:none}.wk:not(.all) .b{display:flex;align-items:center;justify-content:center;height:58px;border-radius:99px;border:1px solid rgba(255,154,38,.7);background:rgba(255,138,0,.1);color:#fff;font:700 17px/1 Pretendard,sans-serif;cursor:pointer}}'
- +'@media(prefers-reduced-motion:reduce){.wk .p,.wk .m{transition:none}}');
-}
-function works(){
- var S=document.querySelector('section[data-screen-label="02 Works Grid"]');if(!S||S.closest('.dl-pre'))return false;if(S.querySelector('.wk'))return true;
- /* 순서: 사진 이름, 업종, 등급, 이름, 설명, 사이트 주소, 사례 글 */
- var L=[['dl','웹 에이전시','프리미엄','디자인랩스','지금 보고 계신 이 사이트예요. AI 메인 영상부터 검색 최적화까지 직접 만들었습니다.','/','designlabs'],
- ['tan','뷰티 · 반영구','프리미엄','탠뷰티','기법 선택, 전후 비교, 가격, 후기, 예약까지 한 페이지로 이어집니다.','https://tanbeauty.imweb.me/','tanbeauty'],
- ['gur','병원 · 치과','프리미엄','구리BK치과','AI 메인 영상과 진료 안내 11개 페이지, 전화와 네이버 예약까지 담았습니다.','https://guribk.imweb.me/','guribk'],
- ['fc','손해사정','프리미엄','퍼스트 화재특종 손해사정','실제 화재 현장 사진과 수행 실적을 첫 화면부터 보여줍니다.','https://firstclaim.co.kr/','firstclaim'],
- ['derm','병원 · 피부과','디자인 시안','피부과 홈페이지 시안','디자인랩스가 직접 기획한 시안입니다. 여섯 장면의 AI 메인 영상이 이어집니다.','https://media199299811.imweb.me/','derm'],
- ['ong','인테리어','프리미엄','인테리어 업체','아침, 오후, 저녁으로 바뀌는 거실로 시공 분위기를 보여줍니다.','https://media199274734.imweb.me/'],
- ['bri','글로벌 마케팅','스탠다드','BRIDGE K-CN','한국 브랜드와 크리에이터의 중국 진출을 돕는 에이전시 사이트입니다.','https://media199276101.imweb.me/'],
- ['baby','사진 스튜디오','스탠다드','디어마이베이비','아기 사진이 주인공이 되도록 여백을 살린 촬영 스튜디오 사이트입니다.','https://sample-017.imweb.me/'],
- ['hyun','자동차 · 리스','스탠다드','현재아빠','첫 화면에서 30초 만에 견적을 신청할 수 있습니다.','https://text-001.imweb.me/','hyunjae'],
- ['adk','법률 · 변호사','스탠다드','안대근 법률사무소','업무 분야별로 해결 사례를 찾고 바로 상담을 예약할 수 있습니다.','https://adklawoffice.imweb.me/','adklaw'],
- ['noo','외식 · 프랜차이즈','자체 제작 샘플','랩스닭칼국수','가맹 창업 상담을 받는 랜딩페이지 샘플입니다.','https://boongsoo.imweb.me/']];
- var g=document.createElement('div');g.className='wk';
- g.innerHTML=L.map(function(a,i){var out=a[5]==='/'?'':' target="_blank" rel="noopener"',c=a[6]?'/case-'+a[6]:'',lz=i<1?'':' loading="lazy"',u=B+'wk_'+a[0];
-  return '<article class="c'+(i?'':' f')+'"><a class="v'+(calm?'':' go')+'" href="'+(c||a[5])+'"'+(c?'':out)+' aria-label="'+a[3]+(c?' 제작 사례 보기':' 사이트 보기')+'" style="--b:url('+u+'_bg.webp)"><span class="p" style="display:block"><img src="'+u+'_pc.webp" width="1280" height="735"'+lz+' alt="'+a[3]+' 홈페이지 PC 화면"></span><span class="m" style="display:block"><img src="'+u+'_mo.webp" width="390" height="844"'+lz+' alt="'+a[3]+' 홈페이지 폰 화면"></span></a>'
-  +'<div class="t"><div class="k"><i>'+a[2]+'</i>'+a[1]+'</div><h2>'+a[3]+'</h2><p>'+a[4]+'</p><div class="l">'+(c?'<a href="'+c+'">제작 사례 보기 →</a>':'')+(a[5]==='/'?'':'<a href="'+a[5]+'"'+out+'>사이트 열기 ↗</a>')+'</div></div></article>'}).join('')+'<button type="button" class="b">작품 '+(L.length-6)+'개 더 보기</button>';
- S.appendChild(g);
- g.querySelector('.b').onclick=function(){g.classList.add('all')};
- var V=[].slice.call(g.querySelectorAll('.go')),io=new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting){x.target.classList.remove('go');io.unobserve(x.target)}})},{threshold:.22});
- V.forEach(function(v){io.observe(v)});return true;
+/* ---------- 칼럼 폰 메뉴: 예전 메뉴 대신 다른 페이지와 같은 화면 꽉 찬 메뉴를 열어요 ---------- */
+function colMenu(){
+ var b=document.querySelector('#dl-board'),r=b&&b.shadowRoot;if(!r||!r.querySelector('.bd-burger'))return false;
+ css('.dlcm{position:fixed;inset:0;z-index:2147482000;background:#121212;color:#fff;overflow-y:auto;overscroll-behavior:contain;opacity:0;visibility:hidden;transition:opacity .35s,visibility .35s;font-family:Pretendard,"Noto Sans KR",sans-serif;text-align:left;word-break:keep-all}.dlcm.op{opacity:1;visibility:visible}html.dlcmo{overflow:hidden!important}'
+ +'.dlcm a{color:#fff!important;text-decoration:none!important}.dlcm .h{display:flex;justify-content:space-between;align-items:center;padding:28px 20px 36px}.dlcm .lg{display:flex;align-items:center;gap:10px;font:700 17px/1.2 Kanit,Pretendard,sans-serif;letter-spacing:.12em}.dlcm .lg i{width:10px;height:10px;border-radius:50%;background:#ff8a00;box-shadow:0 0 10px #ff8a00}'
+ +'.dlcm .x{display:flex;align-items:center;gap:14px;height:46px;padding:0 20px;border-radius:99px;border:1px solid #3a3a3a;background:transparent;color:#fff;font:600 12px/1 Kanit,Pretendard,sans-serif;letter-spacing:.24em;cursor:pointer}.dlcm .x span{font-size:14px;letter-spacing:0}'
+ +'.dlcm nav{margin:0 20px 40px;border-top:1px solid #2a2a2a}.dlcm .r{position:relative;border-bottom:1px solid #2a2a2a}.dlcm .r>a{display:grid;grid-template-columns:52px minmax(0,1fr) 24px;align-items:center;padding:22px 0}.dlcm .r b{font:400 13px/1.4 Kanit,Pretendard,sans-serif;letter-spacing:.08em;color:#8a8a8a}.dlcm .r strong{display:block;font-size:28px!important;line-height:1.2;font-weight:700;letter-spacing:-.03em}.dlcm .r small{display:block;margin-top:6px;font-size:14px!important;line-height:1.2;color:#8a8a8a}.dlcm .on strong{color:#ff8a00}'
+ +'.dlcm .g{position:absolute;right:-4px;top:50%;width:40px;height:40px;margin-top:-20px;padding:0;border-radius:50%;border:1px solid #3a3a3a;background:rgba(255,255,255,.02);cursor:pointer}.dlcm .g::before,.dlcm .g::after{content:"";position:absolute;left:50%;top:50%;width:14px;height:1.6px;margin:-.8px 0 0 -7px;background:#ff8a00;transition:transform .25s}.dlcm .g::after{transform:rotate(90deg)}.dlcm .g[aria-expanded=true]::after{transform:none}'
+ +'.dlcm .s{overflow:hidden;max-height:0;visibility:hidden;transition:max-height .35s,visibility .35s}.dlcm .s.op{max-height:640px;visibility:visible}.dlcm .s a{display:block;padding:12px 44px 12px 52px;border-bottom:1px solid #1c1c1c;color:#e2e2e2!important;font-size:15.5px!important;font-weight:600;line-height:1.35}.dlcm .s small{display:block;margin-top:6px;font-size:12px!important;font-weight:400;color:#8a8a8a}.dlcm em{font-style:normal;font-size:10px;font-weight:800;letter-spacing:.06em;color:#ff8a00;border:1px solid rgba(255,138,0,.6);border-radius:99px;padding:2px 7px;margin-left:6px}');
+ var M=[['/about','디자인랩스 소개','디자인랩스가 일하는 방식'],['/services','서비스','웹 디자인 · AI 비주얼 · UI/UX · 브랜드'],['/portfolio','포트폴리오','디자인랩스 작업 사례'],['/process','제작 과정','상담부터 오픈까지 6단계'],['/pricing','비용안내','홈페이지 제작 비용 안내'],['/contact','문의하기','홈페이지 제작 상담'],['/column','칼럼','홈페이지 제작 가이드']],
+ V=[['/web-design','웹디자인','홈페이지 디자인 · 반응형 리뉴얼'],['/ai-visual','AI 비주얼','AI 광고영상 · 메인 영상'],['/ux-design','UI · UX 설계','메뉴 구조 · 상담 동선'],['/branding','브랜드 아이덴티티','로고 · 컬러 · 서체 기준'],['/maintenance','구축 · 운영','아임웹 구축 · 유지보수'],['/seo','SEO · AEO · GEO<em>PREMIUM</em>','검색 · AI 답변 최적화']];
+ var m=document.createElement('div');m.className='dlcm';m.setAttribute('role','dialog');m.setAttribute('aria-label','메뉴');
+ m.innerHTML='<div class="h"><a class="lg" href="/"><i></i>DESIGN LABS</a><button type="button" class="x">CLOSE <span>✕</span></button></div><nav>'+M.map(function(a,i){return '<div class="r'+(i===6?' on':'')+'"><a href="'+a[0]+'"><b>0'+(i+1)+'</b><span><strong>'+a[1]+'</strong><small>'+a[2]+'</small></span>'+(i===1?'':'<span>↗</span>')+'</a>'+(i===1?'<button type="button" class="g" aria-label="서비스 하위 메뉴" aria-expanded="false"></button>':'')+'</div>'+(i===1?'<div class="s">'+V.map(function(v){return '<a href="'+v[0]+'">'+v[1]+'<small>'+v[2]+'</small></a>'}).join('')+'</div>':'')}).join('')+'</nav>';
+ document.body.appendChild(m);
+ function set(o){m.classList.toggle('op',o);document.documentElement.classList.toggle('dlcmo',o);if(o)m.scrollTop=0}
+ m.querySelector('.x').onclick=function(){set(false)};
+ var g=m.querySelector('.g'),s=m.querySelector('.s');g.onclick=function(){var o=!s.classList.contains('op');s.classList.toggle('op',o);g.setAttribute('aria-expanded',o)};
+ addEventListener('keydown',function(e){if(e.key==='Escape')set(false)});addEventListener('pageshow',function(e){if(e.persisted)set(false)});
+ r.addEventListener('click',function(e){var t=e.target;if(t&&t.closest&&t.closest('.bd-burger')){e.preventDefault();e.stopImmediatePropagation();set(true)}},true);
+ return true;
 }
 
-function run(){fabCss();if(/\/portfolio\/?$/.test(path)){worksCss();wait(works)}if(/\/company\/?$/.test(path))wait(firstCase);if(/^\/column/.test(path))fabCol();if(DT){pre(DI);detailCss();if(RICH){midCss();richCss()}if(DT==='seo')readCss()}if(SUB)endCss();if(HERO){pre(HS);heroCss()}if(path==='/'||/^\/index/.test(path)){mainCss();mainMove();mainShort();whyCss()}else if(/\/column\/?$/.test(path)){if(LIST)pre(MP);columnCss()}else if(/\/contact\/?$/.test(path)){pre(SG);contactCss();formCss()}else if(/\/pricing\/?$/.test(path)){price();talk()}else if(/\/about\/?$/.test(path)){pre(HA);tellCss();vowCss();oneCss()}else if(/\/process\/?$/.test(path)){pre(HP);css('@media(max-width:760px){section[data-screen-label="02 Steps"]>div>div:last-child>div>article{padding-top:calc(100% + 54px)!important}section[data-screen-label="01 Process Hero"]{padding:120px 20px 48px!important}section[data-screen-label="01 Process Hero"] .dlh1{min-height:48px}section[data-screen-label="01 Process Hero"] .dlh1 b{flex-basis:100%;font-size:14px!important;line-height:23.1px!important}}')}go()}
+function run(){fabCss();if(/\/company\/?$/.test(path))wait(firstCase);if(/^\/column/.test(path)){fabCol();wait(colMenu)}if(DT){pre(DI);detailCss();if(RICH){midCss();richCss()}if(DT==='seo')readCss()}if(SUB)endCss();if(HERO){pre(HS);heroCss()}if(path==='/'||/^\/index/.test(path)){mainCss();mainMove();mainShort();whyCss()}else if(/\/column\/?$/.test(path)){if(LIST)pre(MP);columnCss()}else if(/\/contact\/?$/.test(path)){pre(SG);contactCss();formCss()}else if(/\/pricing\/?$/.test(path)){price();talk()}else if(/\/about\/?$/.test(path)){pre(HA);tellCss();vowCss();oneCss()}else if(/\/process\/?$/.test(path)){pre(HP);css('@media(max-width:760px){section[data-screen-label="02 Steps"]>div>div:last-child>div>article{padding-top:calc(100% + 54px)!important}section[data-screen-label="01 Process Hero"]{padding:120px 20px 48px!important}section[data-screen-label="01 Process Hero"] .dlh1{min-height:48px}section[data-screen-label="01 Process Hero"] .dlh1 b{flex-basis:100%;font-size:14px!important;line-height:23.1px!important}}')}go()}
 function go(){brochure();if(!/^\/column/.test(path)||/idx=(175945713|176047915)/.test(location.search))period();if(path==='/'||/^\/(index|portfolio|landing)/.test(path))sample();if(DT){wait(detail);if(RICH){wait(mid);wait(rich)}if(DT==='seo')wait(read)}if(SUB)wait(endPage);if(HERO)wait(hero);if(/\/column\/?$/.test(location.pathname))wait(column);else if(/\/about\/?$/.test(location.pathname)){wait(about);wait(tell);wait(one)}else if(/\/process\/?$/.test(location.pathname))wait(proc);else if(/\/pricing\/?$/.test(location.pathname))wait(priceLit);else if(/\/contact\/?$/.test(location.pathname)){wait(contact);wait(form)}else if(location.pathname==='/'||/^\/index/.test(location.pathname)){wait(earth);wait(mainBg);wait(mainOn);wait(mainKakao);wait(whyBg)}}
 run();
 })();
