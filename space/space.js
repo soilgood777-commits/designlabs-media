@@ -680,7 +680,7 @@ function colMenu(){
 /* ---------- 폰 메뉴: 글자와 간격을 조금 줄여서 일곱 줄이 한 화면에 다 보이게 (모든 페이지 같게) ---------- */
 function menuCss(){
  var L='[data-screen-label="Mobile Menu"]';
- css('@media(max-width:1100px){#dlm .mm b,#dlsub .k-mm nav>a strong,'+L+' span[style*="font-size:28px"],'+L+' span[style*="font-size: 28px"]{font-size:22px!important}.dlcm .r strong{font-size:22px!important}'
+ css('@media(max-width:1100px){#dlm .mm b,#dlsub .k-mm nav>a strong,'+L+' span[style*="font-size:28px"],'+L+' span[style*="font-size: 28px"]{font-size:22px!important}.dlcm nav .r strong{font-size:22px!important}'
  +'#dlm .mm-top,#dlsub .k-mm-h,'+L+'>div:first-child,.dlcm .h{padding:18px 20px!important}'
  +'#dlm .mm nav>a,#dlsub .k-mm nav>a,'+L+' a[style*="52px"],.dlcm .r>a{padding-top:14px!important;padding-bottom:14px!important}}');
 }
