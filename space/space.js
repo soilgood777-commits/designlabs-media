@@ -257,7 +257,10 @@ function postCss(){document.documentElement.classList.add('dlph');css('#dl-post-
  '@media(min-width:761px){#dl-post-hero .dlpi{right:0;top:0;bottom:0;width:min(56%,860px);-webkit-mask-image:linear-gradient(90deg,transparent,rgba(0,0,0,.35) 34%,#000 66%),linear-gradient(#000 72%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,rgba(0,0,0,.35) 34%,#000 66%),linear-gradient(#000 72%,transparent);mask-composite:intersect}#dl-post-hero .dlpi img{filter:brightness(.9)}#dl-post-hero .dlc-bg{display:none}}')}
 function post(){var h=document.querySelector('#dl-post-hero');if(!h||!h.querySelector('h1'))return false;var d=document.createElement('div');d.className='dlpi';d.innerHTML='<img src="'+B+'cp_'+PI+'.webp" alt="" fetchpriority="high">';h.insertBefore(d,h.firstChild);return true}
 /* 글 아래 "전체 보기" 링크: 무엇의 전체인지 구글도 알 수 있게 "칼럼 전체 보기"로 */
-function more(){var a=document.querySelector('.dlc-hd a[href="/column"]');if(!a)return false;if(a.textContent.trim()==='전체 보기')a.textContent='칼럼 전체 보기';return true}
+function more(){var a=document.querySelector('.dlc-hd a[href="/column"]');if(!a)return false;if(a.textContent.trim()!=='전체 보기')return true;
+ /* 폰은 자리가 좁아 눈에는 "전체 보기"만 보이고, 화면 읽어주는 기능과 구글에는 "칼럼 전체 보기"로 읽혀요 */
+ css('.dlc-hd a[href="/column"]{white-space:nowrap}@media(max-width:767px){.dl-mw{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}');
+ var i=document.createElement('span');i.className='dl-mw';i.textContent='칼럼 ';a.insertBefore(i,a.firstChild);return true}
 /* 요약 첫머리에 "한눈에 보는 답"이 본문과 붙어 나오는 것 고치기 */
 function sum(){var p=document.querySelector('#dl-post-hero .dlc-sum');if(!p)return false;p.textContent=p.textContent.replace(/^\s*한눈에 보는 답\s*[:：]?\s*/,'');return true}
 
