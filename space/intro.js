@@ -63,9 +63,13 @@ v.id='dlinv';v.muted=true;v.defaultMuted=true;v.setAttribute('muted','');v.plays
 function rew(){var h=hero();try{if(h){h.currentTime=0;var p=h.play();if(p&&p.catch)p.catch(function(){})}}catch(e){}}
 function end(fast,keep){if(done)return;done=1;if(!keep)rew();
  el.style.transition='opacity '+(fast?.18:.3)+'s';el.style.pointerEvents='none';el.style.opacity=0;v.style.transition='opacity .18s';v.style.opacity=0;setTimeout(function(){if(el.parentNode)el.parentNode.removeChild(el);if(v.parentNode)v.parentNode.removeChild(v);try{v.removeAttribute('src');v.load()}catch(e){}},fast?220:340);
- ['pointerdown','wheel','touchmove','keydown'].forEach(function(n){removeEventListener(n,skip,true)})}
-function skip(){end(1)}
-['pointerdown','wheel','touchmove','keydown'].forEach(function(n){addEventListener(n,skip,{capture:true,passive:true})});
+ removeEventListener('click',skip,true);removeEventListener('keydown',key,true);['wheel','touchmove'].forEach(function(n){removeEventListener(n,hold,true)})}
+/* 톡 누르면(또는 Enter·Esc·스페이스) 넘어가고, 스크롤하거나 손가락으로 쓸면 무시하고 계속 나와요 */
+function skip(e){e.preventDefault();e.stopPropagation();end(1)}
+function hold(e){if(e.cancelable)e.preventDefault()}
+function key(e){if(/^(Enter|Escape| )$/.test(e.key))skip(e);else if(/^(Arrow|Page|Home|End)/.test(e.key))hold(e)}
+el.style.touchAction=v.style.touchAction='none';
+addEventListener('click',skip,true);addEventListener('keydown',key,true);['wheel','touchmove'].forEach(function(n){addEventListener(n,hold,{capture:true,passive:false})});
 document.addEventListener('visibilitychange',function(){if(document.hidden)end(1)});
 setTimeout(function(){end(1)},6900);
 function run(){
