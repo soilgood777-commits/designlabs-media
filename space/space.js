@@ -721,21 +721,25 @@ function menuFx(){
  addEventListener('click',go,true);addEventListener('keydown',go,true);
 }
 
-/* ---------- 제작 사례 글(폰): 제목 바로 아래에 완성된 화면(PC와 폰)을 먼저 보여줘요.
+/* ---------- 제작 사례 글: 폰은 제목 바로 아래, PC는 오른쪽에 완성된 화면(PC와 폰)을 먼저 보여줘요.
    사진 자리는 상단 코드(Header Code)의 dl-first-css가 처음부터 비워둬서 글이 밀리지 않아요 ---------- */
 var CASE={firstclaim:'fc',tanbeauty:'tan',designlabs:'dl',guribk:'gur',derm:'derm',hyunjae:'hyun',adklaw:'adk'}[(path.match(/^\/case-(\w+)\/?$/)||[])[1]];
-function caseCss(){var k=B+'wk_'+CASE;
- css('.dlcs{display:none}@media(max-width:760px){#dlsub .fc-hero .fc-h1::after{content:"";display:block;height:calc((100vw - 40px)*.7125 + 24px)}.dlcs{display:block;position:relative;height:calc((100vw - 40px)*.7125);margin:calc((100vw - 40px)*-.7125 - 2px) 0 2px;border-radius:18px;overflow:hidden;isolation:isolate;perspective:1100px;border:1px solid rgba(255,255,255,.1);background:#0b0e16}'
+function caseCss(){var k=B+'wk_'+CASE,W='(100vw - 40px)*.7125';
+ css('.dlcs{display:none}@media(max-width:760px),(min-width:1100px){.dlcs{display:block;overflow:hidden;isolation:isolate;border-radius:18px;border:1px solid rgba(255,255,255,.1);background:#0b0e16;perspective:1100px}'
  +'.dlcs::before{content:"";position:absolute;inset:-10%;z-index:-1;background:url('+k+'_bg.webp) center/100% 100%;filter:blur(30px) saturate(1.5) brightness(.8)}.dlcs::after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(75% 75% at 50% 42%,transparent,rgba(4,6,12,.6))}'
  +'.dlcs img{display:block;width:100%!important;height:auto!important;max-width:none!important}.dlcs .p{position:absolute;left:4.5%;top:7.5%;width:84%;border-radius:8px;overflow:hidden;background:#14161d;box-shadow:0 22px 50px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.16);transform-origin:50% 100%;animation:dlcsp 1.1s .15s cubic-bezier(.2,.75,.2,1) both}'
  +'.dlcs .p::before{content:"";display:block;height:14px;background:radial-gradient(circle at 11px 50%,#ff5f57 0 2.6px,transparent 3.2px),radial-gradient(circle at 21px 50%,#febc2e 0 2.6px,transparent 3.2px),radial-gradient(circle at 31px 50%,#28c840 0 2.6px,transparent 3.2px),#1a1c24}'
  +'.dlcs .m{position:absolute;right:4%;bottom:5.5%;width:25%;border-radius:13px;overflow:hidden;border:2.5px solid #0a0b0f;background:#0a0b0f;box-shadow:0 0 0 1px rgba(255,255,255,.3),0 18px 40px rgba(0,0,0,.65);animation:dlcsm 1.1s .38s cubic-bezier(.2,.75,.2,1) both}'
  +'@keyframes dlcsp{from{opacity:0;transform:translateY(16%) rotateX(24deg) scale(.94)}}@keyframes dlcsm{from{opacity:0;transform:translateY(38%)}}'
- /* 아래에 같은 PC·폰 사진이 또 나오는 글은 폰에서 한 번만 보여요 */
+ /* 아래에 같은 PC·폰 사진이 또 나오는 글은 한 번만 보여요 */
  +(/^(fc|hyun|adk)$/.test(CASE)?'#dlsub .fc-hero+section .fc-shot:first-child,#dlsub .fc-hero+section .fc-shot:first-child+.fc-cap{display:none!important}':'')
- +'}@media(prefers-reduced-motion:reduce){.dlcs .p,.dlcs .m{animation:none}}')}
+ +'}@media(max-width:760px){#dlsub .fc-hero .fc-h1::after{content:"";display:block;height:calc('+W+' + 24px)}.dlcs{position:relative;height:calc('+W+');margin:calc((100vw - 40px)*-.7125 - 2px) 0 2px}}'
+ /* PC: 글은 왼쪽, 완성 화면은 비어 있던 오른쪽 */
+ +'@media(min-width:1100px){#dlsub .fc-hero .fc-col{position:relative;max-width:1240px;padding-right:56%;box-sizing:border-box}#dlsub .fc-hero .fc-meta{grid-template-columns:1fr 1fr}#dlsub .fc-hero .fc-meta div:nth-child(3){padding-left:0;border-left:0}#dlsub .fc-hero .fc-meta div:nth-child(n+3){border-top:1px solid #2a2d36}'
+ +'.dlcs{position:absolute;right:0;top:50%;width:53%;aspect-ratio:16/12;transform:translateY(-50%);border-radius:24px}.dlcs .p{left:5%;top:9%;width:80%;border-radius:11px}.dlcs .p::before{height:22px;background-position:4px 0}.dlcs .m{right:5%;bottom:6.5%;width:24%;border-radius:22px;border-width:4px}}'
+ +'@media(prefers-reduced-motion:reduce){.dlcs .p,.dlcs .m{animation:none}}')}
 function caseTop(){
- var h=document.querySelector('#dlsub .fc-hero .fc-h1');if(!h||h.closest('.dl-pre'))return false;if(!S||document.querySelector('.dlcs'))return true;
+ var h=document.querySelector('#dlsub .fc-hero .fc-h1');if(!h||h.closest('.dl-pre'))return false;if(!S&&innerWidth<1100||document.querySelector('.dlcs'))return true;
  var n=h.textContent.replace(/\s+/g,' ').trim(),d=document.createElement('div'),u=B+'wk_'+CASE;d.className='dlcs';
  d.innerHTML='<div class="p"><img src="'+u+'_pc.webp" width="1280" height="735" alt="'+n+' PC 화면"></div><div class="m"><img src="'+u+'_mo.webp" width="390" height="844" alt="'+n+' 폰 화면"></div>';
  h.parentNode.insertBefore(d,h.nextSibling);return true;
