@@ -721,10 +721,11 @@ function menuFx(){
  addEventListener('click',go,true);addEventListener('keydown',go,true);
 }
 
-/* ---------- 제작 사례 글(폰): 제목 바로 아래에 완성된 화면(PC와 폰)을 먼저 보여줘요 ---------- */
+/* ---------- 제작 사례 글(폰): 제목 바로 아래에 완성된 화면(PC와 폰)을 먼저 보여줘요.
+   사진 자리는 상단 코드(Header Code)의 dl-first-css가 처음부터 비워둬서 글이 밀리지 않아요 ---------- */
 var CASE={firstclaim:'fc',tanbeauty:'tan',designlabs:'dl',guribk:'gur',derm:'derm',hyunjae:'hyun',adklaw:'adk'}[(path.match(/^\/case-(\w+)\/?$/)||[])[1]];
 function caseCss(){var k=B+'wk_'+CASE;
- css('.dlcs{display:none}@media(max-width:767px){.dlcs{display:block;position:relative;aspect-ratio:16/11.4;margin:22px 0 2px;border-radius:18px;overflow:hidden;isolation:isolate;perspective:1100px;border:1px solid rgba(255,255,255,.1);background:#0b0e16}'
+ css('.dlcs{display:none}@media(max-width:760px){#dlsub .fc-hero .fc-h1::after{content:"";display:block;height:calc((100vw - 40px)*.7125 + 24px)}.dlcs{display:block;position:relative;height:calc((100vw - 40px)*.7125);margin:calc((100vw - 40px)*-.7125 - 2px) 0 2px;border-radius:18px;overflow:hidden;isolation:isolate;perspective:1100px;border:1px solid rgba(255,255,255,.1);background:#0b0e16}'
  +'.dlcs::before{content:"";position:absolute;inset:-10%;z-index:-1;background:url('+k+'_bg.webp) center/100% 100%;filter:blur(30px) saturate(1.5) brightness(.8)}.dlcs::after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(75% 75% at 50% 42%,transparent,rgba(4,6,12,.6))}'
  +'.dlcs img{display:block;width:100%!important;height:auto!important;max-width:none!important}.dlcs .p{position:absolute;left:4.5%;top:7.5%;width:84%;border-radius:8px;overflow:hidden;background:#14161d;box-shadow:0 22px 50px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.16);transform-origin:50% 100%;animation:dlcsp 1.1s .15s cubic-bezier(.2,.75,.2,1) both}'
  +'.dlcs .p::before{content:"";display:block;height:14px;background:radial-gradient(circle at 11px 50%,#ff5f57 0 2.6px,transparent 3.2px),radial-gradient(circle at 21px 50%,#febc2e 0 2.6px,transparent 3.2px),radial-gradient(circle at 31px 50%,#28c840 0 2.6px,transparent 3.2px),#1a1c24}'
