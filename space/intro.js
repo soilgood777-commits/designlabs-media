@@ -59,9 +59,13 @@ function make(el,W,H,mob){
 
 var W=innerWidth,mob=W<768,done=0,I,v=document.createElement('video'),hero=function(){return document.querySelector('#dlm-hero video')};
 v.id='dlinv';v.muted=true;v.defaultMuted=true;v.setAttribute('muted','');v.playsInline=true;v.setAttribute('playsinline','');v.preload='auto';v.src=B+'v/'+(mob?'bang_mo':'bang_pc')+'.mp4';v.load();
+/* 폭발이 걷히는 동안 메인 영상을 첫 장면(블랙홀)에 세워 뒀다가, 거의 다 걷히면 재생해요. 그래야 첫 블랙홀이 온전히 보여요 */
+var held=0;
+function hold0(){var h=hero();if(!h)return;try{if(!held||h.currentTime>.05)h.currentTime=0;if(!h.paused)h.pause();held=1}catch(e){}}
+function go0(){if(!held)return;held=0;var h=hero();try{if(h){var p=h.play();if(p&&p.catch)p.catch(function(){})}}catch(e){}}
 /* 끝내기: 메인 영상을 처음으로 돌리고 덮개를 걷어요. fast면 바로 */
 function rew(){var h=hero();try{if(h){h.currentTime=0;var p=h.play();if(p&&p.catch)p.catch(function(){})}}catch(e){}}
-function end(fast,keep){if(done)return;done=1;if(!keep)rew();
+function end(fast,keep){if(done)return;done=1;if(!keep)rew();go0();
  el.style.transition='opacity '+(fast?.18:.3)+'s';el.style.pointerEvents='none';el.style.opacity=0;v.style.transition='opacity .18s';v.style.opacity=0;setTimeout(function(){if(el.parentNode)el.parentNode.removeChild(el);if(v.parentNode)v.parentNode.removeChild(v);try{v.removeAttribute('src');v.load()}catch(e){}},fast?220:340);
  removeEventListener('click',skip,true);removeEventListener('keydown',key,true);['wheel','touchmove'].forEach(function(n){removeEventListener(n,hold,true)})}
 /* 톡 누르면(또는 Enter·Esc·스페이스) 넘어가고, 스크롤하거나 손가락으로 쓸면 무시하고 계속 나와요 */
@@ -83,15 +87,15 @@ function run(){
 
   var p=v.play();if(p&&p.catch)p.catch(function(){if(!q)light()});setTimeout(function(){if(!q)light()},700)}
  /* 영상이 제때 안 오면: 화면에서 바로 그리는 가벼운 폭발 */
- function light(){if(done||mode===2)return;mode=2;v.style.display='none';b0=performance.now()-I.bang;rew()}
+ function light(){if(done||mode===2)return;mode=2;v.style.display='none';b0=performance.now()-I.bang}
  function tick(n){if(done)return;if(!t0)t0=n;var t=(n-t0)*.78;
-  if(mode===2){t=n-b0;el.style.background='none';if(t>=I.end){end(0,1);return}I.draw(t)}
+  if(mode===2){t=n-b0;el.style.background='none';if(t>=I.end){end(0,1);return}if(t<I.end-250)hold0();else go0();I.draw(t)}
   else if(mode===1&&v.style.opacity){
    /* 빛은 '더하기'로 겹쳐서, 뒤의 어둠이 걷히면 빛줄기 사이로 메인의 블랙홀이 드러나요 */
    var h=hero(),d=v.duration||3.2,left=d-v.currentTime;
-   if(!s0&&(left<d*.46||v.ended)&&(!h||h.readyState>=2||(v.ended&&(b0=b0||n)&&n-b0>1400))){s0=n;rew()}
+   if(!s0&&(left<d*.46||v.ended)&&(!h||h.readyState>=2||(v.ended&&(b0=b0||n)&&n-b0>1400))){s0=n}
    if(s0){var L=d*460,o=(n-s0)/L;if(o>=1){v.style.opacity=0;el.style.opacity=0;end(1,1);return}
-    var u=o/.85;u=u>1?1:u;el.style.opacity=1-u*u*(3-2*u);v.style.opacity=o<.55?1:1-Math.pow((o-.55)/.45,1.4)}}
+    if(o<.82)hold0();else go0();var u=o/.85;u=u>1?1:u;el.style.opacity=1-u*u*(3-2*u);v.style.opacity=o<.55?1:1-Math.pow((o-.55)/.45,1.4)}}
   else if(mode===0){if(t<I.bang-10)I.draw(t);else{I.draw(I.bang-10);if(v.readyState>=3)boom();else if(t>I.bang+650)light()}}
   requestAnimationFrame(tick)}
  requestAnimationFrame(tick)}
