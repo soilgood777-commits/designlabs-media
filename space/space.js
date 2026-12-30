@@ -239,10 +239,10 @@ function cardCss(){css('@media(max-width:760px){#dl-colgrid{margin:8px -11px 40p
 function cardPc(){var F='#dl-colgrid a.dlc-cc:first-child',Y='#dl-colgrid a.dlc-cc:last-child:nth-child(3n)',Z='#dl-colgrid a.dlc-cc:last-child:nth-child(3n+1):not(:first-child)';
  css('@media(min-width:1024px){#dl-colgrid a.dlc-cc{background:#07090f!important;border-color:#232838}#dl-colgrid a.dlc-cc .dlc-vis{background:#07090f!important;aspect-ratio:6/7!important}#dl-colgrid .dlc-img{height:auto!important;bottom:auto!important;aspect-ratio:1;object-position:50% 0}#dl-colgrid .dlc-hasimg::after{background:linear-gradient(rgba(7,9,15,0) 42%,rgba(7,9,15,.8) 70%,#07090f 84%)!important}#dl-colgrid a.dlc-cc:hover .dlc-img{transform:scale(1.04)}'+
  F+','+Z+'{grid-column:span 2}'+Y+'{grid-column:1/-1}'+F+' .dlc-vis,'+Z+' .dlc-vis{aspect-ratio:auto!important;flex:1}'+Y+' .dlc-vis{aspect-ratio:auto!important;height:440px}'+
- F+' .dlc-img{height:112%!important;aspect-ratio:auto;object-position:100% 0}'+F+' .dlc-hasimg::after{background:linear-gradient(rgba(7,9,15,0) 52%,rgba(7,9,15,.85) 78%,#07090f 90%)!important}'+
+ F+' .dlc-img{height:112%!important;aspect-ratio:auto;object-position:50% 0}'+F+' .dlc-hasimg::after{background:linear-gradient(rgba(7,9,15,0) 52%,rgba(7,9,15,.85) 78%,#07090f 90%)!important}'+
  Z+' .dlc-img,'+Y+' .dlc-img{height:100%!important;aspect-ratio:auto;object-position:50% 45%}}')}
 function cards(){var g=document.querySelector('#dl-colgrid'),m=g&&g.querySelectorAll('.dlc-img');if(!m||!m.length)return false;
- [].forEach.call(m,function(i){var k=(i.getAttribute('src')||'').match(/\/col_(company|dental|choose|pick7|med|plat|period|aivid|981|978|975|970)\.webp/);if(k)i.src=B+(S?'cc_'+({dental:'dental2',970:'970b'}[k[1]]||k[1]):'cp_'+(k[1]==='company'?'company2':k[1]))+'.webp'});return true}
+ [].forEach.call(m,function(i){var k=(i.getAttribute('src')||'').match(/\/col_(company|dental|choose|pick7|med|plat|period|aivid|981|978|975|970)\.webp/);if(k)i.src=B+(S?'cc_'+({dental:'dental2',970:'970b'}[k[1]]||k[1]):'cp_'+(k[1]==='company'?'company3':k[1]))+'.webp'});return true}
 
 /* ---------- 메인: 6단계 뒤 발사대, "잘 맞을까요" 도킹, "제대로 시작하세요" 첫걸음, 회색 카드 색 맞추기 ---------- */
 function mainCss(){
