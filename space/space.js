@@ -691,7 +691,7 @@ function menuFx(){
  css('.dlfx{background:#04060c!important}.dlfx .dl-msubl a,.dlfx .s a{border-color:rgba(255,255,255,.1)!important;text-shadow:0 1px 12px rgba(0,0,0,.9)}.dlfx>*{position:relative;z-index:1}.dlfx>.dlfxb{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none}'
  +'.dlfxb i{position:absolute;inset:0;background:url('+B+'menu_bh.webp) 50% 44%/cover;transform-origin:52% 45%;animation:dlfxz 1.5s '+E+' both,dlfxd 14s 1.5s ease-in-out infinite alternate}'
  +'.dlfxb u{position:absolute;inset:0;background:linear-gradient(90deg,rgba(4,6,12,.8),rgba(4,6,12,.5) 60%,rgba(4,6,12,.18)),linear-gradient(rgba(4,6,12,.35),transparent 20% 70%,rgba(4,6,12,.55))}.dlfxb canvas{position:absolute;inset:0;width:100%;height:100%}'
- +'@keyframes dlfxz{from{transform:translate(26%,13%) scale(4.6);opacity:0}35%{opacity:1}to{transform:translate(26%,13%) scale(1.5);opacity:1}}@keyframes dlfxd{to{transform:translate(23%,11%) scale(1.62)}}'
+ +'@keyframes dlfxz{from{transform:translate(26%,13%) scale(4.6);opacity:0}28%,45%{opacity:1}to{transform:translate(26%,13%) scale(1.5);opacity:.62}}@keyframes dlfxd{from{transform:translate(26%,13%) scale(1.5);opacity:.62}to{transform:translate(23%,11%) scale(1.62);opacity:.62}}'
  +'@keyframes dlfxi{from{opacity:0;transform:translate3d(70px,26px,0) scale(.8);filter:blur(7px)}to{opacity:1;transform:none;filter:none}}'
  +'@keyframes dlfxl{from{transform:scaleX(0);opacity:1}60%{opacity:1}to{transform:scaleX(1);opacity:0}}'
  +R+'{animation:dlfxi .62s '+E+' both;animation-delay:calc(.22s + var(--i,0)*.065s);border-color:rgba(255,255,255,.13)!important;text-shadow:0 1px 14px rgba(0,0,0,.75)}'
