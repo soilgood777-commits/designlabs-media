@@ -361,7 +361,7 @@ function hero(){
 
 /* 서비스 폰: 우주정거장은 위에 밝게, 글씨는 그 아래 어두운 곳에 */
 function svcCss(){var H='section[data-screen-label="01 Service Hero"]';
- css('@media(max-width:760px){'+H+'{padding:calc(47px + 49vw) 20px 16px!important}'+H+'+div{margin-bottom:0!important}'+H+' h2{margin-top:16px!important}'+H+' h2+div{margin-top:18px!important}'+
+ css('@media(max-width:760px){'+H+'{padding:calc(47px + 49vw) 20px 16px!important}'+H+'+div{margin:-40px 0 0!important}'+H+' h2{margin-top:16px!important}'+H+' h2+div{margin-top:18px!important}'+
  H+' .dlhr{top:calc(47px - 6vw);left:10vw;right:auto;width:80vw;height:auto;aspect-ratio:800/869}'+H+' .dlhr>div{-webkit-mask-image:linear-gradient(90deg,transparent,#000 16%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 16%,#000 88%,transparent)}'+H+' .dlhr{-webkit-mask-image:linear-gradient(#000 56%,rgba(0,0,0,.22) 74%,transparent 96%);mask-image:linear-gradient(#000 56%,rgba(0,0,0,.22) 74%,transparent 96%)}'+H+' .dlhr img{filter:brightness(.92)}}')}
 
 /* ---------- 소개 "네 가지 약속": 사진 네 장을 같은 크기로, 우주 사진으로 ---------- */
